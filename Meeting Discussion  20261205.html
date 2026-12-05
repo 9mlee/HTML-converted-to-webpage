@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>峇里島旅行社｜組織架構與財務管理作業總覽 V1.6</title>
+  <style>
+    :root {
+      --primary-dark: #2C4A46;
+      --primary-mid: #3D635E;
+      --sage-header: #D4DFDC;
+      --sage-light: #EBF1EF;
+      --card-bg: #F7F7F5;
+      --page-bg: #ECEEEB;
+      --text-main: #222B29;
+      --text-muted: #52615E;
+      --border-line: #B8C7C3;
+      --accent-red: #C62828;
+      --accent-red-bg: #FFEBEE;
+      --warn-bg: #FFF8E7;
+      --warn-border: #D99B26;
+      --warn-text: #4A3B1C;
+      --ok-bg: #E8F4EE;
+      --ok-border: #2E7D5B;
+      --ok-text: #1B4D38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(44, 74, 70, 0.12);
+      overflow: hidden;
+    }
+
+    /* 頂部橫幅 */
+    .hero-banner {
+      background: linear-gradient(135deg, #253F3B 0%, var(--primary-dark) 65%, var(--primary-mid) 100%);
+      color: #FFFFFF;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: #B9D1CC;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #E2ECEA;
+    }
+
+    .hero-meta span {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .print-btn {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      background: var(--sage-light);
+    }
+
+    .print-btn:active {
+      transform: translateY(1px);
+    }
+
+    .content-body {
+      padding: 24px 28px 36px;
+    }
+
+    /* 頂部執行備註 */
+    .exec-banner {
+      background: var(--sage-light);
+      border-left: 4px solid var(--primary-dark);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    /* 主區塊標題 */
+    .major-section {
+      margin-bottom: 28px;
+    }
+
+    .major-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary-dark);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .major-title-bar h2 {
+      font-size: 19px;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .major-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--sage-header);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* 部門卡片（比照原圖鼠尾草綠標題列） */
+    .dept-card {
+      background: var(--card-bg);
+      border: 1px solid #DCE3E0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .dept-header {
+      background: var(--sage-header);
+      padding: 9px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary-dark);
+    }
+
+    .dept-count {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dept-body {
+      padding: 16px 18px;
+    }
+
+    /* 角色與樹狀結構 */
+    .role-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .role-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #162220;
+    }
+
+    .role-divider {
+      color: #8A9B97;
+      font-weight: 400;
+    }
+
+    .role-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    .tag-pill.sub {
+      background: #E0E8E6;
+      color: var(--primary-dark);
+    }
+
+    .tag-pill.pending {
+      background: #FDECEA;
+      color: var(--accent-red);
+      border: 1px solid #F5C2C0;
+    }
+
+    .role-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* 樹狀分支線 */
+    .tree-list {
+      margin-left: 8px;
+      padding-left: 16px;
+      border-left: 2px solid var(--border-line);
+      margin-top: 8px;
+    }
+
+    .tree-item {
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .tree-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tree-item::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 11px;
+      width: 12px;
+      height: 2px;
+      background: var(--border-line);
+    }
+
+    /* 警示、紅字與待釐清框 */
+    .red-highlight {
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .red-box {
+      margin-top: 6px;
+      padding: 7px 10px;
+      background: var(--accent-red-bg);
+      border-left: 3px solid var(--accent-red);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    .clarify-note {
+      margin-top: 6px;
+      padding: 8px 11px;
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn-border);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--warn-text);
+    }
+
+    .eval-note {
+      margin-top: 6px;
+      padding: 7px 10px;
+      background: #EEF3F2;
+      border-left: 3px solid #607D78;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #2E3D3A;
+    }
+
+    .sub-block-divider {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #C5D1CE;
+    }
+
+    /* 跨部門流向三欄卡片 */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flow-box {
+      background: var(--card-bg);
+      border: 1px solid #DCE3E0;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .flow-box h4 {
+      font-size: 14px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .flow-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 三級授權階梯 */
+    .tier-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD6D3;
+      border-left: 4px solid var(--primary-dark);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .tier-card.parallel {
+      border-left-color: #2E7D5B;
+      background: #F9FCFA;
+    }
+
+    .tier-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 導遊四階段卡片 */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stage-box {
+      background: #FFFFFF;
+      border: 1px solid #D3DDD9;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .stage-box h4 {
+      font-size: 15px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      border-bottom: 1px solid #E5ECEA;
+      padding-bottom: 5px;
+    }
+
+    .stage-box p {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .formula-banner {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* 表單表格 */
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .form-table th {
+      background: var(--sage-header);
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 700;
+    }
+
+    .form-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #E6ECEA;
+    }
+
+    .form-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 已確認定案（綠色卡片） */
+    .confirmed-card {
+      background: var(--ok-bg);
+      border: 1px solid #B7DEC9;
+      border-left: 5px solid var(--ok-border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .confirmed-item {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #B7DEC9;
+    }
+
+    .confirmed-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .confirmed-item h4 {
+      font-size: 15px;
+      color: var(--ok-text);
+      margin-bottom: 3px;
+    }
+
+    .confirmed-item p {
+      font-size: 13.5px;
+      color: #244737;
+    }
+
+    /* 管理層尚待核定（暖琥珀卡片） */
+    .pending-card {
+      background: var(--warn-bg);
+      border: 1px solid #EED69B;
+      border-left: 5px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pending-list {
+      list-style: none;
+    }
+
+    .pending-list li {
+      font-size: 14px;
+      color: var(--warn-text);
+      padding: 7px 0;
+      border-bottom: 1px dashed #E6CFA0;
+    }
+
+    .pending-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* 頁尾 */
+    .footer-bar {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #D5DFDC;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* 列印模式最佳化 */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .print-btn {
+        display: none;
+      }
+      .dept-card, .tier-card, .stage-box, .confirmed-card, .pending-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部橫幅 -->
+    <header class="hero-banner">
+      <div>
+        <div class="hero-sub">峇里島旅行社｜內部管理制度與人員配置</div>
+        <h1 class="hero-title">組織架構與財務管理作業總覽</h1>
+        <div class="hero-meta">
+          <span>文件版本：V1.6 整合修訂版</span>
+          <span>規劃編制 11 人（已列名 9 人｜待補 2 人）</span>
+          <span>適用對象：全體部門、導遊及管理層</span>
+        </div>
+      </div>
+      <button class="print-btn" onclick="window.print()">列印 / 匯出 PDF</button>
+    </header>
+
+    <main class="content-body">
+      <!-- 執行與優化備註 -->
+      <div class="exec-banner">
+        <strong>執行與優化備註：</strong>現有工作流程為初步整合架構，尚待細節修正；日後將陸續根據實際營運與工作現況，由財務主管 <strong>JOAN（喬安）</strong> 統籌調整並整合跨部門工作流。
+      </div>
+
+      <!-- 一、組織架構與直屬分工 -->
+      <section class="major-section">
+        <div class="major-title-bar">
+          <h2>一、組織架構與直屬分工</h2>
+          <span class="major-badge">規劃編制 11 人｜已列名 9 人｜待補 2 人</span>
+        </div>
+
+        <!-- 1. 住宿部 -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <span>1. 住宿部</span>
+            <span class="dept-count">4 人</span>
+          </div>
+          <div class="dept-body">
+            <div class="role-head">
+              <span class="role-name">Effendy</span>
+              <span class="role-divider">|</span>
+              <span class="role-title">飯店／Villa 經理</span>
+              <span class="tag-pill">財務第二層平行核准權</span>
+            </div>
+            <p class="role-desc">管理飯店合作、開發飯店合作機會，洽談合約房價與訂房條件，分派訂單，處理缺房及取消費。</p>
+
+            <div class="tree-list">
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">Eka</span>
+                  <span class="role-divider">|</span>
+                  <span class="role-title">訂房專員</span>
+                  <span class="tag-pill sub">對接窗口：Teddy（俊仁）</span>
+                </div>
+                <p class="role-desc">負責 Teddy（俊仁）案件的查房、詢價、下訂及入住確認。</p>
+              </div>
+
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">Nanda</span>
+                  <span class="role-divider">|</span>
+                  <span class="role-title">訂房專員</span>
+                  <span class="tag-pill sub">對接窗口：Teddy（俊仁）</span>
+                </div>
+                <p class="role-desc">負責 Teddy（俊仁）案件的訂房作業，與 Eka 依訂單量分工並互為代理。</p>
+                <div class="eval-note">
+                  <strong>【作業配置評估備註】</strong>Eka 與 Nanda 是否存在重工？需評估 Teddy 案件量是否確實需要兩位專員協助，抑或為因應當地飯店溝通與作業風情所設置的配套分工。
+                </div>
+                <div class="red-box">
+                  對接窗口：Teddy（俊仁）— 後續須建立協作雲端資料庫，以確保雙方同時在雲端可即時查詢訂房內容、更新狀態或取消現況。
+                </div>
+              </div>
+
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">Daniel</span>
+                  <span class="role-divider">|</span>
+                  <span class="role-title">訂房專員</span>
+                  <span class="tag-pill sub">喬瑞對接窗口：許靜茹</span>
+                </div>
+                <p class="role-desc">負責喬瑞案件的訂房、異動及入住確認。</p>
+                <div class="red-box">
+                  喬瑞對接窗口：許靜茹 — 後續須建立協作雲端資料庫，以確保雙方同時在雲端可即時查詢訂房內容、更新狀態或取消現況。
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--primary-dark); font-weight: 600;">
+              ※ 財務對接原則：以上三位訂房專員（Eka / Nanda / Daniel）均須將訂房付款資料統一交由支出會計（Efita）核算請款。
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Teddy 對接與團務 -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <span>2. Teddy 對接與團務</span>
+            <span class="dept-count">2 人</span>
+          </div>
+          <div class="dept-body">
+            <div class="role-head">
+              <span class="role-name">Shelly</span>
+              <span class="role-divider">|</span>
+              <span class="role-title">Teddy 窗口暨團務經理</span>
+              <span class="tag-pill">財務第二層平行核准權</span>
+            </div>
+            <p class="role-desc">對接 Teddy（俊仁），確認重大異動、導遊及用車安排，處理出團突發狀況。</p>
+
+            <div class="tree-list">
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">Ani</span>
+                  <span class="role-divider">|</span>
+                  <span class="role-title">行程預訂助理</span>
+                </div>
+                <p class="role-desc">直屬 Shelly。依確認行程向餐廳訂位並預訂活動，確認日期、時段及人數，處理改訂或取消，並將預訂結果即時更新至團單。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Agent 對接與報價 -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <span>3. Agent 對接與報價</span>
+            <span class="dept-count">2 人（待補 1 人）</span>
+          </div>
+          <div class="dept-body">
+            <div class="role-head">
+              <span class="role-name">Selvia</span>
+              <span class="role-divider">|</span>
+              <span class="role-title">行程翻譯與報價經理</span>
+            </div>
+            <p class="role-desc">管理所負責的 Agent，確認行程翻譯、供應商條件及最終報價。每月核計全公司出缺勤、請假與加班時數，將確認後的出勤表交由財務主管 JOAN（喬安）核算薪資。</p>
+            <div class="clarify-note">
+              <strong>【職責待釐清備註】</strong>①「行程翻譯」是否指將 Teddy（俊仁）交付之中文行程翻譯為印尼文供當地執行；②「供應商條件及最終報價」是否指與飯店及餐廳取得之合約條件與報價。
+            </div>
+
+            <div class="tree-list">
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">行程與報價助理</span>
+                  <span class="tag-pill pending">待補</span>
+                </div>
+                <p class="role-desc">整理 Agent 需求、餐廳和活動詢價、成本及行程初稿；發送已確認版本，並追蹤報價回覆。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 財務部 -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <span>4. 財務部</span>
+            <span class="dept-count">3 人（待補 1 人）</span>
+          </div>
+          <div class="dept-body">
+            <div class="role-head">
+              <span class="role-name">JOAN（喬安）</span>
+              <span class="role-divider">|</span>
+              <span class="role-title">財務主管</span>
+              <span class="tag-pill">最終覆核與財務監督</span>
+            </div>
+            <p class="role-desc">依 Selvia 提供的出勤表核算薪資，將薪資明細與應付總額送股東核准。核對銀行入帳及公司付款、覆核逐團結算，編製每週財務報告、月度損益與資金預測，監督財務制度執行並呈報老闆。</p>
+
+            <div class="tree-list">
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">收入會計</span>
+                  <span class="tag-pill pending">待補</span>
+                </div>
+                <p class="role-desc">
+                  編製逐團 Income Record，整理團費、匯率及加收款，核對銀行入帳與未收款，核對導遊實際開銷、憑證及卡帳。每月 10 日前提供上月報表。
+                  <span class="red-highlight">（增聘後正式落實「收支分離」制度，現階段由 Efita 暫代收款核對）</span>
+                </p>
+              </div>
+
+              <div class="tree-item">
+                <div class="role-head">
+                  <span class="role-name">Efita</span>
+                  <span class="role-divider">|</span>
+                  <span class="role-title">支出會計暨出納</span>
+                  <span class="tag-pill sub">現階段執行核心</span>
+                </div>
+                <p class="role-desc">核算飯店訂金與尾款並追蹤期限，統一對接訂房刷卡請款（接收三位訂房專員之付款資料）。處理非薪資支出與報銷，負責導遊事前領款、追加款核發與返團餘款收回及每日憑證核對，每週提供下週付款預算，每月核算水電等固定支出。</p>
+              </div>
+            </div>
+
+            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--text-main);">
+              <strong>薪資核准與付款獨立原則：</strong>股東核准後由授權人員匯款。個人薪資明細限 JOAN（喬安）與股東查閱，由 JOAN 提供薪資總額，供每月固定支出及付款預算彙總。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、跨部門協作與財務三級授權核准機制 -->
+      <section class="major-section">
+        <div class="major-title-bar">
+          <h2>二、跨部門協作與財務三級授權核准機制</h2>
+          <span class="major-badge">申請 → 核准 → 執行</span>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-box">
+            <h4>① 訂房請款流向</h4>
+            <p>訂房專員（Eka / Nanda / Daniel）付款資料 → <strong>Efita</strong> 核算訂尾款與刷卡請款</p>
+          </div>
+          <div class="flow-box">
+            <h4>② 出勤薪資流向</h4>
+            <p><strong>Selvia</strong> 每月出勤表 → <strong>JOAN</strong> 核算薪資 → 股東核准後授權匯款</p>
+          </div>
+          <div class="flow-box">
+            <h4>③ 團務現金流向</h4>
+            <p>導遊出團領款與每日憑證 → <strong>Efita</strong> 核對結算 → <strong>JOAN</strong> 最終覆核</p>
+          </div>
+        </div>
+
+        <div class="dept-card">
+          <div class="dept-header">
+            <span>款項申請與三級授權放行路徑</span>
+            <span class="dept-count">保留完整核准紀錄</span>
+          </div>
+          <div class="dept-body">
+            <p class="role-desc" style="margin-bottom: 12px;">所有公司付款、導遊出團領款及帶團追加款，均須載明用途、金額與原因並保存核准紀錄：</p>
+
+            <div class="tier-card">
+              <div class="tier-title">第一層（初審與執行）｜Efita（支出會計暨出納）</div>
+              <p style="font-size: 13.5px;">檢查申請資料與核准預算；在授權額度內直接執行款項核發或付款。</p>
+            </div>
+
+            <div class="tier-card parallel">
+              <div class="tier-title">
+                第二層（平行主管核准）｜Effendy 或 Shelly
+                <span class="tag-pill" style="background: #2E7D5B;">平行同級權限</span>
+              </div>
+              <p style="font-size: 13.5px;">超出 Efita 權限時，可依業務或現場需求向 <strong>Effendy（飯店／Villa 經理）</strong> 或 <strong>Shelly（Teddy 窗口暨團務經理）</strong> 任一位匯報，取得其持有權限同意即可放行。</p>
+            </div>
+
+            <div class="tier-card">
+              <div class="tier-title">第三層（最終覆核）｜JOAN（財務主管）</div>
+              <p style="font-size: 13.5px;">超出 Effendy 或 Shelly 兩位經理授權範圍時，向上匯報由 JOAN 審核覆核放行。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、導遊團務收支閉環、核心表單（F01–F06）與 AI 輔助原則 -->
+      <section class="major-section">
+        <div class="major-title-bar">
+          <h2>三、導遊出團領款與核銷結算流程（四階段閉環控管）</h2>
+          <span class="major-badge">適用對象：全體帶團導遊 ⇄ 財務部（Efita ／ JOAN）</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-box">
+            <h4>階段一｜導遊出團前領款申請</h4>
+            <p>導遊依核准預算申請（載明團號、出團日期、導遊姓名、預計人數、領款用途及領款方式，並依後續完善之制式表格填報），<strong>每團獨立建檔嚴禁混用</strong>。</p>
+          </div>
+
+          <div class="stage-box">
+            <h4>階段二｜帶團期間每日支出與憑證上傳</h4>
+            <p>每日登錄支出（含原幣金額與匯率），收據完成後立即拍照並當日上傳雲端資料夾<span class="red-highlight">（可再考慮後續方式，調整為最符合現況之做法）</span>；追加款須註明原預算與原因並經核准，缺少憑證不得直接核銷。</p>
+          </div>
+
+          <div class="stage-box">
+            <h4>階段三｜導遊返團結算公式</h4>
+            <p>返團當日（特殊狀況最晚次日）交件並依下列公式結清餘款：</p>
+            <div class="formula-banner">
+              可核銷款項（原始領款＋核准追加款）－ 經核對總支出 ＝ 應繳回金額
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <h4>階段四｜JOAN 覆核後結帳鎖定</h4>
+            <p>導遊交件繳款 → 現由 <strong>Efita</strong> 代理核對憑證與金額（現階段若 Efita 業務忙碌時，將由 <strong>JOAN</strong> 直接執行核對）→ <strong>JOAN</strong> 覆核後正式結帳並鎖定資料（修改須另走調整紀錄與核准程序）。</p>
+          </div>
+        </div>
+
+        <!-- 六張核心制式表單 -->
+        <div class="dept-card">
+          <div class="dept-header">
+            <span>六張核心制式表單（保留既有架構優化）</span>
+            <span class="dept-count">F01 – F06</span>
+          </div>
+          <div class="dept-body" style="padding-top: 8px;">
+            <table class="form-table">
+              <thead>
+                <tr>
+                  <th style="width: 90px;">表單編號</th>
+                  <th>表單名稱</th>
+                  <th style="width: 240px;">負責與覆核路徑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>F01</strong></td>
+                  <td>導遊領款及追加款紀錄</td>
+                  <td>Efita → JOAN</td>
+                </tr>
+                <tr>
+                  <td><strong>F02</strong></td>
+                  <td>導遊每日支出表</td>
+                  <td>導遊 → Efita</td>
+                </tr>
+                <tr>
+                  <td><strong>F03</strong></td>
+                  <td>導遊全團結算表</td>
+                  <td>導遊＋Efita（忙碌時由 JOAN 執行）→ JOAN</td>
+                </tr>
+                <tr>
+                  <td><strong>F04</strong></td>
+                  <td>每週支出及付款預算表</td>
+                  <td>Efita → JOAN</td>
+                </tr>
+                <tr>
+                  <td><strong>F05</strong></td>
+                  <td>每團 Income Record</td>
+                  <td>收入會計（現階段 Efita 暫代）→ JOAN</td>
+                </tr>
+                <tr>
+                  <td><strong>F06</strong></td>
+                  <td>公司每週及每月財務總報表</td>
+                  <td>JOAN → 老闆</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--text-main);">
+              <strong>AI 輔助角色定位與權限邊界：</strong>未來逐步導入收據 OCR 辨識、自動加總、超預算／缺憑證提醒與老闆財務儀表板（含未來 7 天／30 天資金預測，並嚴格區分「現金流」與「會計損益」）；AI 僅負責檢查、提醒與整理，<strong>絕無付款核准或修改已結帳資料權限</strong>。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、定期財務報表與結算時程（已確認定案） -->
+      <section class="major-section">
+        <div class="major-title-bar">
+          <h2>四、定期財務報表與結算時程</h2>
+          <span class="major-badge" style="background: var(--ok-bg); color: var(--ok-text);">已確認定案</span>
+        </div>
+
+        <div class="confirmed-card">
+          <div class="confirmed-item">
+            <h4>① 每週財務報表呈報節奏（每週一呈報老闆）</h4>
+            <p>相關會計／執行人員於每週六半日上班時間之餘整理週報資料給 JOAN（最遲週一前提交完畢）；每週一由財務主管 JOAN 統一整合並正式呈報老闆。</p>
+          </div>
+
+          <div class="confirmed-item">
+            <h4>② 每月損益與結算期限（次月 10 日前）</h4>
+            <p>每月完成上月財務結算與月度損益表的最終截止日為<strong>次月 10 日前</strong>（收入會計亦須於次月 10 日前完成並提供上月收入報表）。</p>
+          </div>
+
+          <div class="confirmed-item">
+            <h4>③ 導遊返團結帳期限（返團當日／最晚次日）</h4>
+            <p>導遊返團<strong>當日</strong>即須進公司繳交單據與結清餘款；若遇航班延誤或特殊帶團狀況，最晚須於<strong>次日</strong>進公司完成帳務核對。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、管理層尚待核定事項（僅剩 3 項） -->
+      <section class="major-section" style="margin-bottom: 0;">
+        <div class="major-title-bar">
+          <h2>五、管理層尚待核定事項（僅剩 3 項）</h2>
+          <span class="major-badge" style="background: var(--warn-bg); color: var(--warn-text);">請老闆拍板定案</span>
+        </div>
+
+        <div class="pending-card">
+          <ul class="pending-list">
+            <li><strong>① Efita 追加款權限：</strong>單筆及累計最高核發金額上限（高過門檻須依規定取得第二層主管授權）。</li>
+            <li><strong>② Effendy 與 Shelly 平行授權範圍：</strong>兩位經理可核准的單筆／專案金額上限，以及導遊帶團現場詢問放行之適用事項。</li>
+            <li><strong>③ JOAN 最終核准權限：</strong>超出 Effendy／Shelly 平行授權上限後的核准範圍與最終簽核額度上限。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 頁尾 -->
+      <footer class="footer-bar">
+        <span>峇里島旅行社｜組織架構與財務管理作業總覽 V1.6 整合修訂版</span>
+        <span>最終決策權：老闆保有公司財務管理制度與授權額度最終決策權</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
