@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅行社核心制式財務表單系統 (F01–F06) | 互動預覽介面</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', 'Inter', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* 自訂捲軸，模擬 Google Sheets 表格滑動體驗 */
+    .sheet-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .sheet-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .sheet-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .sheet-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .sheet-tab-active {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-top: 3px solid #10b981;
+      box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .sheet-tab-inactive {
+      background-color: #e2e8f0;
+      color: #475569;
+      border-top: 3px solid transparent;
+    }
+    .sheet-tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部系統標題列 -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">台灣線團組財務與內控表單架構 (F01–F06)</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Google Sheets 藍圖預覽版
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">資料基準：2026年8月台灣線團組收入總表 (INCOME RECORD SO TW) & Floating Cancel 沖帳紀錄</p>
+        </div>
+      </div>
+
+      <!-- 權限圖例說明 -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          人類核准 / 結帳鎖定欄 (可互動切換)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+          <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+          AI 檢核與提醒欄 (唯讀 / 零修改權限)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- 1. 六張核心制式表單流程總覽卡片區 -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+        <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-emerald-600 rounded-full"></span>
+          六張核心制式表單（F01–F06 保留既有架構優化）— 點擊卡片可直接切換至該表單
+        </h2>
+        <span class="text-xs text-slate-500">主鍵串聯：<code class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-mono-num">CODE GROUP (團號)</code></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5" id="flow-cards-container">
+        <!-- 由 JS 動態渲染 F01-F06 流程卡片 -->
+      </div>
+
+      <!-- AI 角色定位與權限邊界橫幅 -->
+      <div class="mt-3.5 rounded-lg bg-slate-50 border border-slate-200 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100 shrink-0 mt-0.5">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <span class="font-bold text-slate-900">導入 AI 角色定位與權限邊界：</span>
+            未來導入收據 OCR 辨識、自動加總、超預算／缺憑證提醒與老闆財務儀表板（含 7 天／30 天資金預測，現金流與會計損益分開呈現）；
+            <span class="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
+              AI 僅負責檢查、提醒與整理，絕無付款核准或修改已結帳資料權限。
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-xs">
+          <span class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 text-slate-600 font-medium">
+            核准權限：JOAN / 老闆
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 模擬 Google Sheets 底部工作表分頁列 + 主表格容器 -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+      <!-- 分頁導覽列 -->
+      <div class="bg-slate-200/80 px-2 pt-2 border-b border-slate-300 flex items-center gap-1 overflow-x-auto sheet-scroll" id="sheet-tabs">
+        <!-- 由 JS 渲染分頁按鈕 -->
+      </div>
+
+      <!-- 當前工作表標題與工具列 -->
+      <div id="sheet-header-bar" class="px-4 sm:px-5 py-3.5 bg-white border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- 由 JS 動態更新 -->
+      </div>
+
+      <!-- 當前工作表主要內容區 -->
+      <div id="sheet-content-area" class="p-4 sm:p-5 space-y-6">
+        <!-- 由 JS 動態渲染各表單內容 -->
+      </div>
+
+      <!-- Google Sheets 建置技術與公式規格說明卡 -->
+      <div id="gsheet-spec-card" class="mx-4 sm:mx-5 mb-5 rounded-xl bg-slate-900 text-slate-200 p-4 sm:p-5 border border-slate-800">
+        <!-- 由 JS 動態更新該表單對應的 Google Sheets 規格 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 提示訊息框 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-lg shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-message">狀態已更新</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 系統架構定義與真實財務資料模型
+    // ==========================================
+    const FORMS_META = [
+      {
+        id: 'F06',
+        code: 'F06',
+        title: '公司每週及每月財務總報表',
+        tabLabel: 'F06 財務總報表 (老闆)',
+        flow: 'JOAN → 老闆',
+        desc: '區分「權責損益」與「現金流 7天/30天資金預測」，自動彙總全月 86 團營運績效與資金水位。',
+        gsheetSpec: {
+          formulas: [
+            '總團費營收：=SUM(\'F05_Income_Record\'!L4:L100)',
+            '團費毛利率：=IFERROR(本業毛利 / 總團費營收, 0)',
+            '未來7天預計付現：=SUMIFS(\'F04_週付款預算\'!G4:G100, \'F04_週付款預算\'!I4:I100, "<="&TODAY()+7, \'F04_週付款預算\'!K4:K100, "已核准")'
+          ],
+          validation: '期間切換器（週報 / 月報 / 自訂區間）、資金健康度燈號自動條件格式（綠/黃/紅燈）。',
+          protection: '整張報表僅開放 JOAN 編輯期初現金餘額，其餘公式區塊全面鎖定，老闆擁有檢視與註解權限。'
+        }
+      },
+      {
+        id: 'F01',
+        code: 'F01',
+        title: '導遊領款及追加款紀錄',
+        tabLabel: 'F01 領款與追加',
+        flow: 'Efita → JOAN',
+        desc: '記錄出團前預支現金（Cash Advance）與團中臨時追加款項，未經 JOAN 核准無法計入週付款與結算。',
+        gsheetSpec: {
+          formulas: [
+            '單團累計領款（供 F03 抓取）：=SUMIFS(H4:H200, B4:B200, 目標團號, K4:K200, "已核准/鎖定")'
+          ],
+          validation: '團號 (CODE GROUP) 連動 F05 下拉選單、領款類別（團前預支 / 團中追加）、幣別（IDR / USD）、JOAN 核准狀態。',
+          protection: '當 JOAN 將狀態設為「已核准/鎖定」後，該列金額欄位自動啟動 Google Sheets 範圍保護，防止事後竄改。'
+        }
+      },
+      {
+        id: 'F02',
+        code: 'F02',
+        title: '導遊每日支出表',
+        tabLabel: 'F02 每日支出',
+        flow: '導遊 → Efita',
+        desc: '導遊回傳每日現金支出與代收自費/佣金明細，由 AI 進行收據 OCR 金額核對與缺憑證預警。',
+        gsheetSpec: {
+          formulas: [
+            '單團現金總支出（供 F03 抓取）：=SUMIFS(F4:F500, B4:B500, 目標團號)',
+            '單團代收自費/佣金淨額：=SUMIFS(I4:I500, B4:B500, 目標團號)'
+          ],
+          validation: '費用類別（餐飲 / 門票 / 車資 / 小費雜支 / 自費佣金）、憑證狀態（已上傳 / 缺憑證 / 免憑證小額）。',
+          protection: 'AI OCR 檢核欄為唯讀公式/API寫入區；Efita 初審通過後鎖定該筆支出，禁止導遊端覆寫。'
+        }
+      },
+      {
+        id: 'F03',
+        code: 'F03',
+        title: '導遊全團結算表',
+        tabLabel: 'F03 全團結算',
+        flow: '導遊 + Efita → JOAN',
+        desc: '彙總 F01 領款、F02 支出與公司代付成本（飯店/車/船），計算導遊應繳回/(應補發)淨額，並回寫總成本至 F05。',
+        gsheetSpec: {
+          formulas: [
+            '單團總成本 (COST)：=F02導遊現金支出 + 公司代付成本(飯店/車/船)',
+            '導遊應繳回/(應補發)淨額：=F01總領款 - F02導遊現金支出 + F02代收自費佣金'
+          ],
+          validation: '結算狀態（核對中 / 待導遊繳回 / 已繳回結清 / 待公司補發）、JOAN 結帳鎖定（未鎖定 / 已鎖定）。',
+          protection: '一旦 JOAN 點選「已鎖定」，單團 COST 正式寫入 F05，任何後續調整必須走紅字沖銷單，AI 無權修改已結帳列。'
+        }
+      },
+      {
+        id: 'F04',
+        code: 'F04',
+        title: '每週支出及付款預算表',
+        tabLabel: 'F04 週付款與Floating',
+        flow: 'Efita → JOAN',
+        desc: '排程未來 7 天/30 天供應商應付款與導遊預支，並即時串聯取消團押金（Floating Cancel）自動扣抵，防止重複付款。',
+        gsheetSpec: {
+          formulas: [
+            '可扣抵 Floating 押金：=SUMIFS(\'4B_Floating_Cancel\'!J4:J100, \'4B_Floating_Cancel\'!C4:C100, 供應商名稱, \'4B_Floating_Cancel\'!L4:L100, "BELUM DI POTONG")',
+            '本週實際需付現金：=MAX(0, 應付總額 - 可扣抵Floating押金)'
+          ],
+          validation: '付款類別（飯店訂金 / 車隊餐廳 / 導遊預支）、付款卡號（9308 LINK / 現金 / 轉帳）、Floating 狀態（CHECKED DONE / BELUM DI POTONG）。',
+          protection: 'JOAN 核准付款後鎖定「本週實際需付現金」；AI 僅在供應商有未扣抵 Floating 押金卻未扣抵時發出高亮提醒。'
+        }
+      },
+      {
+        id: 'F05',
+        code: 'F05',
+        title: '每團 Income Record',
+        tabLabel: 'F05 每團Income Record',
+        flow: '收入會計 → JOAN',
+        desc: '優化現有 INCOME RECORD SO TW 總表，保留雙幣別團費與匯率，自動串接 F03 結算成本，結構化標記特殊團型。',
+        gsheetSpec: {
+          formulas: [
+            '總團費 (IDR)：=ROUND(TOTAL_TOUR_FEE_USD * KURS, 0)',
+            '結算成本 (COST)：=XLOOKUP(CODE_GROUP, \'F03_全團結算\'!B:B, \'F03_全團結算\'!I:I, "未結算")',
+            '團費毛利 (INCOME)：=TOUR_FEE_IDR - COST',
+            '總淨利 (TOTAL INCOME)：=INCOME + SOB_OPT_TIPS_COMM'
+          ],
+          validation: '特殊屬性標籤（一般團 / NO SHOP / TRANSPORT ONLY / 外島團 / 特殊專案）、收款通路（PAYMENT LINK / 匯款 / 現金）。',
+          protection: '收入會計維護團費與匯率，COST 欄位由 F03 公式自動帶入不可手動覆寫；月結後由 JOAN 整表鎖定。'
+        }
+      }
+    ];
+
+    // F01 模擬與真實團號資料
+    let f01Data = [
+      { id: 'ADV-2608-001', code: 'NN26080105A', guide: 'MELIANA', type: '團前預支', date: '2026/07/30', curr: 'IDR', budget: 25000000, actual: 25000000, method: '銀行轉帳', handler: 'Efita', status: '已核准/鎖定', aiNote: '正常：符合 9 人 5 日團預支標準' },
+      { id: 'ADV-2608-002', code: 'NN26080105A', guide: 'MELIANA', type: '團中追加', date: '2026/08/03', curr: 'IDR', budget: 3000000, actual: 3000000, method: '現金提領', handler: 'Efita', status: '已核准/鎖定', aiNote: '提醒：追加款已核銷，附件對話截圖齊全' },
+      { id: 'ADV-2608-003', code: 'PKT26080105A', guide: 'SILVIA', type: '團前預支', date: '2026/07/30', curr: 'IDR', budget: 12000000, actual: 12000000, method: '銀行轉帳', handler: 'Efita', status: '已核准/鎖定', aiNote: '正常：NO SHOP 2 人小團餐標較高' },
+      { id: 'ADV-2608-004', code: 'CLG26080408A', guide: 'HUGO', type: '團前預支', date: '2026/08/02', curr: 'IDR', budget: 38000000, actual: 38000000, method: '銀行轉帳', handler: 'Efita', status: '已核准/鎖定', aiNote: '正常：22 人大團 (含 1 領隊)' },
+      { id: 'ADV-2608-005', code: 'CLG26080408A', guide: 'HUGO', type: '團中追加', date: '2026/08/06', curr: 'IDR', budget: 5000000, actual: 5000000, method: '現金提領', handler: 'Efita', status: '待核准', aiNote: '警示：尚未經 JOAN 核准，無法計入 F03 結算' }
+    ];
+
+    // F02 導遊每日支出表資料
+    let f02Data = [
+      { date: '2026/08/01', code: 'NN26080105A', guide: 'MELIANA', cat: '餐飲', desc: '金巴蘭海鮮歡迎晚餐 (9人)', amount: 1850000, recNo: 'REC-0801-01', docStatus: '已上傳', collect: 0, aiOcr: 'OCR 核對相符 (Rp 1,850,000)', efitaCheck: '初審通過' },
+      { date: '2026/08/02', code: 'NN26080105A', guide: 'MELIANA', cat: '門票', desc: '烏魯瓦圖斷崖門票與火舞', amount: 2400000, recNo: '無收據', docStatus: '缺憑證', collect: 0, aiOcr: '警示：缺憑證，超過現金免憑證上限 (Rp 500k)', efitaCheck: '待補件' },
+      { date: '2026/08/03', code: 'NN26080105A', guide: 'MELIANA', cat: '自費/佣金', desc: '南灣水上活動自費代收淨額', amount: 0, recNo: 'OPT-0803-02', docStatus: '已上傳', collect: 6532346, aiOcr: '自動計入 F03 導遊應繳回款項', efitaCheck: '初審通過' },
+      { date: '2026/08/02', code: 'PKT26080105A', guide: 'SILVIA', cat: '餐飲', desc: '烏布景觀餐廳雙人套餐', amount: 1650000, recNo: 'REC-0802-11', docStatus: '已上傳', collect: 0, aiOcr: 'OCR 核對相符 (Rp 1,650,000)', efitaCheck: '初審通過' },
+      { date: '2026/08/05', code: 'CLG26080408A', guide: 'HUGO', cat: '小費雜支', desc: '大型遊覽車過路費與停車費', amount: 980000, recNo: 'REC-0805-09', docStatus: '已上傳', collect: 0, aiOcr: '提醒：收據日期為 08/04，與填報日差 1 天', efitaCheck: '初審通過' }
+    ];
+
+    // F03 導遊全團結算表資料 (數據與 F05 真實成本完全對齊)
+    let f03Data = [
+      { stlId: 'STL-2608-001', code: 'NN26080105A', guest: 'LIN SHU TING', guide: 'MELIANA', pax: 9, f01Total: 28000000, f02Cash: 15076518, companyPaid: 22000000, f02Collect: 6532346, stlStatus: '已繳回結清', aiCheck: '總成本低於預算 4.2%，憑證齊全', joanLock: '已鎖定' },
+      { stlId: 'STL-2608-002', code: 'PKT26080105A', guest: 'FAN CHIANG SHU FANG', guide: 'SILVIA', pax: 2, f01Total: 12000000, f02Cash: 11108000, companyPaid: 44000000, f02Collect: 10000, stlStatus: '已繳回結清', aiCheck: '正常 (NO SHOP 高端訂製團)', joanLock: '已鎖定' },
+      { stlId: 'STL-2608-003', code: 'CLG26080408A', guest: 'YEH CHU HSING', guide: 'HUGO', pax: 22, f01Total: 38000000, f02Cash: 41200000, companyPaid: 92989240, f02Collect: 30445300, stlStatus: '待導遊繳回', aiCheck: '提醒：另有 500 萬追加款於 F01 待 JOAN 核准', joanLock: '未鎖定' },
+      { stlId: 'STL-2608-004', code: 'CLG26080105A', guest: 'LO YA YUN', guide: 'VINCENT', pax: 6, f01Total: 18000000, f02Cash: 19450000, companyPaid: 33283110, f02Collect: 0, stlStatus: '待公司補發', aiCheck: '正常：無代收款，導遊代墊 Rp 1,450,000', joanLock: '未鎖定' }
+    ];
+
+    // F04A 每週支出與付款預算表
+    let f04WeeklyData = [
+      { week: '2026-W32 (8/3-8/9)', cat: '飯店訂金', vendor: 'AYANA SEGARA', code: 'CLG26090913B', gross: 15000000, floatingDeduct: 1197658, payMethod: '9308 LINK', due: '2026/08/07', handler: 'Efita', status: '已核准', aiAlert: '已自動關聯 PKT26082428A 取消團押金' },
+      { week: '2026-W32 (8/3-8/9)', cat: '導遊預支', vendor: '8月第2週出團導遊 (12團彙總)', code: 'CLG26080408A 等', gross: 185000000, floatingDeduct: 0, payMethod: '銀行轉帳', due: '2026/08/04', handler: 'Efita', status: '已核准', aiAlert: '正常：已核對 F01 預算明細' },
+      { week: '2026-W33 (8/10-8/16)', cat: '飯店尾款', vendor: 'MULIA RESORT NUSA DUA', code: 'PKT26081519A', gross: 64500000, floatingDeduct: 0, payMethod: '9308 LINK', due: '2026/08/12', handler: 'Efita', status: '待核准', aiAlert: '警示：請確認是否可沿用 7 月取消團押金' },
+      { week: '2026-W33 (8/10-8/16)', cat: '車隊/船票', vendor: 'BALI FAST BOAT & TRANSPORT', code: 'NN26081220A 等', gross: 42800000, floatingDeduct: 0, payMethod: '銀行轉帳', due: '2026/08/14', handler: 'Efita', status: '待核准', aiAlert: '正常：金額與合約費率相符' }
+    ];
+
+    // F04B 取消團押金追蹤附表 (融入 CSV 真實數據 + 擴充示範)
+    const f04FloatingData = [
+      { no: 1, origCode: 'PKT26082428A', hotel: 'AYANA SEGARA', origPayDate: '7-Aug-26', card: '9308 LINK', origDeposit: 1197658, deductDate: '22-Aug-26', newCode: 'CLG26090913B', deductAmt: 1197658, balance: 0, validity: '-', status: 'CHECKED DONE', aiNote: '已全額沖銷完畢' },
+      { no: 2, origCode: 'NN26071822B', hotel: 'THE APURVA KEMPINSKI', origPayDate: '15-Jul-26', card: '9308 LINK', origDeposit: 8500000, deductDate: '-', newCode: '待指派', deductAmt: 0, balance: 8500000, validity: '15-Oct-26', status: 'BELUM DI POTONG', aiNote: '提醒：尚有 Rp 8.5M 押金未扣抵，距到期日剩 40 天' },
+      { no: 3, origCode: 'CLG26080206C', hotel: 'RIMBA BY AYANA', origPayDate: '28-Jul-26', card: '9308 LINK', origDeposit: 4250000, deductDate: '18-Aug-26', newCode: 'CLG26091822A', deductAmt: 2000000, balance: 2250000, validity: '28-Oct-26', status: 'BELUM DI POTONG', aiNote: '部分扣抵：剩餘 Rp 2.25M 可用於 9 月團' }
+    ];
+
+    // F05 每團 Income Record (真實 2026年8月台灣線資料精選代表團組)
+    const f05Data = [
+      { no: 1, code: 'NN26080105A', extRef: '#6921', guest: 'LIN SHU TING', guide: 'MELIANA', paxStr: '9/0/0/0/0', ttlPax: 9, feePerPax: 285.83, totalUsd: 2572.50, payChannel: '匯款', kurs: 17820, totalIdr: 45841950, cost: 37076518, sobOptComm: 6532346, tag: '一般團', aiNote: '已串接 F03 (STL-2608-001) 結算成本' },
+      { no: 2, code: 'PKT26080105A', extRef: '-', guest: 'FAN CHIANG SHU FANG', guide: 'SILVIA', paxStr: '2/0/0/0/0', ttlPax: 2, feePerPax: 1704.00, totalUsd: 3408.00, payChannel: '匯款', kurs: 17640, totalIdr: 60117120, cost: 55108000, sobOptComm: 10000, tag: 'NO SHOP', aiNote: '無購物高單價團，毛利率 8.33%' },
+      { no: 3, code: 'CLG26080105A', extRef: '-', guest: 'LO YA YUN', guide: 'VINCENT', paxStr: '6/0/0/0/0', ttlPax: 6, feePerPax: 539.83, totalUsd: 3239.00, payChannel: '匯款', kurs: 17640, totalIdr: 57135960, cost: 52733110, sobOptComm: 0, tag: 'NO SHOP', aiNote: '正常' },
+      { no: 7, code: 'CLG26080408A', extRef: '-', guest: 'YEH CHU HSING', guide: 'HUGO', paxStr: '18/2/1/0/1', ttlPax: 22, feePerPax: 465.23, totalUsd: 10235.00, payChannel: 'PAYMENT LINK', kurs: 17870, totalIdr: 182899450, cost: 134189240, sobOptComm: 30445300, tag: '一般團', aiNote: '大團高毛利 (含 1 領隊)，Payment Link 已對帳' },
+      { no: 11, code: 'NN26080509B', extRef: '#6997', guest: 'CHEN CHING CHUAN', guide: 'LILY', paxStr: '4/0/0/0/0', ttlPax: 4, feePerPax: 303.75, totalUsd: 1215.00, payChannel: 'PAYMENT LINK', kurs: 17640, totalIdr: 21432600, cost: 20462333, sobOptComm: 8500000, tag: '一般團', aiNote: '團費毛利較薄，主要利潤來自購物佣金' },
+      { no: 24, code: 'PKT26080812A', extRef: '-', guest: 'LIN SHENG HUNG', guide: 'CINDY', paxStr: '14/2/0/0/1', ttlPax: 17, feePerPax: 1051.76, totalUsd: 17880.00, payChannel: 'PAYMENT LINK', kurs: 17870, totalIdr: 319515600, cost: 280510738, sobOptComm: 500000, tag: 'NO SHOP', aiNote: '高單價 17 人團，本業毛利達 Rp 39.0M' },
+      { no: 28, code: 'HSG26060917A', extRef: 'YOGYAKARTA', guest: 'LIN NAN HAI', guide: 'NO GUIDE', paxStr: '35/0/0/0/1', ttlPax: 36, feePerPax: 850.97, totalUsd: 30635.00, payChannel: '匯款', kurs: 17870, totalIdr: 547447450, cost: 483893270, sobOptComm: 0, tag: '外島團', aiNote: '日惹外島專案團 (NO GUIDE / NO CAR)，單團最高營收' },
+      { no: 33, code: 'NN26081220A', extRef: '#7982', guest: 'LIU CHING HSIN', guide: 'NO GUIDE', paxStr: '4/0/0/0/0', ttlPax: 4, feePerPax: 119.25, totalUsd: 477.00, payChannel: '匯款', kurs: 17690, totalIdr: 8438130, cost: 7800000, sobOptComm: 0, tag: 'TRANSPORT ONLY', aiNote: '純用車服務 (9天用車)，無導遊派任' },
+      { no: 41, code: 'CLG26081519B', extRef: '-', guest: 'WU CHIA YING', guide: 'KEVIN', paxStr: '8/0/0/0/0', ttlPax: 8, feePerPax: 412.50, totalUsd: 3300.00, payChannel: 'PAYMENT LINK', kurs: 17820, totalIdr: 58806000, cost: 49210000, sobOptComm: 12450000, tag: '一般團', aiNote: '提醒：小費為台幣現金收取 (TIPS NTD)，已折算入帳' }
+    ];
+
+    // 目前啟用的分頁
+    let activeTab = 'F06';
+    let f05FilterTag = 'ALL';
+    let f05SearchQuery = '';
+
+    // ==========================================
+    // 2. 工具函式
+    // ==========================================
+    function formatIDR(num) {
+      if (num === null || num === undefined || isNaN(num)) return '-';
+      const sign = num < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(Math.round(num)).toLocaleString('en-US');
+    }
+
+    function formatNum(num) {
+      if (num === null || num === undefined || isNaN(num)) return '-';
+      return Math.round(num).toLocaleString('en-US');
+    }
+
+    function formatUSD(num) {
+      if (num === null || num === undefined || isNaN(num)) return '-';
+      return '$' + Number(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    // ==========================================
+    // 3. 渲染頂部架構流程卡片與分頁導覽
+    // ==========================================
+    function renderFlowCards() {
+      const container = document.getElementById('flow-cards-container');
+      // 依照圖片順序 F01, F02, F03, F04, F05, F06 排列
+      const orderedIds = ['F01', 'F02', 'F03', 'F04', 'F05', 'F06'];
+      container.innerHTML = orderedIds.map(id => {
+        const item = FORMS_META.find(f => f.id === id);
+        const isSelected = activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between gap-3 group
+            ${isSelected
+              ? 'bg-emerald-50/70 border-emerald-500 ring-1 ring-emerald-500 shadow-sm'
+              : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono-num text-xs font-bold px-2 py-1 rounded-md shrink-0
+                ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'}">
+                ${item.code}
+              </span>
+              <span class="font-bold text-sm text-slate-800 truncate">${item.title}</span>
+            </div>
+            <span class="text-xs font-medium shrink-0 px-2 py-0.5 rounded
+              ${isSelected ? 'text-emerald-800 bg-emerald-100/80' : 'text-slate-500 bg-slate-100'}">
+              ${item.flow}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSheetTabs() {
+      const tabsContainer = document.getElementById('sheet-tabs');
+      tabsContainer.innerHTML = FORMS_META.map(item => {
+        const isActive = activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap transition-all flex items-center gap-1.5
+            ${isActive ? 'sheet-tab-active' : 'sheet-tab-inactive'}">
+            <span class="w-2 h-2 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-slate-400'}"></span>
+            ${item.tabLabel}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      renderFlowCards();
+      renderSheetTabs();
+      renderActiveSheet();
+    }
+
+    // ==========================================
+    // 4. 渲染各工作表內容
+    // ==========================================
+    function renderActiveSheet() {
+      const meta = FORMS_META.find(f => f.id === activeTab);
+      const headerBar = document.getElementById('sheet-header-bar');
+      const contentArea = document.getElementById('sheet-content-area');
+      const specCard = document.getElementById('gsheet-spec-card');
+
+      headerBar.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-mono-num text-xs font-bold">${meta.code}</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">${meta.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
+              權責流向：${meta.flow}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">${meta.desc}</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500 shrink-0">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-slate-500"></i>
+            幣別：IDR (印尼盾) / USD
+          </span>
+        </div>
+      `;
+
+      // 渲染對應表格
+      if (activeTab === 'F06') contentArea.innerHTML = renderF06();
+      else if (activeTab === 'F01') contentArea.innerHTML = renderF01();
+      else if (activeTab === 'F02') contentArea.innerHTML = renderF02();
+      else if (activeTab === 'F03') contentArea.innerHTML = renderF03();
+      else if (activeTab === 'F04') contentArea.innerHTML = renderF04();
+      else if (activeTab === 'F05') contentArea.innerHTML = renderF05();
+
+      // 渲染底部 Google Sheets 技術規格卡片
+      specCard.innerHTML = `
+        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-3">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          <span>未來 Google Sheets 實作規格與防呆機制 (${meta.code})</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div class="bg-slate-800/80 rounded-lg p-3 border border-slate-700">
+            <div class="font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="function-square" class="w-3.5 h-3.5 text-sky-400"></i> 核心連動公式
+            </div>
+            <ul class="space-y-1 text-slate-300 font-mono-num text-[11px]">
+              ${meta.gsheetSpec.formulas.map(f => `<li class="break-all">• ${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-slate-800/80 rounded-lg p-3 border border-slate-700">
+            <div class="font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="list-checks" class="w-3.5 h-3.5 text-amber-400"></i> 資料驗證與下拉選單
+            </div>
+            <p class="text-slate-300">${meta.gsheetSpec.validation}</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-lg p-3 border border-slate-700">
+            <div class="font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-400"></i> 權限保護與 AI 邊界
+            </div>
+            <p class="text-slate-300">${meta.gsheetSpec.protection}</p>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    // ------------------------------------------
+    // F06：公司每週及每月財務總報表 (JOAN → 老闆)
+    // ------------------------------------------
+    function renderF06() {
+      return `
+        <!-- 關鍵營運 KPI 卡片 (2026年8月真實彙總數據) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
+              <span>2026年8月 總團數 / 總人數</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">全月結算</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl font-bold text-slate-900 font-mono-num">86 團</span>
+              <span class="text-sm font-semibold text-slate-600 font-mono-num">/ 570 人</span>
+            </div>
+            <div class="mt-1.5 text-[11px] text-slate-500">
+              大人 521 · 佔床 32 · 不佔床 8 · 領隊 10
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
+              <span>總團費營收 (權責發生制)</span>
+              <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">USD / IDR</span>
+            </div>
+            <div class="mt-2 text-xl font-bold text-slate-900 font-mono-num">
+              Rp 4,485,653,443
+            </div>
+            <div class="mt-1.5 text-xs font-medium text-slate-600 font-mono-num">
+              約 USD 250,683.01 (Payment Link 佔 57.7%)
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+            <div class="text-xs font-semibold text-emerald-800 flex items-center justify-between">
+              <span>公司總淨利 (TOTAL INCOME)</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-900 font-mono-num">淨利率 20.11%</span>
+            </div>
+            <div class="mt-2 text-xl font-bold text-emerald-700 font-mono-num">
+              Rp 902,247,407
+            </div>
+            <div class="mt-1.5 text-[11px] text-emerald-800">
+              團費毛利 Rp 549.07M + 自費購物佣金 Rp 353.18M
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
+            <div class="text-xs font-semibold text-indigo-800 flex items-center justify-between">
+              <span>未來 7 天預估可用現金水位</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white">AI 燈號：綠燈</span>
+            </div>
+            <div class="mt-2 text-xl font-bold text-indigo-900 font-mono-num">
+              Rp 1,410,000,000
+            </div>
+            <div class="mt-1.5 text-[11px] text-indigo-700">
+              尚有未扣抵 Floating 押金：Rp 10,750,000
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊 A：會計損益總覽 (權責發生制) -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-blue-600 text-white text-xs">區塊 A</span>
+              會計損益總覽（權責發生制 — 數據自動彙總自 F05 每團 Income Record）
+            </h4>
+            <span class="text-xs text-slate-500">依出團日認列營收與直接成本</span>
+          </div>
+
+          <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">統計期間</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">總團數</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">總人數 (PAX)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">總團費營收 (IDR)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">直接成本 (COST)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">團費本業毛利</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">本業毛利率</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">自費/購物/小費佣金</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-emerald-50 text-emerald-900">總淨利 (TOTAL INCOME)</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 經營結構分析 (唯讀)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">2026年8月 (全月結算)</td>
+                  <td class="py-3 px-3 text-right font-mono-num">86</td>
+                  <td class="py-3 px-3 text-right font-mono-num">570</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-medium">4,485,653,443</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-slate-600">3,936,581,730</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-semibold text-blue-700">549,071,713</td>
+                  <td class="py-3 px-3 text-right font-mono-num">12.24%</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-slate-700">353,175,694</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-bold text-emerald-700 bg-emerald-50/40">902,247,407</td>
+                  <td class="py-3 px-3 text-indigo-900 bg-indigo-50/30">
+                    NO SHOP 團佔比高仍維持 12.24% 本業毛利；Payment Link 刷卡收款達 Rp 2,590,192,967 (57.7%)。
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 text-slate-600">
+                  <td class="py-3 px-3 font-semibold text-slate-800 whitespace-nowrap">2026年8月 第1週 (8/1-8/7)</td>
+                  <td class="py-3 px-3 text-right font-mono-num">21</td>
+                  <td class="py-3 px-3 text-right font-mono-num">142</td>
+                  <td class="py-3 px-3 text-right font-mono-num">1,120,450,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num">982,110,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-blue-700">138,340,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num">12.35%</td>
+                  <td class="py-3 px-3 text-right font-mono-num">94,200,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-bold text-emerald-700 bg-emerald-50/40">232,540,000</td>
+                  <td class="py-3 px-3 text-indigo-900 bg-indigo-50/30">
+                    全數 21 團皆已完成 F03 結算鎖定。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 區塊 B：現金流與資金水位預測 (收付實現制) -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs">區塊 B</span>
+              現金流與資金水位預測（收付實現制 — 數據自動彙總自 F01、F03、F04）
+            </h4>
+            <span class="text-xs text-slate-500">與會計損益嚴格分開，專注實際銀行現金進出</span>
+          </div>
+
+          <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">資金預測區間</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">期初可用現金 (IDR)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">預計收現 (團費尾款/Link入帳/導遊繳回)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">預計付現 (F04供應商付款 + 導遊預支)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">期間現金淨流入/(流出)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-amber-50 text-amber-900">期末預估現金水位</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">未扣抵 Floating 押金</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 資金健康度預警 (唯讀)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">未來 7 天資金預測</td>
+                  <td class="py-3 px-3 text-right font-mono-num">1,250,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-emerald-700">+680,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-rose-600">-520,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-semibold text-emerald-700">+160,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-bold text-slate-900 bg-amber-50/50">1,410,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-slate-600">10,750,000</td>
+                  <td class="py-3 px-3 bg-indigo-50/30">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
+                      ● 綠燈（現金水位充裕）
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3 px-3 font-bold text-slate-900 whitespace-nowrap">未來 30 天資金預測</td>
+                  <td class="py-3 px-3 text-right font-mono-num">1,250,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-emerald-700">+2,850,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-rose-600">-2,410,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-semibold text-emerald-700">+440,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num font-bold text-slate-900 bg-amber-50/50">1,690,000,000</td>
+                  <td class="py-3 px-3 text-right font-mono-num text-slate-600">2,250,000</td>
+                  <td class="py-3 px-3 bg-indigo-50/30">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">
+                      ▲ 黃燈提醒：第 3 週有連假飯店訂金集中付款高峰
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // F01：導遊領款及追加款紀錄 (Efita → JOAN)
+    // ------------------------------------------
+    function toggleF01Approval(index) {
+      const item = f01Data[index];
+      item.status = item.status === '已核准/鎖定' ? '待核准' : '已核准/鎖定';
+      if (item.status === '已核准/鎖定') {
+        item.aiNote = '正常：JOAN 已核准並鎖定金額，可計入 F03 結算';
+      } else {
+        item.aiNote = '警示：尚未經 JOAN 核准，無法計入 F03 結算';
+      }
+      renderActiveSheet();
+      showToast(`領款單 ${item.id} 狀態已切換為「${item.status}」`);
+    }
+
+    function renderF01() {
+      const totalApproved = f01Data.filter(r => r.status === '已核准/鎖定').reduce((acc, r) => acc + r.actual, 0);
+      const totalPending = f01Data.filter(r => r.status !== '已核准/鎖定').reduce((acc, r) => acc + r.actual, 0);
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <div>已核准鎖定撥款總額：<span class="font-mono-num font-bold text-emerald-700 text-sm">${formatIDR(totalApproved)}</span></div>
+            <div>待 JOAN 核准金額：<span class="font-mono-num font-bold text-amber-600 text-sm">${formatIDR(totalPending)}</span></div>
+          </div>
+          <div class="text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-amber-600"></i>
+            提示：點擊「JOAN 核准狀態」按鈕可模擬簽核與鎖定效果
+          </div>
+        </div>
+
+        <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">領款單號</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">團號 (CODE GROUP)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">導遊 (GUIDE)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">領款類別</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">申請日期</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">核准預算 (IDR)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">實際撥款 (IDR)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">撥款方式</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Efita 經辦</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-amber-50 text-amber-900">JOAN 核准狀態 (互動)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 異常檢核 (唯讀)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${f01Data.map((row, idx) => {
+                const isLocked = row.status === '已核准/鎖定';
+                return `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-mono-num font-semibold text-slate-800 whitespace-nowrap">${row.id}</td>
+                    <td class="py-2.5 px-3 font-mono-num font-bold text-blue-700 whitespace-nowrap">${row.code}</td>
+                    <td class="py-2.5 px-3 font-medium whitespace-nowrap">${row.guide}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium ${row.type === '團中追加' ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-700'}">
+                        ${row.type}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3 font-mono-num text-slate-600 whitespace-nowrap">${row.date}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatNum(row.budget)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-semibold text-slate-900">${formatNum(row.actual)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${row.method}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${row.handler}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap bg-amber-50/30">
+                      <button onclick="toggleF01Approval(${idx})"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-all
+                        ${isLocked
+                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200'
+                          : 'bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200'}">
+                        <i data-lucide="${isLocked ? 'lock' : 'clock'}" class="w-3 h-3"></i>
+                        ${row.status}
+                      </button>
+                    </td>
+                    <td class="py-2.5 px-3 bg-indigo-50/20 ${row.aiNote.startsWith('警示') ? 'text-rose-700 font-medium' : 'text-slate-600'}">
+                      ${row.aiNote}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // F02：導遊每日支出表 (導遊 → Efita)
+    // ------------------------------------------
+    function toggleF02Doc(index) {
+      const item = f02Data[index];
+      if (item.docStatus === '缺憑證') {
+        item.docStatus = '已上傳';
+        item.recNo = 'REC-0802-99';
+        item.aiOcr = 'OCR 補件核對相符 (Rp 2,400,000)';
+        item.efitaCheck = '初審通過';
+        showToast(`已模擬上傳收據 ${item.recNo}，AI 警示解除`);
+      } else {
+        item.docStatus = '缺憑證';
+        item.recNo = '無收據';
+        item.aiOcr = '警示：缺憑證，超過現金免憑證上限 (Rp 500k)';
+        item.efitaCheck = '待補件';
+        showToast(`已模擬切換為「缺憑證」狀態`);
+      }
+      renderActiveSheet();
+    }
+
+    function renderF02() {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs">
+          <div class="text-slate-700">
+            <span class="font-bold">AI 收據 OCR 自動稽核規則：</span>
+            自動比對收據照片金額、日期與導遊填報數值；單筆現金支出超過 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono-num">Rp 500,000</code> 且未附收據者，系統自動標紅提醒 Efita 追件。
+          </div>
+          <div class="text-slate-500">點擊「憑證狀態」可模擬補上傳收據</div>
+        </div>
+
+        <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">支出日期</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">團號 (CODE GROUP)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">導遊</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">費用類別</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">項目明細</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">現金支出 (IDR)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">收據編號</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">憑證狀態 (互動)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">代收自費/佣金 (IDR)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI OCR 辨識與核對 (唯讀)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Efita 初審</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${f02Data.map((row, idx) => {
+                const isMissing = row.docStatus === '缺憑證';
+                return `
+                  <tr class="${isMissing ? 'bg-rose-50/40' : 'hover:bg-slate-50'}">
+                    <td class="py-2.5 px-3 font-mono-num text-slate-600 whitespace-nowrap">${row.date}</td>
+                    <td class="py-2.5 px-3 font-mono-num font-bold text-blue-700 whitespace-nowrap">${row.code}</td>
+                    <td class="py-2.5 px-3 font-medium whitespace-nowrap">${row.guide}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${row.cat}</span>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-800">${row.desc}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-semibold">${formatNum(row.amount)}</td>
+                    <td class="py-2.5 px-3 font-mono-num text-slate-600 whitespace-nowrap">${row.recNo}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <button onclick="toggleF02Doc(${idx})"
+                        class="px-2 py-0.5 rounded text-xs font-semibold border transition-all
+                        ${isMissing
+                          ? 'bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200'
+                          : 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200'}">
+                        ${row.docStatus}
+                      </button>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-semibold text-emerald-700">${formatNum(row.collect)}</td>
+                    <td class="py-2.5 px-3 bg-indigo-50/20 ${isMissing ? 'text-rose-700 font-semibold' : 'text-slate-600'}">
+                      ${row.aiOcr}
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded text-xs font-medium ${row.efitaCheck === '初審通過' ? 'bg-blue-50 text-blue-700' : 'bg-amber-100 text-amber-800'}">
+                        ${row.efitaCheck}
+                      </span>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // F03：導遊全團結算表 (導遊 + Efita → JOAN)
+    // ------------------------------------------
+    function toggleF03Lock(index) {
+      const item = f03Data[index];
+      item.joanLock = item.joanLock === '已鎖定' ? '未鎖定' : '已鎖定';
+      renderActiveSheet();
+      showToast(`結算單 ${item.stlId} (${item.code}) 已設為「${item.joanLock}」`);
+    }
+
+    function renderF03() {
+      return `
+        <div class="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-bold">自動結算公式邏輯：</span>
+            <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono-num">單團總成本 (COST) = F02導遊現金支出 + 公司代付成本</code> ｜
+            <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono-num">導遊應繳回淨額 = F01總領款 - F02現金支出 + F02代收自費佣金</code>
+          </div>
+          <span class="text-slate-500">鎖定後成本自動回寫 F05</span>
+        </div>
+
+        <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">結算單號</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">團號 (CODE GROUP)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">客人代表</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">導遊</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">PAX</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">F01 總領款</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">F02 現金支出</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">公司代付 (飯店/車)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-blue-50 text-blue-900">單團總成本 (COST)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">F02 代收自費/佣金</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-emerald-50 text-emerald-900">導遊應繳回/(補發)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">結算狀態</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 預算比對 (唯讀)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-amber-50 text-amber-900">JOAN 結帳鎖定</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${f03Data.map((row, idx) => {
+                const totalCost = row.f02Cash + row.companyPaid;
+                const netReturn = row.f01Total - row.f02Cash + row.f02Collect;
+                const isLocked = row.joanLock === '已鎖定';
+                return `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-mono-num font-semibold whitespace-nowrap">${row.stlId}</td>
+                    <td class="py-2.5 px-3 font-mono-num font-bold text-blue-700 whitespace-nowrap">${row.code}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${row.guest}</td>
+                    <td class="py-2.5 px-3 font-medium whitespace-nowrap">${row.guide}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num">${row.pax}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num">${formatNum(row.f01Total)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num">${formatNum(row.f02Cash)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num">${formatNum(row.companyPaid)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-bold text-blue-800 bg-blue-50/40">${formatNum(totalCost)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num">${formatNum(row.f02Collect)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-bold bg-emerald-50/40 ${netReturn >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
+                      ${netReturn >= 0 ? formatNum(netReturn) + ' (繳回)' : '(' + formatNum(Math.abs(netReturn)) + ') 補發'}
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium ${row.stlStatus === '已繳回結清' ? 'bg-slate-100 text-slate-700' : 'bg-amber-100 text-amber-800'}">
+                        ${row.stlStatus}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3 bg-indigo-50/20 text-slate-600">${row.aiCheck}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap bg-amber-50/30">
+                      <button onclick="toggleF03Lock(${idx})"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold border transition-all
+                        ${isLocked
+                          ? 'bg-slate-800 text-white border-slate-900 hover:bg-slate-700'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                        <i data-lucide="${isLocked ? 'lock' : 'unlock'}" class="w-3 h-3"></i>
+                        ${row.joanLock}
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // F04：每週支出及付款預算表 + Floating Cancel
+    // ------------------------------------------
+    function toggleF04Status(index) {
+      const item = f04WeeklyData[index];
+      item.status = item.status === '已核准' ? '待核准' : '已核准';
+      renderActiveSheet();
+      showToast(`付款排程 (${item.vendor}) 已更新為「${item.status}」`);
+    }
+
+    function renderF04() {
+      return `
+        <!-- 表 4A：每週預計支出與供應商付款排程 -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">表 4A</span>
+              每週預計支出與供應商付款排程（自動扣除同供應商 Floating 押金）
+            </h4>
+            <span class="text-xs text-slate-500">實際需付現金 = 應付總額 - 可扣抵 Floating 押金</span>
+          </div>
+
+          <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">預計付款週期</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">付款類別</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">對象 / 供應商</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">關聯團號</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">應付總額 (IDR)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap text-emerald-700">可扣抵 Floating 押金</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-blue-50 text-blue-900">本週實際需付現金</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">付款方式 / 卡號</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">付款期限</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-amber-50 text-amber-900">JOAN 核准 (互動)</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 資金預警 (唯讀)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${f04WeeklyData.map((row, idx) => {
+                  const netPay = row.gross - row.floatingDeduct;
+                  const isApproved = row.status === '已核准';
+                  return `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-mono-num font-medium whitespace-nowrap">${row.week}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${row.cat}</span></td>
+                      <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${row.vendor}</td>
+                      <td class="py-2.5 px-3 font-mono-num text-blue-700 whitespace-nowrap">${row.code}</td>
+                      <td class="py-2.5 px-3 text-right font-mono-num">${formatNum(row.gross)}</td>
+                      <td class="py-2.5 px-3 text-right font-mono-num font-semibold text-emerald-700">${row.floatingDeduct > 0 ? '-' + formatNum(row.floatingDeduct) : '0'}</td>
+                      <td class="py-2.5 px-3 text-right font-mono-num font-bold text-blue-900 bg-blue-50/40">${formatNum(netPay)}</td>
+                      <td class="py-2.5 px-3 font-mono-num whitespace-nowrap">${row.payMethod}</td>
+                      <td class="py-2.5 px-3 font-mono-num whitespace-nowrap">${row.due}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap bg-amber-50/30">
+                        <button onclick="toggleF04Status(${idx})"
+                          class="px-2.5 py-1 rounded text-xs font-semibold border transition-all
+                          ${isApproved
+                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                            : 'bg-amber-100 text-amber-800 border-amber-300'}">
+                          ${row.status}
+                        </button>
+                      </td>
+                      <td class="py-2.5 px-3 bg-indigo-50/20 ${row.aiAlert.startsWith('警示') ? 'text-rose-700 font-medium' : 'text-slate-600'}">
+                        ${row.aiAlert}
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 表 4B：取消團押金追蹤附表 (FLOATING CANCEL) -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-xs">表 4B</span>
+              取消團押金追蹤附表 (FLOATING CANCEL — 整合現有沖帳紀錄與未扣抵餘額預警)
+            </h4>
+            <span class="text-xs text-purple-800 font-semibold">未扣抵押金池總計：Rp 10,750,000</span>
+          </div>
+
+          <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">NO</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">原取消團號 (CODE GROUP)</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">飯店 / VILLA</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">原付款日</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">付款卡號</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">原始押金 (IDR)</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">沖帳扣抵日</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">轉入新團號</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">本次扣抵金額</th>
+                  <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-purple-50 text-purple-900">剩餘押金 (BALANCE)</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">有效期 (VALIDITY)</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">狀態標記</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 到期與沖銷提醒 (唯讀)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${f04FloatingData.map(row => {
+                  const isDone = row.status === 'CHECKED DONE';
+                  return `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-mono-num">${row.no}</td>
+                      <td class="py-2.5 px-3 font-mono-num font-bold text-slate-800 whitespace-nowrap">${row.origCode}</td>
+                      <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${row.hotel}</td>
+                      <td class="py-2.5 px-3 font-mono-num whitespace-nowrap">${row.origPayDate}</td>
+                      <td class="py-2.5 px-3 font-mono-num whitespace-nowrap">${row.card}</td>
+                      <td class="py-2.5 px-3 text-right font-mono-num">${formatNum(row.origDeposit)}</td>
+                      <td class="py-2.5 px-3 font-mono-num whitespace-nowrap">${row.deductDate}</td>
+                      <td class="py-2.5 px-3 font-mono-num font-semibold text-blue-700 whitespace-nowrap">${row.newCode}</td>
+                      <td class="py-2.5 px-3 text-right font-mono-num text-emerald-700">${formatNum(row.deductAmt)}</td>
+                      <td class="py-2.5 px-3 text-right font-mono-num font-bold bg-purple-50/40 ${row.balance > 0 ? 'text-purple-800' : 'text-slate-400'}">
+                        ${formatNum(row.balance)}
+                      </td>
+                      <td class="py-2.5 px-3 font-mono-num whitespace-nowrap">${row.validity}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-bold
+                          ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                          ${row.status}
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3 bg-indigo-50/20 text-slate-600">${row.aiNote}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // F05：每團 Income Record (收入會計 → JOAN)
+    // ------------------------------------------
+    function updateF05Filter(tag) {
+      f05FilterTag = tag;
+      renderActiveSheet();
+    }
+
+    function updateF05Search(val) {
+      f05SearchQuery = val.trim().toUpperCase();
+      renderActiveSheet();
+    }
+
+    function renderF05() {
+      const filtered = f05Data.filter(row => {
+        const matchTag = f05FilterTag === 'ALL' || row.tag === f05FilterTag;
+        const matchQuery = !f05SearchQuery ||
+          row.code.includes(f05SearchQuery) ||
+          row.guest.includes(f05SearchQuery) ||
+          row.guide.includes(f05SearchQuery);
+        return matchTag && matchQuery;
+      });
+
+      const tags = ['ALL', '一般團', 'NO SHOP', 'TRANSPORT ONLY', '外島團'];
+
+      return `
+        <!-- 篩選與搜尋工具列 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-600 mr-1">團型標籤篩選：</span>
+            ${tags.map(t => `
+              <button onclick="updateF05Filter('${t}')"
+                class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all
+                ${f05FilterTag === t
+                  ? 'bg-slate-800 text-white'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+                ${t === 'ALL' ? '全部團組 (顯示代表範例)' : t}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="relative w-full md:w-64">
+            <input type="text" value="${f05SearchQuery}" oninput="updateF05Search(this.value)"
+              placeholder="搜尋團號、客人姓名或導遊..."
+              class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2"></i>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto sheet-scroll border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-2.5 font-semibold whitespace-nowrap">NO.</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">團號 (CODE GROUP)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">外部單號/備註</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">客人代表 (GUEST NAME)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">導遊 (GUIDE)</th>
+                <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">人數明細<br><span class="text-[10px] font-normal text-slate-500">大/佔/不/嬰/領</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">TTL PAX</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">單價 (USD)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">總團費 (USD)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">收款通路</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">匯率 (KURS)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">總團費 (IDR)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-blue-50 text-blue-900">COST 成本 (串F03)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">團費毛利 (INCOME)</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">SOB/OPT/TIPS/COMM</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-emerald-50 text-emerald-900">總淨利 (TOTAL INCOME)</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">特殊屬性</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap bg-indigo-50/70 text-indigo-900">AI 檢核與異常備註 (唯讀)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${filtered.map(row => {
+                const income = row.totalIdr - row.cost;
+                const totalIncome = income + row.sobOptComm;
+                return `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-2.5 font-mono-num text-slate-500">${row.no}</td>
+                    <td class="py-2.5 px-3 font-mono-num font-bold text-blue-700 whitespace-nowrap">${row.code}</td>
+                    <td class="py-2.5 px-3 font-mono-num text-slate-500 whitespace-nowrap">${row.extRef}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-900 whitespace-nowrap">${row.guest}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${row.guide}</td>
+                    <td class="py-2.5 px-3 text-center font-mono-num text-slate-600 whitespace-nowrap">${row.paxStr}</td>
+                    <td class="py-2.5 px-2.5 text-right font-mono-num font-semibold">${row.ttlPax}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num">${formatUSD(row.feePerPax)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-semibold">${formatUSD(row.totalUsd)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium ${row.payChannel === 'PAYMENT LINK' ? 'bg-sky-100 text-sky-800' : 'bg-slate-100 text-slate-700'}">
+                        ${row.payChannel}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatNum(row.kurs)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-medium">${formatNum(row.totalIdr)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num text-blue-800 bg-blue-50/30">${formatNum(row.cost)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-semibold ${income >= 0 ? 'text-slate-800' : 'text-rose-600'}">${formatNum(income)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${formatNum(row.sobOptComm)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono-num font-bold text-emerald-700 bg-emerald-50/40">${formatNum(totalIncome)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-semibold
+                        ${row.tag === 'NO SHOP' ? 'bg-purple-100 text-purple-800' :
+                          row.tag === 'TRANSPORT ONLY' ? 'bg-amber-100 text-amber-800' :
+                          row.tag === '外島團' ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-700'}">
+                        ${row.tag}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3 bg-indigo-50/20 text-slate-600 whitespace-nowrap">${row.aiNote}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // 初始化渲染
+    window.onload = function () {
+      renderFlowCards();
+      renderSheetTabs();
+      renderActiveSheet();
+    };
+  </script>
+</body>
+</html>
