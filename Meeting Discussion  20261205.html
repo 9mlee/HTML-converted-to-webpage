@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>峇里島旅行社｜組織架構與財務管理作業總覽 V1.6</title>
+  <title>峇里島旅行社｜組織架構與財務管理作業總覽 V2.3（雙色區隔舒適版）</title>
   <style>
     :root {
       --primary-dark: #2C4A46;
@@ -12,17 +12,23 @@
       --sage-light: #EBF1EF;
       --card-bg: #F7F7F5;
       --page-bg: #ECEEEB;
-      --text-main: #222B29;
-      --text-muted: #52615E;
+
+      /* 低飽和度但色相明顯區隔：中文沉穩墨綠 / 印尼文柔和暖陶棕 */
+      --zh-text: #1E2E2B;
+      --zh-muted: #3A4D49;
+      --id-text: #7A5643;
+      --id-bg: rgba(122, 86, 67, 0.045);
+
       --border-line: #B8C7C3;
-      --accent-red: #C62828;
-      --accent-red-bg: #FFEBEE;
-      --warn-bg: #FFF8E7;
-      --warn-border: #D99B26;
-      --warn-text: #4A3B1C;
-      --ok-bg: #E8F4EE;
-      --ok-border: #2E7D5B;
-      --ok-text: #1B4D38;
+      --accent-red: #B84A4A;
+      --ok-bg: #EBF3EE;
+      --ok-border: #4A7C65;
+      --ok-text: #204233;
+      --ok-id: #785440;
+      --info-bg: #EEF3F6;
+      --info-border: #5A7D91;
+      --info-text: #274352;
+      --info-id: #7A5643;
     }
 
     * {
@@ -34,18 +40,82 @@
     body {
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--page-bg);
-      color: var(--text-main);
+      color: var(--zh-text);
       line-height: 1.65;
       padding: 24px 16px 48px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       background: #FFFFFF;
       border-radius: 12px;
       box-shadow: 0 8px 28px rgba(44, 74, 70, 0.12);
       overflow: hidden;
+    }
+
+    /* 中文與印尼文各自獨立的低飽和雙色系 */
+    .zh-text {
+      color: var(--zh-text);
+    }
+
+    .zh-muted {
+      color: var(--zh-muted);
+    }
+
+    .id-line {
+      display: block;
+      font-style: normal;
+      color: var(--id-text);
+      background-color: var(--id-bg);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 400;
+      margin-top: 4px;
+      font-size: 0.94em;
+    }
+
+    .id-inline {
+      color: var(--id-text);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .hero-banner .zh-text,
+    .hero-banner .hero-title,
+    .hero-banner .hero-sub {
+      color: #FFFFFF;
+    }
+
+    .hero-banner .id-line {
+      color: #EBD8C8;
+      background-color: rgba(255, 255, 255, 0.08);
+      font-weight: 400;
+    }
+
+    .hero-banner .id-inline {
+      color: #EBD8C8;
+    }
+
+    .confirmed-item .id-line {
+      color: var(--ok-id);
+      background-color: rgba(120, 84, 64, 0.06);
+    }
+
+    .cloud-box .id-line {
+      color: var(--info-id);
+      background-color: rgba(122, 86, 67, 0.06);
+    }
+
+    .red-highlight {
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    .red-highlight .id-line {
+      color: #A84A4A;
+      background-color: rgba(184, 74, 74, 0.06);
+      font-weight: 400;
     }
 
     /* 頂部橫幅 */
@@ -62,17 +132,16 @@
 
     .hero-sub {
       font-size: 14px;
-      letter-spacing: 0.08em;
-      color: #B9D1CC;
-      margin-bottom: 4px;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
       font-weight: 500;
     }
 
     .hero-title {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
     }
 
     .hero-meta {
@@ -84,9 +153,15 @@
     }
 
     .hero-meta span {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px 10px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
       border-radius: 4px;
+    }
+
+    .hero-meta span.status-badge {
+      background: #3D6E59;
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     .print-btn {
@@ -115,14 +190,14 @@
       padding: 24px 28px 36px;
     }
 
-    /* 頂部執行備註 */
+    /* 頂部執行與雲端建置原則 */
     .exec-banner {
       background: var(--sage-light);
       border-left: 4px solid var(--primary-dark);
-      padding: 12px 16px;
+      padding: 14px 16px;
       border-radius: 6px;
       font-size: 14px;
-      color: var(--text-main);
+      color: var(--zh-text);
       margin-bottom: 24px;
     }
 
@@ -143,21 +218,21 @@
     }
 
     .major-title-bar h2 {
-      font-size: 19px;
+      font-size: 18.5px;
       color: var(--primary-dark);
       font-weight: 700;
     }
 
     .major-badge {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--primary-dark);
       background: var(--sage-header);
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
-    /* 部門卡片（比照原圖鼠尾草綠標題列） */
+    /* 部門卡片 */
     .dept-card {
       background: var(--card-bg);
       border: 1px solid #DCE3E0;
@@ -168,13 +243,19 @@
 
     .dept-header {
       background: var(--sage-header);
-      padding: 9px 16px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
       font-size: 15px;
       color: var(--primary-dark);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dept-header .id-line {
+      background-color: rgba(122, 86, 67, 0.08);
     }
 
     .dept-count {
@@ -192,13 +273,13 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .role-name {
       font-size: 16px;
       font-weight: 700;
-      color: #162220;
+      color: var(--zh-text);
     }
 
     .role-divider {
@@ -227,14 +308,14 @@
     }
 
     .tag-pill.pending {
-      background: #FDECEA;
+      background: #F9ECEC;
       color: var(--accent-red);
-      border: 1px solid #F5C2C0;
+      border: 1px solid #E4C2C2;
     }
 
     .role-desc {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--zh-muted);
       margin-bottom: 10px;
     }
 
@@ -248,7 +329,7 @@
 
     .tree-item {
       position: relative;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
     }
 
     .tree-item:last-child {
@@ -265,41 +346,15 @@
       background: var(--border-line);
     }
 
-    /* 警示、紅字與待釐清框 */
-    .red-highlight {
-      color: var(--accent-red);
-      font-weight: 700;
-    }
-
-    .red-box {
-      margin-top: 6px;
-      padding: 7px 10px;
-      background: var(--accent-red-bg);
-      border-left: 3px solid var(--accent-red);
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--accent-red);
-      font-weight: 600;
-    }
-
-    .clarify-note {
+    /* 規範提示框 */
+    .cloud-box {
       margin-top: 6px;
       padding: 8px 11px;
-      background: var(--warn-bg);
-      border-left: 3px solid var(--warn-border);
+      background: var(--info-bg);
+      border-left: 3px solid var(--info-border);
       border-radius: 4px;
       font-size: 13px;
-      color: var(--warn-text);
-    }
-
-    .eval-note {
-      margin-top: 6px;
-      padding: 7px 10px;
-      background: #EEF3F2;
-      border-left: 3px solid #607D78;
-      border-radius: 4px;
-      font-size: 13px;
-      color: #2E3D3A;
+      color: var(--info-text);
     }
 
     .sub-block-divider {
@@ -311,7 +366,7 @@
     /* 跨部門流向三欄卡片 */
     .flow-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -326,15 +381,15 @@
     .flow-box h4 {
       font-size: 14px;
       color: var(--primary-dark);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .flow-box p {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--zh-muted);
     }
 
-    /* 三級授權階梯 */
+    /* 授權與撥款規範卡片 */
     .tier-card {
       background: #FFFFFF;
       border: 1px solid #CBD6D3;
@@ -345,7 +400,7 @@
     }
 
     .tier-card.parallel {
-      border-left-color: #2E7D5B;
+      border-left-color: #4A7C65;
       background: #F9FCFA;
     }
 
@@ -353,7 +408,7 @@
       font-weight: 700;
       font-size: 14.5px;
       color: var(--primary-dark);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -363,7 +418,7 @@
     /* 導遊四階段卡片 */
     .stage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
@@ -378,14 +433,14 @@
     .stage-box h4 {
       font-size: 15px;
       color: var(--primary-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       border-bottom: 1px solid #E5ECEA;
-      padding-bottom: 5px;
+      padding-bottom: 6px;
     }
 
     .stage-box p {
       font-size: 13.5px;
-      color: var(--text-main);
+      color: var(--zh-text);
     }
 
     .formula-banner {
@@ -393,10 +448,16 @@
       color: #FFFFFF;
       padding: 10px 12px;
       border-radius: 6px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
-      margin-top: 6px;
+      margin-top: 8px;
+    }
+
+    .formula-banner .id-line {
+      color: #EBD8C8;
+      background-color: rgba(255, 255, 255, 0.08);
+      font-weight: 400;
     }
 
     /* 表單表格 */
@@ -414,23 +475,54 @@
       background: var(--sage-header);
       color: var(--primary-dark);
       text-align: left;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-weight: 700;
     }
 
     .form-table td {
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-bottom: 1px solid #E6ECEA;
+      vertical-align: top;
     }
 
     .form-table tr:last-child td {
       border-bottom: none;
     }
 
-    /* 已確認定案（綠色卡片） */
+    .role-badge-in {
+      display: inline-block;
+      background: #E7F0F5;
+      color: #365C70;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .role-badge-out {
+      display: inline-block;
+      background: #F7EFE6;
+      color: #7D542E;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .role-badge-sup {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    /* 已確認定案（柔和綠色卡片） */
     .confirmed-card {
       background: var(--ok-bg);
-      border: 1px solid #B7DEC9;
+      border: 1px solid #C2DBD0;
       border-left: 5px solid var(--ok-border);
       border-radius: 8px;
       padding: 16px 18px;
@@ -439,7 +531,7 @@
     .confirmed-item {
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px dashed #B7DEC9;
+      border-bottom: 1px dashed #C2DBD0;
     }
 
     .confirmed-item:last-child {
@@ -451,37 +543,12 @@
     .confirmed-item h4 {
       font-size: 15px;
       color: var(--ok-text);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .confirmed-item p {
       font-size: 13.5px;
-      color: #244737;
-    }
-
-    /* 管理層尚待核定（暖琥珀卡片） */
-    .pending-card {
-      background: var(--warn-bg);
-      border: 1px solid #EED69B;
-      border-left: 5px solid var(--warn-border);
-      border-radius: 8px;
-      padding: 16px 18px;
-    }
-
-    .pending-list {
-      list-style: none;
-    }
-
-    .pending-list li {
-      font-size: 14px;
-      color: var(--warn-text);
-      padding: 7px 0;
-      border-bottom: 1px dashed #E6CFA0;
-    }
-
-    .pending-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+      color: var(--ok-text);
     }
 
     /* 頁尾 */
@@ -494,7 +561,7 @@
       flex-wrap: wrap;
       gap: 8px;
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--zh-muted);
     }
 
     /* 列印模式最佳化 */
@@ -511,7 +578,7 @@
       .print-btn {
         display: none;
       }
-      .dept-card, .tier-card, .stage-box, .confirmed-card, .pending-card {
+      .dept-card, .tier-card, .stage-box, .confirmed-card {
         break-inside: avoid;
       }
     }
@@ -522,69 +589,90 @@
     <!-- 頂部橫幅 -->
     <header class="hero-banner">
       <div>
-        <div class="hero-sub">峇里島旅行社｜內部管理制度與人員配置</div>
-        <h1 class="hero-title">組織架構與財務管理作業總覽</h1>
+        <div class="hero-sub">
+          峇里島旅行社｜內部管理制度與人員配置
+          <span class="id-line">Agen Perjalanan Bali | Sistem Manajemen Internal &amp; Susunan Staf</span>
+        </div>
+        <h1 class="hero-title">
+          組織架構與財務管理作業總覽
+          <span class="id-line">Ringkasan Struktur Organisasi &amp; SOP Manajemen Keuangan</span>
+        </h1>
         <div class="hero-meta">
-          <span>文件版本：V1.6 整合修訂版</span>
-          <span>規劃編制 11 人（已列名 9 人｜待補 2 人）</span>
-          <span>適用對象：全體部門、導遊及管理層</span>
+          <span class="status-badge">文件版本：V2.3 雙色區隔舒適版 <span class="id-inline">| Versi V2.3 Final (ZH-ID)</span></span>
+          <span>規劃編制 11 人（已列名 9 人｜待補 2 人） <span class="id-inline">| Rencana 11 Staf (9 Terisi | 2 Lowong)</span></span>
+          <span>適用對象：全體部門、導遊及管理層 <span class="id-inline">| Berlaku: Semua Divisi, Guide &amp; Manajemen</span></span>
         </div>
       </div>
-      <button class="print-btn" onclick="window.print()">列印 / 匯出 PDF</button>
+      <button class="print-btn" onclick="window.print()">列印 / 匯出 PDF <span style="font-weight:500;color:#7A5643;">| Cetak / PDF</span></button>
     </header>
 
     <main class="content-body">
-      <!-- 執行與優化備註 -->
+      <!-- 執行與雲端建置原則 -->
       <div class="exec-banner">
-        <strong>執行與優化備註：</strong>現有工作流程為初步整合架構，尚待細節修正；日後將陸續根據實際營運與工作現況，由財務主管 <strong>JOAN（喬安）</strong> 統籌調整並整合跨部門工作流。
+        <strong>雲端化建置與制度試行原則：</strong>
+        公司共用雲端訂單資料庫與財務報表表格統一由財務主管 <strong>JOAN（喬安）</strong> 建置，讓訂房專員與對接窗口可即時查詢訂房內容、更新進度及確認取消狀態，並方便老闆隨時線上查閱財務報表；制度上線試行後，由 JOAN 依實際營運與工作現況持續調整優化。
+        <span class="id-line"><strong>Prinsip Pembangunan Cloud &amp; Uji Coba SOP:</strong> Basis data pesanan cloud bersama dan tabel laporan keuangan perusahaan dibangun secara terpadu oleh Manajer Keuangan JOAN, agar staf reservasi dan PIC dapat memantau detail pesanan, pembaruan progres, serta status pembatalan secara real-time, sekaligus memudahkan Bos memeriksa laporan keuangan kapan saja. Setelah SOP berjalan pada tahap uji coba, JOAN akan terus menyesuaikan dan mengoptimalkannya sesuai kondisi operasional dan kerja aktual.</span>
       </div>
 
       <!-- 一、組織架構與直屬分工 -->
       <section class="major-section">
         <div class="major-title-bar">
-          <h2>一、組織架構與直屬分工</h2>
-          <span class="major-badge">規劃編制 11 人｜已列名 9 人｜待補 2 人</span>
+          <h2>
+            一、組織架構與直屬分工
+            <span class="id-line">I. Struktur Organisasi &amp; Pembagian Tugas Langsung</span>
+          </h2>
+          <span class="major-badge">規劃編制 11 人｜已列名 9 人｜待補 2 人 <span class="id-inline">| 11 Staf (9 Terisi | 2 Lowong)</span></span>
         </div>
 
         <!-- 1. 住宿部 -->
         <div class="dept-card">
           <div class="dept-header">
-            <span>1. 住宿部</span>
-            <span class="dept-count">4 人</span>
+            <span>
+              1. 住宿部
+              <span class="id-line">1. Divisi Akomodasi</span>
+            </span>
+            <span class="dept-count">4 人 <span class="id-inline">| 4 Orang</span></span>
           </div>
           <div class="dept-body">
             <div class="role-head">
               <span class="role-name">Effendy</span>
               <span class="role-divider">|</span>
-              <span class="role-title">飯店／Villa 經理</span>
-              <span class="tag-pill">財務第二層平行核准權</span>
+              <span class="role-title">飯店／Villa 經理 <span class="id-inline">| Manajer Hotel &amp; Villa</span></span>
+              <span class="tag-pill">現場平行核准權 <span style="color:#EBD8C8;font-weight:400;">| Persetujuan Lapangan Paralel</span></span>
             </div>
-            <p class="role-desc">管理飯店合作、開發飯店合作機會，洽談合約房價與訂房條件，分派訂單，處理缺房及取消費。</p>
+            <p class="role-desc">
+              管理飯店合作、開發飯店合作機會，洽談合約房價與訂房條件，分派訂單，處理缺房及取消費。
+              <span class="id-line">Mengelola kerja sama hotel, mengembangkan peluang kerja sama hotel baru, menegosiasikan harga kontrak dan syarat reservasi, mendistribusikan pesanan, serta menangani kekurangan kamar (full booked) dan biaya pembatalan (cancellation fee).</span>
+            </p>
 
             <div class="tree-list">
               <div class="tree-item">
                 <div class="role-head">
                   <span class="role-name">Eka</span>
                   <span class="role-divider">|</span>
-                  <span class="role-title">訂房專員</span>
-                  <span class="tag-pill sub">對接窗口：Teddy（俊仁）</span>
+                  <span class="role-title">訂房專員（主責單／雙號團） <span class="id-inline">| Staf Reservasi (PJ Grup Ganjil/Genap)</span></span>
+                  <span class="tag-pill sub">對接窗口：Teddy（俊仁） <span class="id-inline">| PIC: Teddy</span></span>
                 </div>
-                <p class="role-desc">負責 Teddy（俊仁）案件的查房、詢價、下訂及入住確認。</p>
+                <p class="role-desc">
+                  因 Teddy 團量約占公司七成，與 Nanda 共同分攤 Teddy 案件之查房、詢價、下訂及入住確認，採每團一人主責制。
+                  <span class="id-line">Karena volume grup Teddy sekitar 70% dari total perusahaan, berbagi tugas bersama Nanda untuk pengecekan kamar, permintaan harga, pemesanan, dan konfirmasi check-in grup Teddy, dengan sistem 1 penanggung jawab utama per grup.</span>
+                </p>
               </div>
 
               <div class="tree-item">
                 <div class="role-head">
                   <span class="role-name">Nanda</span>
                   <span class="role-divider">|</span>
-                  <span class="role-title">訂房專員</span>
-                  <span class="tag-pill sub">對接窗口：Teddy（俊仁）</span>
+                  <span class="role-title">訂房專員（主責單／雙號團） <span class="id-inline">| Staf Reservasi (PJ Grup Ganjil/Genap)</span></span>
+                  <span class="tag-pill sub">對接窗口：Teddy（俊仁） <span class="id-inline">| PIC: Teddy</span></span>
                 </div>
-                <p class="role-desc">負責 Teddy（俊仁）案件的訂房作業，與 Eka 依訂單量分工並互為代理。</p>
-                <div class="eval-note">
-                  <strong>【作業配置評估備註】</strong>Eka 與 Nanda 是否存在重工？需評估 Teddy 案件量是否確實需要兩位專員協助，抑或為因應當地飯店溝通與作業風情所設置的配套分工。
-                </div>
-                <div class="red-box">
-                  對接窗口：Teddy（俊仁）— 後續須建立協作雲端資料庫，以確保雙方同時在雲端可即時查詢訂房內容、更新狀態或取消現況。
+                <p class="role-desc">
+                  與 Eka 共同分攤 Teddy 案件訂房作業並互為代理。原則上依團號單、雙號派單（每團由一人主責），亦開放兩位專員評估更公平、便利作業的分派方式。
+                  <span class="id-line">Berbagi tugas reservasi grup Teddy bersama Eka dan saling menjadi backup. Pada prinsipnya pembagian pesanan berdasarkan nomor grup ganjil/genap (1 penanggung jawab utama per grup), serta terbuka bagi keduanya untuk mengusulkan cara pembagian yang lebih adil dan praktis.</span>
+                </p>
+                <div class="cloud-box">
+                  <strong>雲端訂單協作：</strong>建立共用雲端訂單資料庫，供訂房專員（Eka / Nanda）與對接窗口（Teddy）即時查詢訂房內容、更新進度及確認取消狀態。
+                  <span class="id-line"><strong>Kolaborasi Pesanan Cloud:</strong> Membangun basis data pesanan cloud bersama agar staf reservasi (Eka / Nanda) dan PIC (Teddy) dapat melihat detail reservasi, memperbarui progres, dan mengonfirmasi status pembatalan secara real-time.</span>
                 </div>
               </div>
 
@@ -592,18 +680,23 @@
                 <div class="role-head">
                   <span class="role-name">Daniel</span>
                   <span class="role-divider">|</span>
-                  <span class="role-title">訂房專員</span>
-                  <span class="tag-pill sub">喬瑞對接窗口：許靜茹</span>
+                  <span class="role-title">訂房專員 <span class="id-inline">| Staf Reservasi</span></span>
+                  <span class="tag-pill sub">喬瑞對接窗口：許靜茹 <span class="id-inline">| PIC Qiaorui: Xu Jingru</span></span>
                 </div>
-                <p class="role-desc">負責喬瑞案件的訂房、異動及入住確認。</p>
-                <div class="red-box">
-                  喬瑞對接窗口：許靜茹 — 後續須建立協作雲端資料庫，以確保雙方同時在雲端可即時查詢訂房內容、更新狀態或取消現況。
+                <p class="role-desc">
+                  負責喬瑞案件的訂房、異動及入住確認。
+                  <span class="id-line">Bertanggung jawab atas reservasi, perubahan data, dan konfirmasi check-in untuk kasus/grup Qiaorui.</span>
+                </p>
+                <div class="cloud-box">
+                  <strong>雲端訂單協作：</strong>納入共用雲端訂單資料庫，供訂房專員（Daniel）與喬瑞對接窗口（許靜茹）即時查詢訂房內容、更新進度及確認取消狀態。
+                  <span class="id-line"><strong>Kolaborasi Pesanan Cloud:</strong> Dimasukkan ke dalam basis data pesanan cloud bersama agar staf reservasi (Daniel) dan PIC Qiaorui (Xu Jingru) dapat melihat detail reservasi, memperbarui progres, dan mengonfirmasi status pembatalan secara real-time.</span>
                 </div>
               </div>
             </div>
 
             <div class="sub-block-divider" style="font-size: 13.5px; color: var(--primary-dark); font-weight: 600;">
               ※ 財務對接原則：以上三位訂房專員（Eka / Nanda / Daniel）均須將訂房付款資料統一交由支出會計（Efita）核算請款。
+              <span class="id-line">※ Prinsip Koordinasi Keuangan: Ketiga staf reservasi (Eka / Nanda / Daniel) wajib menyerahkan seluruh data pembayaran reservasi kepada Akuntan Pengeluaran (Efita) untuk perhitungan dan proses pembayaran/tagihan.</span>
             </div>
           </div>
         </div>
@@ -611,26 +704,35 @@
         <!-- 2. Teddy 對接與團務 -->
         <div class="dept-card">
           <div class="dept-header">
-            <span>2. Teddy 對接與團務</span>
-            <span class="dept-count">2 人</span>
+            <span>
+              2. Teddy 對接與團務
+              <span class="id-line">2. Koordinasi Teddy &amp; Operasional Grup (Tour)</span>
+            </span>
+            <span class="dept-count">2 人 <span class="id-inline">| 2 Orang</span></span>
           </div>
           <div class="dept-body">
             <div class="role-head">
               <span class="role-name">Shelly</span>
               <span class="role-divider">|</span>
-              <span class="role-title">Teddy 窗口暨團務經理</span>
-              <span class="tag-pill">財務第二層平行核准權</span>
+              <span class="role-title">Teddy 窗口暨團務經理 <span class="id-inline">| PIC Teddy &amp; Manajer Operasional Grup</span></span>
+              <span class="tag-pill">現場平行核准權 <span style="color:#EBD8C8;font-weight:400;">| Persetujuan Lapangan Paralel</span></span>
             </div>
-            <p class="role-desc">對接 Teddy（俊仁），確認重大異動、導遊及用車安排，處理出團突發狀況。</p>
+            <p class="role-desc">
+              對接 Teddy（俊仁），確認重大異動、導遊及用車安排，處理出團突發狀況。
+              <span class="id-line">Menjadi kontak utama untuk Teddy, mengonfirmasi perubahan besar, mengatur jadwal guide dan kendaraan, serta menangani situasi darurat/mendadak saat operasional grup berjalan.</span>
+            </p>
 
             <div class="tree-list">
               <div class="tree-item">
                 <div class="role-head">
                   <span class="role-name">Ani</span>
                   <span class="role-divider">|</span>
-                  <span class="role-title">行程預訂助理</span>
+                  <span class="role-title">行程預訂助理 <span class="id-inline">| Asisten Reservasi Itinerary</span></span>
                 </div>
-                <p class="role-desc">直屬 Shelly。依確認行程向餐廳訂位並預訂活動，確認日期、時段及人數，處理改訂或取消，並將預訂結果即時更新至團單。</p>
+                <p class="role-desc">
+                  直屬 Shelly。依確認行程向餐廳訂位並預訂活動，確認日期、時段及人數，處理改訂或取消，並將預訂結果即時更新至團單。
+                  <span class="id-line">Melapor langsung kepada Shelly. Melakukan reservasi restoran dan aktivitas sesuai itinerary terkonfirmasi, memastikan tanggal, waktu, dan jumlah tamu, menangani perubahan atau pembatalan, serta memperbarui hasil reservasi ke lembar grup (團單) secara langsung.</span>
+                </p>
               </div>
             </div>
           </div>
@@ -639,27 +741,42 @@
         <!-- 3. Agent 對接與報價 -->
         <div class="dept-card">
           <div class="dept-header">
-            <span>3. Agent 對接與報價</span>
-            <span class="dept-count">2 人（待補 1 人）</span>
+            <span>
+              3. Agent 對接與報價
+              <span class="id-line">3. Koordinasi Agent &amp; Quotation (Penawaran Harga)</span>
+            </span>
+            <span class="dept-count">2 人（待補 1 人） <span class="id-inline">| 2 Orang (1 Lowong)</span></span>
           </div>
           <div class="dept-body">
             <div class="role-head">
               <span class="role-name">Selvia</span>
               <span class="role-divider">|</span>
-              <span class="role-title">行程翻譯與報價經理</span>
+              <span class="role-title">行程翻譯與報價經理 <span class="id-inline">| Manajer Penerjemahan Itinerary &amp; Quotation</span></span>
+              <span class="tag-pill sub">台灣 Agent 主要窗口：富凱 <span class="id-inline">| PIC Utama Agent Taiwan: Fu Kai</span></span>
             </div>
-            <p class="role-desc">管理所負責的 Agent，確認行程翻譯、供應商條件及最終報價。每月核計全公司出缺勤、請假與加班時數，將確認後的出勤表交由財務主管 JOAN（喬安）核算薪資。</p>
-            <div class="clarify-note">
-              <strong>【職責待釐清備註】</strong>①「行程翻譯」是否指將 Teddy（俊仁）交付之中文行程翻譯為印尼文供當地執行；②「供應商條件及最終報價」是否指與飯店及餐廳取得之合約條件與報價。
-            </div>
+            <p class="role-desc">
+              ① <strong>行程翻譯：</strong>將 Teddy（俊仁）提供的中文行程翻譯為印尼文，供當地執行團隊使用。
+              <span class="id-line">① Terjemahan Itinerary: Menerjemahkan itinerary berbahasa Mandarin dari Teddy ke bahasa Indonesia untuk kebutuhan eksekusi tim lokal.</span>
+            </p>
+            <p class="role-desc">
+              ② <strong>對外報價：</strong>彙整飯店、餐廳及行程項目報價提供予台灣 Agent（主要窗口為<strong>富凱</strong>），並管理供應商條件與最終報價。
+              <span class="id-line">② Quotation Eksternal: Mengompilasi harga hotel, restoran, dan item aktivitas/itinerary untuk diberikan kepada Agent Taiwan (PIC utama: Fu Kai), serta mengelola syarat vendor dan harga final.</span>
+            </p>
+            <p class="role-desc">
+              ③ <strong>考勤統計：</strong>每月核計出缺勤、請假與加班時數，將確認後的出勤表交由財務主管 JOAN（喬安）核算薪資。
+              <span class="id-line">③ Rekap Kehadiran: Menghitung kehadiran, cuti, dan jam lembur setiap bulan, lalu menyerahkan rekap absensi yang telah dikonfirmasi kepada Manajer Keuangan JOAN untuk perhitungan gaji.</span>
+            </p>
 
             <div class="tree-list">
               <div class="tree-item">
                 <div class="role-head">
                   <span class="role-name">行程與報價助理</span>
-                  <span class="tag-pill pending">待補</span>
+                  <span class="tag-pill pending">待補 <span style="color:#7A5643;font-weight:500;">| Lowong</span></span>
                 </div>
-                <p class="role-desc">整理 Agent 需求、餐廳和活動詢價、成本及行程初稿；發送已確認版本，並追蹤報價回覆。</p>
+                <p class="role-desc">
+                  整理 Agent 需求、餐廳和活動詢價、成本及行程初稿；發送已確認版本，並追蹤報價回覆。
+                  <span class="id-line">Menyusun permintaan Agent, meminta harga restoran dan aktivitas, menghitung biaya, serta membuat draf awal itinerary; mengirimkan versi terkonfirmasi dan memantau balasan quotation.</span>
+                </p>
               </div>
             </div>
           </div>
@@ -668,27 +785,37 @@
         <!-- 4. 財務部 -->
         <div class="dept-card">
           <div class="dept-header">
-            <span>4. 財務部</span>
-            <span class="dept-count">3 人（待補 1 人）</span>
+            <span>
+              4. 財務部
+              <span class="id-line">4. Divisi Keuangan</span>
+            </span>
+            <span class="dept-count">3 人（待補 1 人） <span class="id-inline">| 3 Orang (1 Lowong)</span></span>
           </div>
           <div class="dept-body">
             <div class="role-head">
               <span class="role-name">JOAN（喬安）</span>
               <span class="role-divider">|</span>
-              <span class="role-title">財務主管</span>
-              <span class="tag-pill">最終覆核與財務監督</span>
+              <span class="role-title">財務主管 <span class="id-inline">| Manajer Keuangan</span></span>
+              <span class="tag-pill">最終覆核、制度建置與財務監督 <span style="color:#EBD8C8;font-weight:400;">| Review Akhir, Sistem &amp; Pengawasan</span></span>
             </div>
-            <p class="role-desc">依 Selvia 提供的出勤表核算薪資，將薪資明細與應付總額送股東核准。核對銀行入帳及公司付款、覆核逐團結算，編製每週財務報告、月度損益與資金預測，監督財務制度執行並呈報老闆。</p>
+            <p class="role-desc">
+              依 Selvia 提供的出勤表核算薪資並送股東核准；建置雲端表格與資料庫，核對銀行入帳及公司付款、覆核逐團結算，編製每週財務報告、月度損益與資金預測，監督制度執行並呈報老闆。
+              <span class="id-line">Menghitung gaji berdasarkan rekap absensi dari Selvia dan mengajukannya ke pemegang saham untuk disetujui; membangun tabel dan basis data cloud, mencocokkan uang masuk bank dan pembayaran perusahaan, me-review settlement per grup, menyusun laporan keuangan mingguan, laba rugi bulanan, dan proyeksi arus kas, mengawasi pelaksanaan SOP, serta melaporkannya kepada Bos.</span>
+            </p>
 
             <div class="tree-list">
               <div class="tree-item">
                 <div class="role-head">
-                  <span class="role-name">收入會計</span>
-                  <span class="tag-pill pending">待補</span>
+                  <span class="role-name">收入會計（待補進人員） <span class="id-inline">| Akuntan Pendapatan (Dalam Proses Rekrutmen)</span></span>
+                  <span class="tag-pill pending">待補進人員 <span style="color:#7A5643;font-weight:500;">| Lowong (Perekrutan)</span></span>
                 </div>
                 <p class="role-desc">
-                  編製逐團 Income Record，整理團費、匯率及加收款，核對銀行入帳與未收款，核對導遊實際開銷、憑證及卡帳。每月 10 日前提供上月報表。
-                  <span class="red-highlight">（增聘後正式落實「收支分離」制度，現階段由 Efita 暫代收款核對）</span>
+                  編製逐團 Income Record，整理團費、匯率及加收款，核對銀行入帳與未收款；<strong>負責導遊返團後之實際開銷、憑證核對及全團結算</strong>，並於每月 10 日前提供上月報表。
+                  <span class="red-highlight">
+                    （增聘後正式落實「收支分離」制度；現階段收入核對與導遊結算核對由 Efita 暫代，Efita 忙碌時由 JOAN 直接處理）
+                    <span class="id-line">(Setelah terisi, sistem pemisahan pemasukan &amp; pengeluaran dijalankan penuh; saat ini pemeriksaan pemasukan dan settlement guide sementara dibantu oleh Efita, dan jika Efita sibuk ditangani langsung oleh JOAN)</span>
+                  </span>
+                  <span class="id-line">Membuat Income Record per grup, merekap biaya tour, kurs, dan biaya tambahan, mencocokkan uang masuk bank serta piutang/belum tertagih; bertanggung jawab memeriksa pengeluaran aktual guide setelah kembali tour, mencocokkan bukti/bon, serta menyelesaikan settlement grup, dan menyerahkan laporan bulan lalu sebelum tanggal 10 setiap bulan.</span>
                 </p>
               </div>
 
@@ -696,204 +823,336 @@
                 <div class="role-head">
                   <span class="role-name">Efita</span>
                   <span class="role-divider">|</span>
-                  <span class="role-title">支出會計暨出納</span>
-                  <span class="tag-pill sub">現階段執行核心</span>
+                  <span class="role-title">支出會計暨出納 <span class="id-inline">| Akuntan Pengeluaran &amp; Kasir</span></span>
+                  <span class="tag-pill sub">支出執行與現金出納 <span class="id-inline">| Eksekusi Pengeluaran &amp; Kas</span></span>
                 </div>
-                <p class="role-desc">核算飯店訂金與尾款並追蹤期限，統一對接訂房刷卡請款（接收三位訂房專員之付款資料）。處理非薪資支出與報銷，負責導遊事前領款、追加款核發與返團餘款收回及每日憑證核對，每週提供下週付款預算，每月核算水電等固定支出。</p>
+                <p class="role-desc">
+                  核算飯店訂金與尾款並追蹤期限，統一對接訂房刷卡請款（接收三位訂房專員之付款資料）。處理非薪資支出與報銷，負責導遊出團前領款、帶團實報實銷追加款核發、返團補款撥付及每日支出表收件，每週提供下週付款預算，每月核算水電等固定支出。
+                  <span class="id-line">Menghitung DP dan pelunasan hotel serta memantau jatuh tempo, menjadi satu pintu penagihan/pembayaran kartu kredit reservasi (menerima data pembayaran dari ketiga staf reservasi). Menangani pengeluaran non-gaji dan reimbursement, pengambilan uang jalan guide sebelum berangkat, pencairan dana tambahan (top-up) berdasarkan pengeluaran aktual, pencairan kekurangan dana setelah kembali tour, serta penerimaan form pengeluaran harian; memberikan anggaran pembayaran minggu depan setiap minggu, dan menghitung biaya tetap bulanan seperti listrik/air.</span>
+                </p>
               </div>
             </div>
 
-            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--text-main);">
+            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--zh-text);">
               <strong>薪資核准與付款獨立原則：</strong>股東核准後由授權人員匯款。個人薪資明細限 JOAN（喬安）與股東查閱，由 JOAN 提供薪資總額，供每月固定支出及付款預算彙總。
+              <span class="id-line"><strong>Prinsip Independen Persetujuan &amp; Pembayaran Gaji:</strong> Setelah disetujui pemegang saham, transfer dilakukan oleh pihak berwenang. Rincian gaji individu hanya dapat diakses oleh JOAN dan pemegang saham; JOAN memberikan total gaji untuk rekap biaya tetap bulanan dan anggaran pembayaran.</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 二、跨部門協作與財務三級授權核准機制 -->
+      <!-- 二、跨部門協作與現場授權、追加款規範 -->
       <section class="major-section">
         <div class="major-title-bar">
-          <h2>二、跨部門協作與財務三級授權核准機制</h2>
-          <span class="major-badge">申請 → 核准 → 執行</span>
+          <h2>
+            二、跨部門協作、現場授權與追加款規範
+            <span class="id-line">II. Koordinasi Antar-Divisi, Otoritas Lapangan &amp; Dana Tambahan</span>
+          </h2>
+          <span class="major-badge">明確權責・實報實銷 <span class="id-inline">| Tanggung Jawab Jelas · Sesuai Aktual</span></span>
         </div>
 
         <div class="flow-grid">
           <div class="flow-box">
-            <h4>① 訂房請款流向</h4>
-            <p>訂房專員（Eka / Nanda / Daniel）付款資料 → <strong>Efita</strong> 核算訂尾款與刷卡請款</p>
+            <h4>
+              ① 訂房請款流向
+              <span class="id-line">① Alur Pembayaran Reservasi</span>
+            </h4>
+            <p>
+              訂房專員（Eka / Nanda / Daniel）付款資料 → <strong>支出會計 Efita</strong> 核算訂尾款與刷卡請款
+              <span class="id-line">Data pembayaran staf reservasi (Eka / Nanda / Daniel) → Akuntan Pengeluaran Efita menghitung DP/pelunasan &amp; tagihan kartu kredit</span>
+            </p>
           </div>
           <div class="flow-box">
-            <h4>② 出勤薪資流向</h4>
-            <p><strong>Selvia</strong> 每月出勤表 → <strong>JOAN</strong> 核算薪資 → 股東核准後授權匯款</p>
+            <h4>
+              ② 出勤薪資流向
+              <span class="id-line">② Alur Absensi &amp; Gaji</span>
+            </h4>
+            <p>
+              <strong>Selvia</strong> 每月出勤表 → <strong>JOAN</strong> 核算薪資 → 股東核准後授權匯款
+              <span class="id-line">Rekap absensi bulanan Selvia → JOAN menghitung gaji → Disetujui pemegang saham lalu ditransfer pihak berwenang</span>
+            </p>
           </div>
           <div class="flow-box">
-            <h4>③ 團務現金流向</h4>
-            <p>導遊出團領款與每日憑證 → <strong>Efita</strong> 核對結算 → <strong>JOAN</strong> 最終覆核</p>
+            <h4>
+              ③ 團務收支流向
+              <span class="id-line">③ Alur Kas &amp; Settlement Grup</span>
+            </h4>
+            <p>
+              <strong>支出會計 Efita</strong> 領款／撥款 → <strong>收入會計</strong> 核對憑證結算 → <strong>JOAN</strong> 最終覆核
+              <span class="id-line">Akuntan Pengeluaran Efita mencairkan dana/top-up → Akuntan Pendapatan memeriksa bon &amp; settlement → JOAN melakukan review akhir</span>
+            </p>
           </div>
         </div>
 
         <div class="dept-card">
           <div class="dept-header">
-            <span>款項申請與三級授權放行路徑</span>
-            <span class="dept-count">保留完整核准紀錄</span>
+            <span>
+              授權放行與追加款執行標準（管理層定案）
+              <span class="id-line">Standar Persetujuan &amp; Pencairan Dana Tambahan (Final Manajemen)</span>
+            </span>
+            <span class="dept-count">正式執行規則 <span class="id-inline">| Aturan Resmi</span></span>
           </div>
           <div class="dept-body">
-            <p class="role-desc" style="margin-bottom: 12px;">所有公司付款、導遊出團領款及帶團追加款，均須載明用途、金額與原因並保存核准紀錄：</p>
-
-            <div class="tier-card">
-              <div class="tier-title">第一層（初審與執行）｜Efita（支出會計暨出納）</div>
-              <p style="font-size: 13.5px;">檢查申請資料與核准預算；在授權額度內直接執行款項核發或付款。</p>
-            </div>
-
             <div class="tier-card parallel">
               <div class="tier-title">
-                第二層（平行主管核准）｜Effendy 或 Shelly
-                <span class="tag-pill" style="background: #2E7D5B;">平行同級權限</span>
+                帶團現場突發與異動授權｜人均 US$10（含）以下平行核准
+                <span class="tag-pill" style="background: #4A7C65;">Effendy 或 Shelly 擇一決定 <span style="color:#EBD8C8;font-weight:400;">| Pilih Salah Satu: Effendy / Shelly</span></span>
+                <span class="id-line">Otoritas Keputusan Lapangan Saat Tour | Maks. US$10/Orang (Termasuk) Paralel</span>
               </div>
-              <p style="font-size: 13.5px;">超出 Efita 權限時，可依業務或現場需求向 <strong>Effendy（飯店／Villa 經理）</strong> 或 <strong>Shelly（Teddy 窗口暨團務經理）</strong> 任一位匯報，取得其持有權限同意即可放行。</p>
+              <p style="font-size: 13.5px;">
+                帶團現場需要即時決定的事項，<strong>人均 US$10（含）以下</strong>由 <strong>Effendy（飯店／Villa 經理）</strong> 或 <strong>Shelly（Teddy 窗口暨團務經理）</strong> 擇一決定放行；<strong>超過人均 US$10</strong> 則提報財務主管 <strong>JOAN</strong>，由 JOAN 視情況決定（無須另訂上限）。
+                <span class="id-line">Untuk hal di lapangan saat tour yang perlu diputuskan segera, nominal hingga US$10 per orang (termasuk) diputuskan oleh salah satu dari Effendy (Manajer Hotel/Villa) atau Shelly (PIC Teddy &amp; Manajer Operasional Grup); jika melebihi US$10 per orang, dilaporkan ke Manajer Keuangan JOAN untuk diputuskan sesuai kondisi (tanpa batas maksimum khusus).</span>
+              </p>
             </div>
 
             <div class="tier-card">
-              <div class="tier-title">第三層（最終覆核）｜JOAN（財務主管）</div>
-              <p style="font-size: 13.5px;">超出 Effendy 或 Shelly 兩位經理授權範圍時，向上匯報由 JOAN 審核覆核放行。</p>
+              <div class="tier-title">
+                導遊追加款與返團補款｜支出會計 Efita 實報實銷處理
+                <span class="tag-pill">單筆及累計無金額上限 <span style="color:#EBD8C8;font-weight:400;">| Tanpa Batas Nominal Transaksi maupun Akumulasi</span></span>
+                <span class="id-line">Dana Tambahan &amp; Kekurangan Dana Guide | Ditangani Akuntan Pengeluaran Efita</span>
+              </div>
+              <p style="font-size: 13.5px;">
+                導遊因帶團<strong>實際發生的支出</strong>申請追加款，或返團結算後確認須補付給導遊的款項，統一由 <strong>支出會計 Efita</strong> 依憑證與實際需求處理，<strong>單筆及累計均無須設定金額上限</strong>。
+                <span class="id-line">Jika guide mengajukan dana tambahan karena pengeluaran aktual selama tour, atau ada kekurangan dana yang harus dibayarkan ke guide setelah settlement, semuanya ditangani oleh Akuntan Pengeluaran Efita berdasarkan bukti dan kebutuhan aktual, tanpa batas maksimum nominal per transaksi maupun akumulasi.</span>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 三、導遊團務收支閉環、核心表單（F01–F06）與 AI 輔助原則 -->
+      <!-- 三、導遊團務收支閉環、F01–F06 表單分工與 AI 輔助原則 -->
       <section class="major-section">
         <div class="major-title-bar">
-          <h2>三、導遊出團領款與核銷結算流程（四階段閉環控管）</h2>
-          <span class="major-badge">適用對象：全體帶團導遊 ⇄ 財務部（Efita ／ JOAN）</span>
+          <h2>
+            三、導遊出團領款與核銷結算流程（四階段閉環控管）
+            <span class="id-line">III. Alur Pengambilan Dana, Pelaporan &amp; Settlement Guide (4 Tahap)</span>
+          </h2>
+          <span class="major-badge">適用對象：全體帶團導遊 ⇄ 支出會計 ／ 收入會計 ／ JOAN</span>
         </div>
 
         <div class="stage-grid">
           <div class="stage-box">
-            <h4>階段一｜導遊出團前領款申請</h4>
-            <p>導遊依核准預算申請（載明團號、出團日期、導遊姓名、預計人數、領款用途及領款方式，並依後續完善之制式表格填報），<strong>每團獨立建檔嚴禁混用</strong>。</p>
+            <h4>
+              階段一｜導遊出團前領款申請
+              <span class="id-line">Tahap 1 | Pengajuan Dana Sebelum Keberangkatan</span>
+            </h4>
+            <p>
+              導遊出團前依核准預算向 <strong>支出會計 Efita</strong> 領款（載明團號、日期、導遊、人數、用途及領款方式），<strong>每團獨立建檔嚴禁混用</strong>。
+              <span class="id-line">Sebelum berangkat, guide mengambil dana sesuai anggaran yang disetujui kepada Akuntan Pengeluaran Efita (mencantumkan no. grup, tanggal, nama guide, jumlah tamu, tujuan, dan metode pencairan); setiap grup wajib dicatat terpisah dan dilarang dicampur.</span>
+            </p>
           </div>
 
           <div class="stage-box">
-            <h4>階段二｜帶團期間每日支出與憑證上傳</h4>
-            <p>每日登錄支出（含原幣金額與匯率），收據完成後立即拍照並當日上傳雲端資料夾<span class="red-highlight">（可再考慮後續方式，調整為最符合現況之做法）</span>；追加款須註明原預算與原因並經核准，缺少憑證不得直接核銷。</p>
+            <h4>
+              階段二｜帶團期間每日支出與憑證保留
+              <span class="id-line">Tahap 2 | Catatan Pengeluaran Harian &amp; Bukti/Bon</span>
+            </h4>
+            <p>
+              帶團期間填寫每日支出表並保留完整憑證（含原幣金額與匯率）；<strong>憑證提交方式依實際作業便利性安排，當日拍照上傳可視情況採用</strong>；缺少憑證不得直接核銷。
+              <span class="id-line">Selama tour, guide mengisi form pengeluaran harian dan menyimpan bukti/bon lengkap (termasuk nominal mata uang asli dan kurs); cara penyerahan bukti disesuaikan dengan kepraktisan kerja aktual, upload foto di hari yang sama dapat diterapkan sesuai situasi; pengeluaran tanpa bukti tidak dapat langsung disahkan.</span>
+            </p>
           </div>
 
           <div class="stage-box">
-            <h4>階段三｜導遊返團結算公式</h4>
-            <p>返團當日（特殊狀況最晚次日）交件並依下列公式結清餘款：</p>
+            <h4>
+              階段三｜導遊返團結算公式與補退
+              <span class="id-line">Tahap 3 | Rumus Settlement &amp; Pengembalian/Kekurangan Dana</span>
+            </h4>
+            <p>
+              返團當日（特殊狀況最晚次日）交件，由 <strong>收入會計</strong> 核對支出及憑證並完成結算：
+              <span class="id-line">Dokumen diserahkan saat kembali tour (paling lambat keesokan harinya jika ada kondisi khusus), lalu Akuntan Pendapatan memeriksa pengeluaran &amp; bukti serta menyelesaikan settlement:</span>
+            </p>
             <div class="formula-banner">
-              可核銷款項（原始領款＋核准追加款）－ 經核對總支出 ＝ 應繳回金額
+              可核銷款項（原始領款＋核准追加款）－ 經核對總支出 ＝ 應繳回／應補付金額
+              <span class="id-line">Dana Dapat Dipertanggungjawabkan (Dana Awal + Top-up Disetujui) − Total Pengeluaran Terverifikasi = Sisa Disetor / Kekurangan Dibayarkan</span>
             </div>
+            <p style="margin-top: 8px; font-size: 13px; color: var(--zh-muted);">
+              ※ 結算後如有餘款由導遊繳回；如有<strong>需補付給導遊的款項，再向支出會計 Efita 請款撥付</strong>。
+              <span class="id-line">※ Jika ada sisa dana disetorkan oleh guide; jika ada kekurangan dana yang harus dibayarkan kepada guide, diajukan pencairannya kepada Akuntan Pengeluaran Efita.</span>
+            </p>
           </div>
 
           <div class="stage-box">
-            <h4>階段四｜JOAN 覆核後結帳鎖定</h4>
-            <p>導遊交件繳款 → 現由 <strong>Efita</strong> 代理核對憑證與金額（現階段若 Efita 業務忙碌時，將由 <strong>JOAN</strong> 直接執行核對）→ <strong>JOAN</strong> 覆核後正式結帳並鎖定資料（修改須另走調整紀錄與核准程序）。</p>
+            <h4>
+              階段四｜JOAN 覆核後結帳鎖定
+              <span class="id-line">Tahap 4 | Review Akhir JOAN &amp; Penguncian Data</span>
+            </h4>
+            <p>
+              <strong>收入會計</strong> 完成支出與憑證核對結算後，交由 <strong>JOAN</strong> 最終覆核並正式結帳鎖定資料（修改須另走調整紀錄與核准程序）。
+              <span class="id-line">Setelah Akuntan Pendapatan menyelesaikan pemeriksaan pengeluaran, bukti, dan settlement, hasilnya diserahkan kepada JOAN untuk review akhir serta penguncian data resmi (perubahan wajib melalui catatan penyesuaian dan persetujuan).</span><br/>
+              <span class="red-highlight">
+                ※ 過渡期分工：收入會計到位前，F03 先由 Efita 暫代核對；Efita 忙碌時由 JOAN 直接處理。
+                <span class="id-line">※ Pembagian Masa Transisi: Sebelum Akuntan Pendapatan bergabung, F03 sementara diperiksa oleh Efita; jika Efita sibuk, ditangani langsung oleh JOAN.</span>
+              </span>
+            </p>
           </div>
         </div>
 
-        <!-- 六張核心制式表單 -->
+        <!-- 六張核心制式表單（明確標示收入會計與支出會計） -->
         <div class="dept-card">
           <div class="dept-header">
-            <span>六張核心制式表單（保留既有架構優化）</span>
+            <span>
+              六張核心制式表單分工（明確區分收入會計與支出會計）
+              <span class="id-line">Pembagian 6 Form Utama (Membedakan Jelas Akuntan Pendapatan &amp; Akuntan Pengeluaran)</span>
+            </span>
             <span class="dept-count">F01 – F06</span>
           </div>
           <div class="dept-body" style="padding-top: 8px;">
             <table class="form-table">
               <thead>
                 <tr>
-                  <th style="width: 90px;">表單編號</th>
-                  <th>表單名稱</th>
-                  <th style="width: 240px;">負責與覆核路徑</th>
+                  <th style="width: 85px;">
+                    編號
+                    <span class="id-line">Kode</span>
+                  </th>
+                  <th style="width: 230px;">
+                    表單名稱
+                    <span class="id-line">Nama Form</span>
+                  </th>
+                  <th>
+                    編製、核對與覆核分工（收入會計 ／ 支出會計明確標示）
+                    <span class="id-line">Pembagian Input, Pemeriksaan &amp; Review (Akuntan Pendapatan / Pengeluaran)</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>F01</strong></td>
-                  <td>導遊領款及追加款紀錄</td>
-                  <td>Efita → JOAN</td>
+                  <td>
+                    導遊領款及追加款紀錄
+                    <span class="id-line">Catatan Pengambilan &amp; Top-up Dana Guide</span>
+                  </td>
+                  <td>
+                    <span class="role-badge-out">支出會計 Efita</span> 登錄，交 <span class="role-badge-sup">JOAN</span> 覆核。
+                    <span class="id-line">Diinput oleh Akuntan Pengeluaran Efita, diserahkan ke JOAN untuk review.</span>
+                  </td>
                 </tr>
                 <tr>
                   <td><strong>F02</strong></td>
-                  <td>導遊每日支出表</td>
-                  <td>導遊 → Efita</td>
+                  <td>
+                    導遊每日支出表
+                    <span class="id-line">Form Pengeluaran Harian Guide</span>
+                  </td>
+                  <td>
+                    <strong>導遊</strong> 填寫，交 <span class="role-badge-out">支出會計 Efita</span> 收件，供 <span class="role-badge-in">收入會計</span> 結算時核對。
+                    <span class="id-line">Diisi oleh Guide, diterima oleh Akuntan Pengeluaran Efita, dan diperiksa oleh Akuntan Pendapatan saat settlement.</span>
+                  </td>
                 </tr>
                 <tr>
                   <td><strong>F03</strong></td>
-                  <td>導遊全團結算表</td>
-                  <td>導遊＋Efita（忙碌時由 JOAN 執行）→ JOAN</td>
+                  <td>
+                    導遊全團結算表
+                    <span class="id-line">Form Settlement Keseluruhan Grup Guide</span>
+                  </td>
+                  <td>
+                    <strong>導遊</strong> 提供資料，<span class="role-badge-in">收入會計</span> 核對結算，交 <span class="role-badge-sup">JOAN</span> 最終覆核。如需補款，再向 <span class="role-badge-out">支出會計 Efita</span> 請款。
+                    <span class="id-line">Data diberikan oleh Guide, diperiksa &amp; diselesaikan oleh Akuntan Pendapatan, lalu review akhir oleh JOAN. Jika perlu pembayaran kekurangan dana, diajukan ke Akuntan Pengeluaran Efita.</span><br/>
+                    <span style="font-size: 12.5px; color: var(--accent-red);">
+                      （收入會計到位前先由 Efita 暫代核對；Efita 忙碌時由 JOAN 直接處理）
+                      <span class="id-line">(Sebelum Akuntan Pendapatan bergabung, sementara diperiksa oleh Efita; jika Efita sibuk, ditangani langsung oleh JOAN)</span>
+                    </span>
+                  </td>
                 </tr>
                 <tr>
                   <td><strong>F04</strong></td>
-                  <td>每週支出及付款預算表</td>
-                  <td>Efita → JOAN</td>
+                  <td>
+                    每週支出及付款預算表
+                    <span class="id-line">Tabel Pengeluaran Mingguan &amp; Anggaran Pembayaran</span>
+                  </td>
+                  <td>
+                    <span class="role-badge-out">支出會計 Efita</span> 編製，交 <span class="role-badge-sup">JOAN</span> 覆核。
+                    <span class="id-line">Disusun oleh Akuntan Pengeluaran Efita, diserahkan ke JOAN untuk review.</span>
+                  </td>
                 </tr>
                 <tr>
                   <td><strong>F05</strong></td>
-                  <td>每團 Income Record</td>
-                  <td>收入會計（現階段 Efita 暫代）→ JOAN</td>
+                  <td>
+                    每團 Income Record
+                    <span class="id-line">Catatan Pendapatan (Income Record) per Grup</span>
+                  </td>
+                  <td>
+                    <span class="role-badge-in">收入會計（待補進人員）</span> 編製（現階段由 <span class="role-badge-out">支出會計 Efita</span> 暫代），交 <span class="role-badge-sup">JOAN</span> 覆核。
+                    <span class="id-line">Disusun oleh Akuntan Pendapatan (dalam proses rekrutmen; saat ini sementara oleh Akuntan Pengeluaran Efita), diserahkan ke JOAN untuk review.</span>
+                  </td>
                 </tr>
                 <tr>
                   <td><strong>F06</strong></td>
-                  <td>公司每週及每月財務總報表</td>
-                  <td>JOAN → 老闆</td>
+                  <td>
+                    公司每週及每月財務總報表
+                    <span class="id-line">Laporan Induk Keuangan Mingguan &amp; Bulanan Perusahaan</span>
+                  </td>
+                  <td>
+                    <span class="role-badge-sup">JOAN</span> 彙整後呈報 <strong>老闆</strong>（逐步改為雲端報表，方便老闆隨時查閱）。
+                    <span class="id-line">Direkap oleh JOAN lalu dilaporkan kepada Bos (bertahap dijadikan laporan cloud agar mudah diperiksa Bos kapan saja).</span>
+                  </td>
                 </tr>
               </tbody>
             </table>
 
-            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--text-main);">
-              <strong>AI 輔助角色定位與權限邊界：</strong>未來逐步導入收據 OCR 辨識、自動加總、超預算／缺憑證提醒與老闆財務儀表板（含未來 7 天／30 天資金預測，並嚴格區分「現金流」與「會計損益」）；AI 僅負責檢查、提醒與整理，<strong>絕無付款核准或修改已結帳資料權限</strong>。
+            <div class="sub-block-divider" style="font-size: 13.5px; color: var(--zh-text);">
+              <strong>AI 輔助角色定位與權限邊界：</strong>未來逐步導入收據 OCR 辨識、自動加總、超預算／缺憑證提醒與老闆雲端財務儀表板（含未來 7 天／30 天資金預測，並嚴格區分「現金流」與「會計損益」）；AI 僅負責檢查、提醒與整理，<strong>絕無付款核准或修改已結帳資料權限</strong>。
+              <span class="id-line"><strong>Peran &amp; Batas Wewenang AI:</strong> Ke depan akan diterapkan bertahap fitur OCR bon/struk, penjumlahan otomatis, peringatan melebihi anggaran / kurang bukti, serta dashboard keuangan cloud untuk Bos (termasuk proyeksi kas 7 hari / 30 hari, serta memisahkan tegas antara Arus Kas dan Laba Rugi Akuntansi); AI hanya bertugas memeriksa, mengingatkan, dan merapikan data, serta tidak memiliki wewenang menyetujui pembayaran maupun mengubah data yang sudah ditutup/dikunci.</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 四、定期財務報表與結算時程（已確認定案） -->
-      <section class="major-section">
+      <!-- 四、定期財務報表與結算時程（全部定案） -->
+      <section class="major-section" style="margin-bottom: 0;">
         <div class="major-title-bar">
-          <h2>四、定期財務報表與結算時程</h2>
-          <span class="major-badge" style="background: var(--ok-bg); color: var(--ok-text);">已確認定案</span>
+          <h2>
+            四、定期財務報表與結算時程
+            <span class="id-line">IV. Jadwal Laporan Keuangan Berkala &amp; Batas Waktu Settlement</span>
+          </h2>
+          <span class="major-badge" style="background: var(--ok-bg); color: var(--ok-text);">全數核定・正式執行 <span class="id-inline">| Disetujui Penuh · Berlaku Resmi</span></span>
         </div>
 
         <div class="confirmed-card">
           <div class="confirmed-item">
-            <h4>① 每週財務報表呈報節奏（每週一呈報老闆）</h4>
-            <p>相關會計／執行人員於每週六半日上班時間之餘整理週報資料給 JOAN（最遲週一前提交完畢）；每週一由財務主管 JOAN 統一整合並正式呈報老闆。</p>
+            <h4>
+              ① 每週財務報表呈報節奏（每週一呈報老闆）
+              <span class="id-line">① Jadwal Laporan Keuangan Mingguan (Dilaporkan ke Bos Setiap Senin)</span>
+            </h4>
+            <p>
+              相關會計／執行人員於每週六半日上班時間之餘整理週報資料給 JOAN（最遲週一前提交完畢）；每週一由財務主管 JOAN 統一整合並正式呈報老闆（逐步雲端化供老闆隨時查閱）。
+              <span class="id-line">Staf akuntansi/pelaksana terkait menyiapkan data laporan mingguan kepada JOAN di sela jam kerja setengah hari hari Sabtu (paling lambat diserahkan sebelum hari Senin); setiap hari Senin, Manajer Keuangan JOAN mengonsolidasikan dan melaporkannya secara resmi kepada Bos (bertahap ke cloud agar dapat dilihat kapan saja).</span>
+            </p>
           </div>
 
           <div class="confirmed-item">
-            <h4>② 每月損益與結算期限（次月 10 日前）</h4>
-            <p>每月完成上月財務結算與月度損益表的最終截止日為<strong>次月 10 日前</strong>（收入會計亦須於次月 10 日前完成並提供上月收入報表）。</p>
+            <h4>
+              ② 每月損益與結算期限（次月 10 日前）
+              <span class="id-line">② Batas Waktu Laba Rugi &amp; Settlement Bulanan (Sebelum Tanggal 10 Bulan Berikutnya)</span>
+            </h4>
+            <p>
+              每月完成上月財務結算與月度損益表的最終截止日為<strong>次月 10 日前</strong>（收入會計亦須於次月 10 日前完成並提供上月收入報表）。
+              <span class="id-line">Batas akhir penyelesaian tutup buku keuangan bulan lalu dan laporan laba rugi bulanan adalah sebelum tanggal 10 bulan berikutnya (Akuntan Pendapatan juga wajib menyelesaikan dan menyerahkan laporan pendapatan bulan lalu sebelum tanggal 10).</span>
+            </p>
           </div>
 
           <div class="confirmed-item">
-            <h4>③ 導遊返團結帳期限（返團當日／最晚次日）</h4>
-            <p>導遊返團<strong>當日</strong>即須進公司繳交單據與結清餘款；若遇航班延誤或特殊帶團狀況，最晚須於<strong>次日</strong>進公司完成帳務核對。</p>
+            <h4>
+              ③ 導遊返團結帳期限（返團當日／最晚次日）
+              <span class="id-line">③ Batas Waktu Settlement Guide Setelah Kembali Tour (Hari Kepulangan / Paling Lambat Besoknya)</span>
+            </h4>
+            <p>
+              導遊返團<strong>當日</strong>即須進公司繳交單據與結清帳務；若遇航班延誤或特殊帶團狀況，最晚須於<strong>次日</strong>進公司完成帳務核對。
+              <span class="id-line">Guide wajib datang ke kantor pada hari kepulangan tour untuk menyerahkan dokumen dan menyelesaikan perhitungan; jika terjadi keterlambatan penerbangan atau kondisi khusus di lapangan, paling lambat datang keesokan harinya untuk pencocokan pembukuan.</span>
+            </p>
           </div>
-        </div>
-      </section>
-
-      <!-- 五、管理層尚待核定事項（僅剩 3 項） -->
-      <section class="major-section" style="margin-bottom: 0;">
-        <div class="major-title-bar">
-          <h2>五、管理層尚待核定事項（僅剩 3 項）</h2>
-          <span class="major-badge" style="background: var(--warn-bg); color: var(--warn-text);">請老闆拍板定案</span>
-        </div>
-
-        <div class="pending-card">
-          <ul class="pending-list">
-            <li><strong>① Efita 追加款權限：</strong>單筆及累計最高核發金額上限（高過門檻須依規定取得第二層主管授權）。</li>
-            <li><strong>② Effendy 與 Shelly 平行授權範圍：</strong>兩位經理可核准的單筆／專案金額上限，以及導遊帶團現場詢問放行之適用事項。</li>
-            <li><strong>③ JOAN 最終核准權限：</strong>超出 Effendy／Shelly 平行授權上限後的核准範圍與最終簽核額度上限。</li>
-          </ul>
         </div>
       </section>
 
       <!-- 頁尾 -->
       <footer class="footer-bar">
-        <span>峇里島旅行社｜組織架構與財務管理作業總覽 V1.6 整合修訂版</span>
-        <span>最終決策權：老闆保有公司財務管理制度與授權額度最終決策權</span>
+        <span>
+          峇里島旅行社｜組織架構與財務管理作業總覽 V2.3（雙色區隔舒適版）
+          <span class="id-line">Agen Perjalanan Bali | Ringkasan Struktur Organisasi &amp; SOP Keuangan V2.3 (ZH-ID)</span>
+        </span>
+        <span>
+          制度建置與動態調整：財務主管 JOAN（喬安）統籌執行
+          <span class="id-line">Penyusunan &amp; Penyesuaian Berkala: Dikoordinasikan oleh Manajer Keuangan JOAN</span>
+        </span>
       </footer>
     </main>
   </div>
