@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全員工作分工對照表 | Bali Holiday Asia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              bg: '#f6f3ed',
+              card: '#ffffff',
+              subtle: '#ede8df',
+              border: '#e5dfd5',
+              ink: '#2c241e',
+              muted: '#6b5e53',
+              bronze: '#8c6d46',
+              bronzeDark: '#725735',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f6f3ed;
+      color: #2c241e;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    .task-item {
+      transition: all 0.16s ease;
+    }
+    .task-item:hover {
+      background-color: #faf8f4;
+    }
+    .task-checked .task-text {
+      text-decoration: line-through;
+      color: #9b8e82;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#8c6d46]/20 selection:text-[#2c241e]">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#f6f3ed]/95 backdrop-blur border-b border-[#e5dfd5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#8c6d46]/15 text-[#8c6d46] border border-[#8c6d46]/25">
+              Bali Holiday Asia
+            </span>
+            <span id="headcount-badge" class="text-xs text-[#6b5e53] font-medium">
+              編制 11 人（已列名 9 人・待補 2 人）＋ 外部協作
+            </span>
+          </div>
+          <h1 id="page-title" class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#2c241e]">
+            全員工作分工對照表
+          </h1>
+          <p id="page-subtitle" class="mt-0.5 text-xs sm:text-sm text-[#6b5e53]">
+            組織架構、日常職責與 V36 系統分工總覽 (V3 定案版)
+          </p>
+        </div>
+
+        <!-- Right Controls: Language Toggle & View Switcher -->
+        <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+          <!-- Two-option Language Switcher -->
+          <div class="inline-flex rounded-xl bg-[#ede8df] p-1 border border-[#e5dfd5]" role="group" aria-label="Language Switch">
+            <button type="button" id="lang-zh" onclick="setLanguage('zh')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-[#8c6d46] text-white shadow-sm">
+              繁中
+            </button>
+            <button type="button" id="lang-id" onclick="setLanguage('id')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-[#6b5e53] hover:text-[#2c241e]">
+              Bahasa Indonesia
+            </button>
+          </div>
+
+          <!-- View Switcher -->
+          <div class="inline-flex rounded-xl bg-white p-1 border border-[#e5dfd5] shadow-sm" role="group" aria-label="View Mode">
+            <button type="button" id="btn-card-view" onclick="setViewMode('card')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-[#2c241e] text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span id="label-card-view">卡片檢視</span>
+            </button>
+            <button type="button" id="btn-table-view" onclick="setViewMode('table')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-[#6b5e53] hover:text-[#2c241e]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+              <span id="label-table-view">表格檢視</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filter & Search Toolbar -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd5] p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Department Tabs -->
+        <div id="dept-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"></div>
+
+        <!-- Search Input & Reset -->
+        <div class="flex items-center gap-2 w-full lg:w-96">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-[#6b5e53] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              oninput="handleSearch(this.value)"
+              placeholder="搜尋姓名、職稱或任務關鍵字..."
+              class="w-full pl-10 pr-8 py-2 rounded-xl bg-[#f6f3ed] border border-[#e5dfd5] text-sm text-[#2c241e] placeholder-[#6b5e53]/70 focus:outline-none focus:ring-2 focus:ring-[#8c6d46]/40 focus:border-[#8c6d46]"
+            />
+            <button id="clear-search-btn" type="button" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6b5e53] hover:text-[#2c241e] p-1" aria-label="Clear search">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <button type="button" onclick="resetCheckedTasks()" id="btn-reset-checks" class="shrink-0 px-3 py-2 rounded-xl border border-[#e5dfd5] text-xs font-medium text-[#6b5e53] hover:text-[#2c241e] hover:bg-[#f6f3ed] transition-colors">
+            重設勾選
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Keyword Chips -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e5dfd5]/70">
+        <span id="quick-filter-label" class="text-xs font-medium text-[#6b5e53] mr-1">快速篩選：</span>
+        <div id="quick-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-[#6b5e53] px-1">
+      <div>
+        <span id="result-prefix">目前顯示</span>
+        <strong id="visible-count" class="text-[#2c241e] font-semibold mx-1">14</strong>
+        <span id="result-suffix">筆角色分工（點擊任務項目可打勾標記確認進度）</span>
+      </div>
+      <div id="checked-counter" class="text-xs font-medium text-[#8c6d46]"></div>
+    </div>
+
+    <!-- Card View Container -->
+    <section id="card-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></section>
+
+    <!-- Table View Container -->
+    <section id="table-container" class="hidden bg-white rounded-2xl border border-[#e5dfd5] shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#ede8df]/70 border-b border-[#e5dfd5] text-xs font-semibold uppercase tracking-wider text-[#6b5e53]">
+              <th id="th-name" class="py-3.5 px-4 w-48">姓名 / 角色</th>
+              <th id="th-role" class="py-3.5 px-4 w-56">部門 / 職位</th>
+              <th id="th-tasks" class="py-3.5 px-4">主要負責事項（點擊可打勾追蹤）</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-[#e5dfd5] text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="hidden bg-white rounded-2xl border border-[#e5dfd5] p-12 text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-[#f6f3ed] text-[#8c6d46] flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <h3 id="empty-title" class="text-base font-semibold text-[#2c241e]">找不到符合條件的成員或工作項目</h3>
+      <p id="empty-desc" class="text-sm text-[#6b5e53]">請嘗試更換搜尋關鍵字或切換部門分類。</p>
+      <button type="button" id="empty-reset-btn" onclick="resetAllFilters()" class="mt-2 inline-flex items-center px-4 py-2 rounded-xl bg-[#8c6d46] text-white text-sm font-medium hover:bg-[#725735] transition-colors">
+        顯示全部人員
+      </button>
+    </section>
+
+    <!-- Common Rules & System Notes Section -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd5] p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#e5dfd5]">
+        <div>
+          <h2 id="rules-heading" class="text-lg font-bold text-[#2c241e]">
+            共通制度與系統規範備忘
+          </h2>
+          <p id="rules-subheading" class="text-xs sm:text-sm text-[#6b5e53]">
+            Aturan Umum & Spesifikasi Sistem V36 (V3)
+          </p>
+        </div>
+        <span id="rules-badge" class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#8c6d46]/10 text-[#8c6d46] border border-[#8c6d46]/20">
+          全員與主管共同適用
+        </span>
+      </div>
+
+      <div id="rules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#e5dfd5] bg-[#ede8df]/50 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6b5e53]">
+      <span id="footer-left">Bali Holiday Asia 峇里島旅行社・內部營運分工與 V36 系統作業指南</span>
+      <span id="footer-right">週一至五 09:00–18:00｜週六半天 09:30–12:30（經理級除外）</span>
+    </div>
+  </footer>
+
+  <script>
+    // UI Localization Dictionary
+    const UI_TEXT = {
+      zh: {
+        headcountBadge: '編制 11 人（已列名 9 人・待補 2 人）＋ 外部協作',
+        pageTitle: '全員工作分工對照表',
+        pageSubtitle: '組織架構、日常職責與 V36 系統分工總覽 (V3 定案版)',
+        cardView: '卡片檢視',
+        tableView: '表格檢視',
+        searchPlaceholder: '搜尋姓名、職稱或任務關鍵字（如：出勤、週六、JoyRay、Teddy、唯讀鎖定、COD）...',
+        resetChecks: '重設勾選',
+        quickFilterLabel: '快速篩選：',
+        quickChips: [
+          { label: '出勤請假', keyword: '出勤' },
+          { label: '週六工時', keyword: '09:30' },
+          { label: 'V36 唯讀鎖定', keyword: '唯讀鎖定' },
+          { label: '共享訂房視窗', keyword: '共享' },
+          { label: 'JoyRay 團', keyword: 'JoyRay' },
+          { label: 'Teddy 團', keyword: 'Teddy' },
+          { label: '單號日／雙號日', keyword: '號日' }
+        ],
+        resultPrefix: '目前顯示',
+        resultSuffix: '筆角色分工（點擊任務項目可打勾標記確認進度）',
+        checkedSummary: (done, total) => `已確認項目：${done} / ${total}`,
+        thName: '姓名 / 角色',
+        thRole: '部門 / 職位',
+        thTasks: '主要負責事項（點擊可打勾追蹤）',
+        vacantTag: '待補職位',
+        externalTag: '外部協作',
+        emptyTitle: '找不到符合條件的成員或工作項目',
+        emptyDesc: '請嘗試更換搜尋關鍵字或切換部門分類。',
+        emptyReset: '顯示全部人員',
+        rulesHeading: '共通制度與系統規範備忘',
+        rulesSubheading: '適用於全員、各部門主管與 V36 訂房管理模組操作',
+        rulesBadge: '全員與主管共同適用',
+        footerLeft: 'Bali Holiday Asia 峇里島旅行社・內部營運分工與 V36 系統作業指南',
+        footerRight: '週一至五 09:00–18:00｜週六半天 09:30–12:30（經理級除外）'
+      },
+      id: {
+        headcountBadge: 'Formasi 11 Staf (9 Terisi・2 Kosong) + Mitra Eksternal',
+        pageTitle: 'Tabel Pembagian Tugas Seluruh Tim',
+        pageSubtitle: 'Struktur Organisasi, Tanggung Jawab Harian & Alur Sistem V36 (Final V3)',
+        cardView: 'Tampilan Kartu',
+        tableView: 'Tampilan Tabel',
+        searchPlaceholder: 'Cari nama, jabatan, atau kata kunci tugas (misal: absensi, Sabtu, JoyRay, Teddy, kunci baca-saja, COD)...',
+        resetChecks: 'Reset Centang',
+        quickFilterLabel: 'Filter Cepat:',
+        quickChips: [
+          { label: 'Absensi & Izin', keyword: 'absensi' },
+          { label: 'Jam Kerja Sabtu', keyword: '09:30' },
+          { label: 'Kunci Baca-Saja V36', keyword: 'baca-saja' },
+          { label: 'Jendela Berbagi', keyword: 'jendela' },
+          { label: 'Grup JoyRay', keyword: 'JoyRay' },
+          { label: 'Grup Teddy', keyword: 'Teddy' },
+          { label: 'Tgl Ganjil / Genap', keyword: 'Ganjil' }
+        ],
+        resultPrefix: 'Menampilkan',
+        resultSuffix: 'peran tugas (klik item tugas untuk menandai selesai)',
+        checkedSummary: (done, total) => `Item Terkonfirmasi: ${done} / ${total}`,
+        thName: 'Nama / Peran',
+        thRole: 'Departemen / Jabatan',
+        thTasks: 'Tanggung Jawab Utama (Klik untuk Centang)',
+        vacantTag: 'Posisi Kosong',
+        externalTag: 'Eksternal',
+        emptyTitle: 'Tidak ditemukan anggota atau tugas yang sesuai',
+        emptyDesc: 'Silakan ubah kata kunci pencarian atau pilih kategori departemen lain.',
+        emptyReset: 'Tampilkan Semua Staf',
+        rulesHeading: 'Catatan Peraturan Umum & Spesifikasi Sistem V36',
+        rulesSubheading: 'Berlaku untuk seluruh staf, manajer, dan operasional modul reservasi V36',
+        rulesBadge: 'Berlaku untuk Seluruh Tim',
+        footerLeft: 'Bali Holiday Asia・Panduan Pembagian Tugas & Sistem V36',
+        footerRight: 'Sen–Jum 09:00–18:00｜Sabtu Setengah Hari 09:30–12:30 (Manajer Dikecualikan)'
+      }
+    };
+
+    // Departments Configuration
+    const DEPARTMENTS = [
+      { id: 'all', labelZh: '全部', labelId: 'Semua' },
+      { id: 'finance', labelZh: '財務部', labelId: 'Keuangan', badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+      { id: 'accommodation', labelZh: '住宿部', labelId: 'Akomodasi', badgeClass: 'bg-sky-50 text-sky-800 border-sky-200' },
+      { id: 'tour', labelZh: '團務與行程預訂', labelId: 'Operasional Tur', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200' },
+      { id: 'external_decision', labelZh: '外部與決策', labelId: 'Eksternal & Keputusan', badgeClass: 'bg-purple-50 text-purple-800 border-purple-200' },
+      { id: 'vacant', labelZh: '待補職位', labelId: 'Posisi Kosong', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200 border-dashed' }
+    ];
+
+    // Complete 14-Role Dataset
+    const ROLES_DATA = [
+      {
+        id: 'joan',
+        nameZh: 'Joan（喬安）',
+        nameId: 'Joan',
+        dept: 'finance',
+        deptLabelZh: '財務部',
+        deptLabelId: 'Keuangan',
+        roleZh: '財務主管（兼暫代收款會計）',
+        roleId: 'Manajer Keuangan (Plt. Akuntan Pendapatan)',
+        status: 'active',
+        tagsZh: ['主管', 'JOAN 唯讀鎖定', '接收 Effendy 出勤', '暫代收款會計'],
+        tagsId: ['Manajer', 'Kunci Baca-Saja JOAN', 'Rekap Absensi Effendy', 'Plt. Pendapatan'],
+        tasks: [
+          {
+            catZh: '核心財務與核薪',
+            textZh: '覆核 Effendy 彙整之出缺勤與薪資明細、補登老闆／股東額外派發獎金、送老闆／股東核准並提供付款預算總額；核對入帳與付款、覆核逐團結算、編製月損益；維護員工名冊（新人、離職、調薪生效日）。',
+            catId: 'Keuangan Inti & Penggajian',
+            textId: 'Memverifikasi rekap absensi & rincian gaji dari Effendy, menambahkan bonus tambahan dari Bos/Pemegang Saham, mengajukan persetujuan ke Bos/Pemegang Saham & menyusun anggaran pembayaran; memeriksa penerimaan & pembayaran, mereview penyelesaian per grup, menyusun laba rugi bulanan; mengelola daftar karyawan (staf baru, resign, tanggal berlaku penyesuaian gaji).'
+          },
+          {
+            catZh: 'V36 審核與資料唯讀鎖定',
+            textZh: '接收 Efita 付款核准後的待審核工作（核對團號、訂房與付款憑證、付款方式、CARD 末四碼、金額與狀態）；審核結果分「通過／退回」，審核通過後該筆訂房與關聯付款、憑證在資料庫層級進入唯讀鎖定，所有員工皆不可編輯或覆寫（日後若需異動須另走正式解鎖／更正流程並保留稽核紀錄）。',
+            catId: 'Persetujuan V36 & Kunci Baca-Saja',
+            textId: 'Menerima daftar tunggu persetujuan setelah Efita menyetujui pembayaran (memeriksa kode grup, voucher hotel & bukti bayar, metode bayar, 4 digit terakhir KARTU, nominal & status); menetapkan hasil "Disetujui/Ditolak". Setelah disetujui, data reservasi serta pembayaran & dokumen terkait masuk status kunci baca-saja (read-only) tingkat database dan tidak dapat diedit/ditimpa staf mana pun (perubahan wajib lewat alur buka kunci/koreksi resmi dengan log audit).'
+          },
+          {
+            catZh: '暫代收款會計',
+            textZh: '依合約價與 George 當月匯率登錄應收團費；登記美元入帳與每次實際換匯金額／IDR 現金／成交匯率；直接核對導遊開銷／預支／單據並覆核 Efita 的導遊結算；核准 Efita 現金請領並交付現金（Efita 須另行確認收到）。',
+            catId: 'Plt. Akuntan Pendapatan',
+            textId: 'Mencatat piutang biaya tur sesuai harga kontrak & kurs bulanan dari George; mencatat dana masuk USD & setiap transaksi tukar valas aktual (jumlah USD, kas IDR diterima, kurs transaksi); memeriksa langsung pengeluaran/kasbon/struk pemandu & mereview penyelesaian pemandu dari Efita; menyetujui pengajuan kas Efita & menyerahkan uang tunai (Efita wajib konfirmasi penerimaan).'
+          },
+          {
+            catZh: '關帳與備份',
+            textZh: '每月 10 日前完成上月帳務登錄核對；匯出股東版 Excel、下載加密營運備份（備份檔與密碼分開保管）；指導 Effendy 登記出勤並公告一般員工請假找 Effendy（經理級除外）。',
+            catId: 'Tutup Buku & Backup Operasional',
+            textId: 'Menyelesaikan pencatatan & verifikasi pembukuan bulan sebelumnya sebelum tgl 10 setiap bulan; mengekspor laporan Excel versi pemegang saham, mengunduh backup operasional terenkripsi (file backup & kata sandi disimpan terpisah); membimbing Effendy mencatat absensi & mengumumkan staf umum melapor izin ke Effendy (manajer dikecualikan).'
+          }
+        ]
+      },
+      {
+        id: 'effendy',
+        nameZh: 'Effendy Sakamoto',
+        nameId: 'Effendy Sakamoto',
+        dept: 'accommodation',
+        deptLabelZh: '住宿部',
+        deptLabelId: 'Akomodasi',
+        roleZh: '住宿經理',
+        roleId: 'Manajer Akomodasi',
+        status: 'active',
+        tagsZh: ['主管', '出勤與請假統一窗口', '飯店合約'],
+        tagsId: ['Manajer', 'Satu Pintu Absensi & Izin', 'Kontrak Hotel'],
+        tasks: [
+          {
+            catZh: '住宿管理',
+            textZh: '管理飯店與 Villa 合作、合約房價、訂房分派、缺房與取消。',
+            catId: 'Manajemen Akomodasi',
+            textId: 'Mengelola kerja sama hotel & vila, tarif kontrak, pembagian tugas reservasi, kekurangan kamar, dan pembatalan.'
+          },
+          {
+            catZh: '出勤與請假統一窗口',
+            textZh: '負責登記及核對全員出勤、請假與加班（一般員工請假須告知 Effendy，經理級除外；平日 09:00–18:00、週六半天 09:30–12:30），統一彙整後交由 Joan 核薪。',
+            catId: 'Satu Pintu Absensi & Izin',
+            textId: 'Bertanggung jawab mencatat & memverifikasi absensi, izin/cuti, serta lembur seluruh karyawan (staf umum wajib melapor izin ke Effendy, manajer dikecualikan; jam kerja Sen–Jum 09:00–18:00, Sabtu setengah hari 09:30–12:30), lalu merekap dan menyerahkan ke Joan untuk penggajian.'
+          }
+        ]
+      },
+      {
+        id: 'eka',
+        nameZh: 'Eka',
+        nameId: 'Eka',
+        dept: 'accommodation',
+        deptLabelZh: '住宿部',
+        deptLabelId: 'Akomodasi',
+        roleZh: '訂房專員（Teddy 團・單號日）',
+        roleId: 'Staf Reservasi（Grup Teddy・Tgl Ganjil）',
+        status: 'active',
+        tagsZh: ['Teddy 團', '單號日', '不出團取消', '共享訂房視窗'],
+        tagsId: ['Grup Teddy', 'Tgl Ganjil', 'Pembatalan', 'Jendela Berbagi'],
+        tasks: [
+          {
+            catZh: 'Teddy 團單號日訂房作業',
+            textZh: '負責 Teddy 團出團日單號日的查房、詢價、下訂及確認入住，與 Nanda 互為代理；付款資料交支出會計（Efita）。',
+            catId: 'Reservasi Grup Teddy Tgl Ganjil',
+            textId: 'Menangani pengecekan kamar, permintaan harga, pemesanan & konfirmasi check-in grup Teddy tanggal berangkat ganjil (saling menggantikan dengan Nanda); dokumen pembayaran diserahkan ke akuntan pengeluaran (Efita).'
+          },
+          {
+            catZh: 'V36 系統接手與不出團取消',
+            textZh: '接手系統自動帶入之台灣端訂房資料，補充填寫 Payment Deadline、Cancellation Deadline、Confirmation Number、應付金額（IDR）、上傳飯店憑證與作業進度；確認不出團時由原訂房專員完成飯店取消，並於新系統同步作業，與台灣 Agent / OP 共享訂房狀況視窗。',
+            catId: 'Operasional V36 & Pembatalan Grup',
+            textId: 'Mengambil alih data reservasi dari Taiwan di sistem, melengkapi Payment Deadline, Cancellation Deadline, Confirmation Number, tagihan (IDR), mengunggah voucher hotel & progres pengerjaan; jika grup batal berangkat, staf reservasi semula menyelesaikan pembatalan hotel dan bekerja sinkron di sistem baru melalui jendela status reservasi bersama Taiwan Agent / OP.'
+          }
+        ]
+      },
+      {
+        id: 'nanda',
+        nameZh: 'Nanda',
+        nameId: 'Nanda',
+        dept: 'accommodation',
+        deptLabelZh: '住宿部',
+        deptLabelId: 'Akomodasi',
+        roleZh: '訂房專員（Teddy 團・雙號日）',
+        roleId: 'Staf Reservasi（Grup Teddy・Tgl Genap）',
+        status: 'active',
+        tagsZh: ['Teddy 團', '雙號日', '不出團取消', '共享訂房視窗'],
+        tagsId: ['Grup Teddy', 'Tgl Genap', 'Pembatalan', 'Jendela Berbagi'],
+        tasks: [
+          {
+            catZh: 'Teddy 團雙號日訂房作業',
+            textZh: '負責 Teddy 團出團日雙號日的查房、詢價、下訂及確認入住，與 Eka 互為代理；付款資料交支出會計（Efita）。',
+            catId: 'Reservasi Grup Teddy Tgl Genap',
+            textId: 'Menangani pengecekan kamar, permintaan harga, pemesanan & konfirmasi check-in grup Teddy tanggal berangkat genap (saling menggantikan dengan Eka); dokumen pembayaran diserahkan ke akuntan pengeluaran (Efita).'
+          },
+          {
+            catZh: 'V36 系統接手與不出團取消',
+            textZh: '接手系統訂房並補充期限、確認號、應付金額與飯店憑證；確認不出團時由原訂房專員完成飯店取消，並於新系統同步作業，與台灣 Agent / OP 共享訂房狀況視窗。',
+            catId: 'Operasional V36 & Pembatalan Grup',
+            textId: 'Mengambil alih reservasi sistem serta melengkapi batas waktu, nomor konfirmasi, tagihan & voucher hotel; jika grup batal berangkat, staf reservasi semula menyelesaikan pembatalan hotel dan bekerja sinkron di sistem baru melalui jendela status reservasi bersama Taiwan Agent / OP.'
+          }
+        ]
+      },
+      {
+        id: 'daniel',
+        nameZh: 'Daniel',
+        nameId: 'Daniel',
+        dept: 'accommodation',
+        deptLabelZh: '住宿部',
+        deptLabelId: 'Akomodasi',
+        roleZh: '訂房專員（JoyRay 團）',
+        roleId: 'Staf Reservasi（Grup JoyRay）',
+        status: 'active',
+        tagsZh: ['JoyRay 團', '不出團取消', '共享訂房視窗'],
+        tagsId: ['Grup JoyRay', 'Pembatalan', 'Jendela Berbagi'],
+        tasks: [
+          {
+            catZh: 'JoyRay 團訂房作業',
+            textZh: '負責 JoyRay 團訂房、異動及入住確認；付款資料交支出會計（Efita）。',
+            catId: 'Reservasi Grup JoyRay',
+            textId: 'Menangani reservasi, perubahan, dan konfirmasi check-in grup JoyRay; dokumen pembayaran diserahkan ke akuntan pengeluaran (Efita).'
+          },
+          {
+            catZh: 'V36 系統接手與不出團取消',
+            textZh: '接手系統訂房並補充期限、確認號、應付金額與飯店憑證；確認不出團時由原訂房專員完成飯店取消，並於新系統同步作業，與台灣 Agent / OP 共享訂房狀況視窗。',
+            catId: 'Operasional V36 & Pembatalan Grup',
+            textId: 'Mengambil alih reservasi sistem serta melengkapi batas waktu, nomor konfirmasi, tagihan & voucher hotel; jika grup batal berangkat, staf reservasi semula menyelesaikan pembatalan hotel dan bekerja sinkron di sistem baru melalui jendela status reservasi bersama Taiwan Agent / OP.'
+          }
+        ]
+      },
+      {
+        id: 'shelly',
+        nameZh: 'Shelly',
+        nameId: 'Shelly',
+        dept: 'tour',
+        deptLabelZh: '團務與行程預訂',
+        deptLabelId: 'Operasional Tur',
+        roleZh: '團務經理（Teddy 團）',
+        roleId: 'Manajer Operasional Tur（Grup Teddy）',
+        status: 'active',
+        tagsZh: ['主管', 'Teddy 團', '派導遊與用車'],
+        tagsId: ['Manajer', 'Grup Teddy', 'Pemandu & Kendaraan'],
+        tasks: [
+          {
+            catZh: 'Teddy 團務統籌與執行',
+            textZh: '主要對接 Teddy 團，跟進團單、確認行程與異動、確定出團後安排導遊與用車、出團執行及處理帶團突發狀況。',
+            catId: 'Koordinasi & Pelaksanaan Grup Teddy',
+            textId: 'Kontak utama grup Teddy; memantau order grup, mengonfirmasi itinerary & perubahan, mengatur pemandu & kendaraan setelah grup dikonfirmasi berangkat, mengawasi keberangkatan, serta menangani kendala darurat selama tur.'
+          }
+        ]
+      },
+      {
+        id: 'selvia',
+        nameZh: 'Selvia',
+        nameId: 'Selvia',
+        dept: 'tour',
+        deptLabelZh: '團務與行程預訂',
+        deptLabelId: 'Operasional Tur',
+        roleZh: '團務經理（JoyRay 團）',
+        roleId: 'Manajer Operasional Tur（Grup JoyRay）',
+        status: 'active',
+        tagsZh: ['主管', 'JoyRay 團', '行程翻譯', '派導遊與用車'],
+        tagsId: ['Manajer', 'Grup JoyRay', 'Terjemahan Itinerary', 'Pemandu & Kendaraan'],
+        tasks: [
+          {
+            catZh: 'JoyRay 團務統籌與執行',
+            textZh: '主要對接 JoyRay（喬瑞）團，跟進團單、確認行程與異動、確定出團後派導遊、安排用車、出團執行及處理帶團突發狀況。',
+            catId: 'Koordinasi & Pelaksanaan Grup JoyRay',
+            textId: 'Kontak utama grup JoyRay; memantau order grup, mengonfirmasi itinerary & perubahan, menugaskan pemandu & mengatur kendaraan setelah grup dikonfirmasi berangkat, mengawasi keberangkatan, serta menangani kendala darurat selama tur.'
+          },
+          {
+            catZh: '行程中翻印作業',
+            textZh: '負責將所有 Agent 提供的中文行程翻譯成印尼文，供當地團隊執行。',
+            catId: 'Penerjemahan Itinerary',
+            textId: 'Bertanggung jawab menerjemahkan seluruh itinerary berbahasa Mandarin dari Agent ke bahasa Indonesia untuk pelaksanaan tim lokal.'
+          }
+        ]
+      },
+      {
+        id: 'eni',
+        nameZh: 'Eni',
+        nameId: 'Eni',
+        dept: 'tour',
+        deptLabelZh: '團務與行程預訂',
+        deptLabelId: 'Operasional Tur',
+        roleZh: '行程預訂專員（單號日）',
+        roleId: 'Staf Reservasi Itinerary（Tgl Ganjil）',
+        status: 'active',
+        tagsZh: ['Teddy & JoyRay', '單號日', '不出團更新團單'],
+        tagsId: ['Teddy & JoyRay', 'Tgl Ganjil', 'Update Order Batal'],
+        tasks: [
+          {
+            catZh: '單號日餐廳與活動預訂',
+            textZh: '負責 Teddy、JoyRay 出團日單號日的訂餐廳與活動、核對時段人數。',
+            catId: 'Reservasi Restoran & Aktivitas Tgl Ganjil',
+            textId: 'Menangani pemesanan restoran & aktivitas serta memverifikasi jadwal dan jumlah peserta untuk grup Teddy & JoyRay tanggal berangkat ganjil.'
+          },
+          {
+            catZh: '不出團與異動更新',
+            textZh: '改訂或確認不出團時，由原行程專員完成團單更新，並於新系統同步作業。',
+            catId: 'Pembaruan Order Perubahan / Pembatalan',
+            textId: 'Saat terjadi perubahan atau konfirmasi grup batal berangkat, staf itinerary semula menyelesaikan pembaruan order grup dan bekerja sinkron di sistem baru.'
+          }
+        ]
+      },
+      {
+        id: 'efita',
+        nameZh: 'Efita',
+        nameId: 'Efita',
+        dept: 'finance',
+        deptLabelZh: '財務部',
+        deptLabelId: 'Keuangan',
+        roleZh: '支出會計暨出納',
+        roleId: 'Akuntan Pengeluaran & Kasir',
+        status: 'active',
+        tagsZh: ['多筆付款紀錄', '送審 JOAN', '導遊結算', '現金請領'],
+        tagsId: ['Multi-Pembayaran', 'Ajukan ke JOAN', 'Settlement Pemandu', 'Kas Tunai'],
+        tasks: [
+          {
+            catZh: '日常請款與導遊結算',
+            textZh: '追蹤飯店訂金與尾款、刷卡請款及報銷，整理次週付款預算與每月固定支出；登錄導遊結算並辦理後續補付、收回與核銷；提出現金請領，收到現金後確認收訖。',
+            catId: 'Pembayaran Harian & Settlement Pemandu',
+            textId: 'Memantau uang muka & pelunasan hotel, klaim kartu kredit, dan reimburse, serta menyusun anggaran pembayaran mingguan & pengeluaran tetap bulanan; menginput penyelesaian pemandu dan memproses kekurangan bayar, pengembalian, serta verifikasi nota; mengajukan permintaan kas tunai dan mengonfirmasi penerimaan setelah uang diterima.'
+          },
+          {
+            catZh: 'V36 系統付款與送審',
+            textZh: '直接讀取訂房端團號、截止日、應付金額與原始憑證（不重複登打），填寫付款方式、CARD 末四碼、付款日期、金額與付款憑證；支援同一團號多筆分批付款紀錄（不覆蓋舊紀錄），完成付款核准後自動送入 Joan 待審核清單（若訂房金額遭修改則自動標記「需要重新核實」）。',
+            catId: 'Pembayaran Sistem V36 & Pengajuan Persetujuan',
+            textId: 'Membaca langsung kode grup, batas waktu, tagihan & dokumen asli dari tim reservasi (tanpa input ulang), mengisi metode bayar, 4 digit terakhir KARTU, tanggal bayar, nominal & bukti bayar; mendukung multi-pembayaran bertahap untuk satu kode grup (tanpa menimpa riwayat lama), dan setelah disetujui otomatis masuk antrean tunggu Joan (jika nominal reservasi diubah, otomatis ditandai "Perlu Verifikasi Ulang").'
+          }
+        ]
+      },
+      {
+        id: 'boss-shareholders',
+        nameZh: '老闆／股東',
+        nameId: 'Bos / Pemegang Saham',
+        dept: 'external_decision',
+        deptLabelZh: '決策與核准',
+        deptLabelId: 'Keputusan & Persetujuan',
+        roleZh: '管理決策',
+        roleId: 'Manajemen & Pengambilan Keputusan',
+        status: 'active',
+        tagsZh: ['核准薪資', '確認收款', '決定獎金', '股東版 Excel'],
+        tagsId: ['Persetujuan Gaji', 'Konfirmasi Transfer', 'Bonus Karyawan', 'Excel Pemegang Saham'],
+        tasks: [
+          {
+            catZh: '收款確認、獎金決定與薪資核准',
+            textZh: '確認 Agent 匯款已收回；決定額外派發的獎金；最終核准薪資明細與總額；直接於系統查看收支與收益，需要時自行匯出股東版 Excel。',
+            catId: 'Konfirmasi Transfer, Bonus & Persetujuan Gaji',
+            textId: 'Mengonfirmasi penerimaan transfer dari Agent; memutuskan pemberian bonus tambahan; memberikan persetujuan akhir atas rincian & total gaji; meninjau pemasukan, pengeluaran & laba langsung di sistem serta mengekspor laporan Excel versi pemegang saham sesuai kebutuhan.'
+          }
+        ]
+      },
+      {
+        id: 'taiwan-op',
+        nameZh: '台灣 Agent / OP',
+        nameId: 'Agent / OP Taiwan',
+        dept: 'external_decision',
+        deptLabelZh: '外部合作端',
+        deptLabelId: 'Mitra Eksternal',
+        roleZh: '台灣端建單與出團確認',
+        roleId: 'Pembuatan Order & Konfirmasi Keberangkatan Taiwan',
+        status: 'external',
+        tagsZh: ['TED / JOY 自動編碼', '共享訂房視窗', '五條件確認出團'],
+        tagsId: ['Kode Otomatis TED/JOY', 'Jendela Berbagi', '5 Syarat Konfirmasi'],
+        tasks: [
+          {
+            catZh: 'V36 系統建單與共享視窗',
+            textZh: '依登入帳號自動綁定公司並產生獨立月流水團號（TED / JOY ＋年月＋流水號），填寫獨立大人／小孩／嬰兒人數與加購項目，並透過共享訂房狀況視窗即時追蹤峇里島端訂房進度。',
+            catId: 'Pembuatan Order V36 & Jendela Berbagi',
+            textId: 'Akun login otomatis terikat dengan perusahaan dan menghasilkan nomor urut grup bulanan independen (TED / JOY + tahun-bulan + nomor urut), mengisi jumlah dewasa/anak/bayi secara terpisah & layanan tambahan, serta memantau progres reservasi tim Bali secara real-time melalui jendela status reservasi bersama.'
+          },
+          {
+            catZh: '最終出團確認（五條件）與重開規範',
+            textZh: '在「峇里島預定完成、確認號已填、飯店憑證已上傳、會計核准完成、JOAN 審核通過」五項條件全數成立後，執行最終「確定出團」或「不出團」（若需重新開啟已確認出團須填寫原因，且不解除 JOAN 財務鎖定）。',
+            catId: 'Konfirmasi Final Keberangkatan (5 Syarat)',
+            textId: 'Setelah 5 syarat terpenuhi lengkap ("Reservasi Bali selesai, nomor konfirmasi terisi, voucher hotel terunggah, akuntansi menyetujui, JOAN menyetujui"), melakukan tindakan final "Konfirmasi Berangkat" atau "Batal Berangkat" (membuka kembali grup yang sudah dikonfirmasi wajib mengisi alasan, dan tidak membuka kunci baca-saja keuangan JOAN).'
+          }
+        ]
+      },
+      {
+        id: 'george',
+        nameZh: 'George',
+        nameId: 'George',
+        dept: 'external_decision',
+        deptLabelZh: '外部合作端',
+        deptLabelId: 'Mitra Eksternal',
+        roleZh: '匯率提供',
+        roleId: 'Penyedia Kurs',
+        status: 'external',
+        tagsZh: ['當月匯率'],
+        tagsId: ['Kurs Bulanan'],
+        tasks: [
+          {
+            catZh: '當月匯率提供',
+            textZh: '提供當月團費登錄使用的匯率。',
+            catId: 'Penyediaan Kurs Bulanan',
+            textId: 'Menyediakan kurs bulanan yang digunakan untuk pencatatan tagihan tur.'
+          }
+        ]
+      },
+      {
+        id: 'vacant-income',
+        nameZh: '收入會計（待補）',
+        nameId: 'Akuntan Pendapatan（Posisi Kosong）',
+        dept: 'vacant',
+        deptLabelZh: '財務部',
+        deptLabelId: 'Keuangan',
+        roleZh: '財務部（目前由 Joan 暫代）',
+        roleId: 'Keuangan（Sementara dirangkap Joan）',
+        status: 'vacant',
+        tagsZh: ['待補職位', '目前 Joan 暫代', '每月 10 日報表'],
+        tagsId: ['Posisi Kosong', 'Dirangkap Joan', 'Laporan Tgl 10'],
+        tasks: [
+          {
+            catZh: '到職後承接職責',
+            textZh: '（目前由 Joan 暫代）到位後接手整理 Income Record、團費、匯率及加收款、登記美元入帳與實際換匯、核對導遊開銷、交付現金（Efita 確認收到），並於每月 10 日前交上月報表。',
+            catId: 'Tugas Setelah Bergabung',
+            textId: '(Sementara dirangkap Joan) Setelah posisi terisi, mengambil alih penyusunan Income Record, biaya tur, kurs & penagihan tambahan, pencatatan dana masuk USD & tukar valas aktual, pemeriksaan pengeluaran pemandu, penyerahan kas tunai (Efita konfirmasi diterima), serta menyerahkan laporan bulanan sebelum tgl 10.'
+          }
+        ]
+      },
+      {
+        id: 'vacant-itinerary',
+        nameZh: '行程預訂專員（待補）',
+        nameId: 'Staf Reservasi Itinerary（Posisi Kosong）',
+        dept: 'vacant',
+        deptLabelZh: '團務與行程預訂',
+        deptLabelId: 'Operasional Tur',
+        roleZh: '團務與行程預訂部（雙號日）',
+        roleId: 'Operasional Tur & Itinerary（Tgl Genap）',
+        status: 'vacant',
+        tagsZh: ['待補職位', 'Teddy & JoyRay', '雙號日', '不出團更新團單'],
+        tagsId: ['Posisi Kosong', 'Teddy & JoyRay', 'Tgl Genap', 'Update Order Batal'],
+        tasks: [
+          {
+            catZh: '雙號日預訂與不出團團單更新',
+            textZh: '負責 Teddy、JoyRay 出團日雙號日的訂餐廳與活動、核對時段人數；改訂或確認不出團時，由原行程專員完成團單更新並於新系統同步作業。',
+            catId: 'Reservasi Tgl Genap & Update Order Batal',
+            textId: 'Menangani pemesanan restoran & aktivitas serta memverifikasi jadwal dan jumlah peserta untuk grup Teddy & JoyRay tanggal berangkat genap; saat terjadi perubahan atau konfirmasi grup batal berangkat, staf itinerary semula menyelesaikan pembaruan order grup dan bekerja sinkron di sistem baru.'
+          }
+        ]
+      }
+    ];
+
+    // Common System & Policy Notes
+    const COMMON_NOTES = [
+      {
+        iconBg: 'bg-amber-100 text-amber-800',
+        iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        titleZh: '上班與請假時間',
+        titleId: 'Jam Kerja & Peraturan Izin',
+        descZh: '• <strong>週一至週五</strong>：<code>09:00 – 18:00</code>（午休 <code>12:30 – 14:00</code>）。<br>• <strong>週六半天</strong>：<code>09:30 – 12:30</code>（僅一般員工適用，經理級除外）。<br>• <strong>請假窗口</strong>：一般員工請假統一告知 <strong>Effendy</strong>（經理級除外）。',
+        descId: '• <strong>Senin – Jumat</strong>: <code>09:00 – 18:00</code> (istirahat siang <code>12:30 – 14:00</code>).<br>• <strong>Sabtu Setengah Hari</strong>: <code>09:30 – 12:30</code> (berlaku untuk staf umum; level manajer dikecualikan).<br>• <strong>Pintu Laporan Izin</strong>: Staf umum wajib melapor izin kepada <strong>Effendy</strong> (level manajer dikecualikan).'
+      },
+      {
+        iconBg: 'bg-sky-100 text-sky-800',
+        iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        titleZh: '系統動態下拉選單與權限（V36 V3）',
+        titleId: 'Dropdown Dinamis & Hak Akses Sistem (V36 V3)',
+        descZh: '飯店、Villa、房型與額外服務等動態下拉選項，所有員工皆可<strong>直接新增與編輯</strong>並即時生效（不需主管審核），且選擇飯店／Villa 時自動連動對應房型；所有訂房及會計授權員工皆可匯出包含完整財務欄位與憑證連結的 <code>.xlsx</code> 報表（不受 JOAN 唯讀鎖定限制）；訂房刪除採 Soft Delete 並保留完整操作稽核紀錄。',
+        descId: 'Opsi dropdown dinamis (hotel, vila, tipe kamar, layanan tambahan) dapat <strong>langsung ditambah & diedit</strong> oleh semua staf dan langsung berlaku (tanpa persetujuan manajer), dengan tipe kamar otomatis mengikuti hotel/vila; semua staf reservasi & akuntansi berwenang dapat mengekspor laporan <code>.xlsx</code> dengan kolom keuangan & tautan bukti lengkap (tidak dibatasi kunci baca-saja JOAN); penghapusan reservasi menggunakan Soft Delete dengan log audit penuh.'
+      },
+      {
+        iconBg: 'bg-rose-100 text-rose-800',
+        iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        titleZh: 'COD 截止日提醒',
+        titleId: 'Pengingat Batas Waktu COD',
+        descZh: '付款截止日（Payment Deadline）與免費取消截止日（Cancellation Deadline）分開計算，網站開啟或重整時依 <strong>7 天（一般）／3 天（黃色）／1 天（橘色）／當天（紅色）／已逾期（深紅色）</strong>自動變色提醒。',
+        descId: 'Batas waktu pembayaran (Payment Deadline) dan batas pembatalan gratis (Cancellation Deadline) dihitung terpisah; saat situs dibuka atau dimuat ulang, sistem otomatis menampilkan warna peringatan untuk <strong>7 hari (normal) / 3 hari (kuning) / 1 hari (oranye) / hari-H (merah) / lewat batas (merah tua)</strong>.'
+      },
+      {
+        iconBg: 'bg-emerald-100 text-emerald-800',
+        iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+        titleZh: '環境與雲端歸檔',
+        titleId: 'Lingkungan Sistem & Pengarsipan Cloud',
+        descZh: '<strong>正式站</strong>（右上角可切換繁中／印尼文，密碼開放自行修改）登錄實際團單、出勤與薪資；<strong>測試站</strong>密碼統一為 <code>111111</code> 供內部測試與下載備份使用。合約、Invoice 與憑證存入公司 Google 雲端對應分類與月份資料夾，並將檔案連結貼回系統對應團單或付款項目。',
+        descId: '<strong>Situs Produksi / Live</strong> (kanan atas dapat ganti Mandarin/Indonesia, kata sandi bebas diubah mandiri) digunakan untuk order grup aktual, absensi & penggajian; <strong>Situs Testing</strong> menggunakan kata sandi <code>111111</code> untuk uji coba internal & unduh backup. Simpan kontrak, Invoice & bukti ke folder kategori & bulan yang sesuai di Google Drive perusahaan, lalu tempelkan tautan file ke sistem.'
+      }
+    ];
+
+    // State Management
+    const STORAGE_KEY = 'bha_roles_checked_v3';
+    let currentLang = 'zh';
+    let currentDept = 'all';
+    let searchQuery = '';
+    let viewMode = 'card';
+    let checkedTasks = {};
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) checkedTasks = JSON.parse(saved);
+    } catch (e) {
+      checkedTasks = {};
+    }
+
+    function saveCheckedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedTasks));
+      } catch (e) {}
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnZh = document.getElementById('lang-zh');
+      const btnId = document.getElementById('lang-id');
+
+      if (lang === 'zh') {
+        btnZh.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-[#8c6d46] text-white shadow-sm';
+        btnId.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-[#6b5e53] hover:text-[#2c241e]';
+      } else {
+        btnId.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-[#8c6d46] text-white shadow-sm';
+        btnZh.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-[#6b5e53] hover:text-[#2c241e]';
+      }
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnCard = document.getElementById('btn-card-view');
+      const btnTable = document.getElementById('btn-table-view');
+      if (mode === 'card') {
+        btnCard.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-[#2c241e] text-white';
+        btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-[#6b5e53] hover:text-[#2c241e]';
+      } else {
+        btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-[#2c241e] text-white';
+        btnCard.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-[#6b5e53] hover:text-[#2c241e]';
+      }
+      renderRoles();
+    }
+
+    function setDept(deptId) {
+      currentDept = deptId;
+      renderDeptTabs();
+      renderRoles();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderQuickChips();
+      renderRoles();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderQuickChips();
+      renderRoles();
+    }
+
+    function toggleQuickChip(keyword) {
+      const input = document.getElementById('search-input');
+      if (searchQuery.toLowerCase() === keyword.toLowerCase()) {
+        clearSearch();
+      } else {
+        searchQuery = keyword;
+        input.value = keyword;
+        document.getElementById('clear-search-btn').classList.remove('hidden');
+        renderQuickChips();
+        renderRoles();
+      }
+    }
+
+    function resetAllFilters() {
+      currentDept = 'all';
+      clearSearch();
+      renderDeptTabs();
+      renderRoles();
+    }
+
+    function toggleTaskCheck(taskKey) {
+      checkedTasks[taskKey] = !checkedTasks[taskKey];
+      if (!checkedTasks[taskKey]) delete checkedTasks[taskKey];
+      saveCheckedState();
+      renderRoles();
+    }
+
+    function resetCheckedTasks() {
+      checkedTasks = {};
+      saveCheckedState();
+      renderRoles();
+    }
+
+    function renderStaticUI() {
+      const t = UI_TEXT[currentLang];
+      document.getElementById('headcount-badge').textContent = t.headcountBadge;
+      document.getElementById('page-title').textContent = t.pageTitle;
+      document.getElementById('page-subtitle').textContent = t.pageSubtitle;
+      document.getElementById('label-card-view').textContent = t.cardView;
+      document.getElementById('label-table-view').textContent = t.tableView;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('btn-reset-checks').textContent = t.resetChecks;
+      document.getElementById('quick-filter-label').textContent = t.quickFilterLabel;
+      document.getElementById('result-prefix').textContent = t.resultPrefix;
+      document.getElementById('result-suffix').textContent = t.resultSuffix;
+      document.getElementById('th-name').textContent = t.thName;
+      document.getElementById('th-role').textContent = t.thRole;
+      document.getElementById('th-tasks').textContent = t.thTasks;
+      document.getElementById('empty-title').textContent = t.emptyTitle;
+      document.getElementById('empty-desc').textContent = t.emptyDesc;
+      document.getElementById('empty-reset-btn').textContent = t.emptyReset;
+      document.getElementById('rules-heading').textContent = t.rulesHeading;
+      document.getElementById('rules-subheading').textContent = t.rulesSubheading;
+      document.getElementById('rules-badge').textContent = t.rulesBadge;
+      document.getElementById('footer-left').textContent = t.footerLeft;
+      document.getElementById('footer-right').textContent = t.footerRight;
+    }
+
+    function renderDeptTabs() {
+      const container = document.getElementById('dept-tabs');
+      container.innerHTML = DEPARTMENTS.map(dept => {
+        const isActive = currentDept === dept.id;
+        const label = currentLang === 'zh' ? dept.labelZh : dept.labelId;
+        const count = dept.id === 'all'
+          ? ROLES_DATA.length
+          : ROLES_DATA.filter(r => r.dept === dept.id).length;
+
+        return `
+          <button
+            type="button"
+            onclick="setDept('${dept.id}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+              isActive
+                ? 'bg-[#8c6d46] text-white shadow-sm'
+                : 'bg-[#f6f3ed] text-[#6b5e53] hover:text-[#2c241e] hover:bg-[#ede8df]'
+            }"
+          >
+            <span>${label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[11px] ${
+              isActive ? 'bg-white/20 text-white' : 'bg-white text-[#6b5e53]'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuickChips() {
+      const t = UI_TEXT[currentLang];
+      const container = document.getElementById('quick-chips');
+      container.innerHTML = t.quickChips.map(chip => {
+        const isActive = searchQuery.toLowerCase() === chip.keyword.toLowerCase();
+        return `
+          <button
+            type="button"
+            onclick="toggleQuickChip('${chip.keyword}')"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
+              isActive
+                ? 'bg-[#8c6d46] text-white border-[#8c6d46]'
+                : 'bg-[#f6f3ed] text-[#6b5e53] border-[#e5dfd5] hover:border-[#8c6d46]/50 hover:text-[#2c241e]'
+            }"
+          >
+            #${chip.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredRoles() {
+      const q = searchQuery.toLowerCase();
+      return ROLES_DATA.filter(role => {
+        if (currentDept !== 'all' && role.dept !== currentDept) return false;
+        if (!q) return true;
+
+        const searchableParts = [
+          role.nameZh, role.nameId,
+          role.deptLabelZh, role.deptLabelId,
+          role.roleZh, role.roleId,
+          ...(role.tagsZh || []),
+          ...(role.tagsId || []),
+          ...role.tasks.flatMap(t => [t.catZh, t.textZh, t.catId, t.textId])
+        ];
+        return searchableParts.some(part => part && part.toLowerCase().includes(q));
+      });
+    }
+
+    function getDeptBadgeClass(deptId) {
+      const found = DEPARTMENTS.find(d => d.id === deptId);
+      return found && found.badgeClass ? found.badgeClass : 'bg-stone-100 text-stone-700 border-stone-200';
+    }
+
+    function renderRoles() {
+      const filtered = getFilteredRoles();
+      const t = UI_TEXT[currentLang];
+
+      document.getElementById('visible-count').textContent = filtered.length;
+
+      // Update total checked counter
+      const totalTasksCount = ROLES_DATA.reduce((sum, r) => sum + r.tasks.length, 0);
+      const doneTasksCount = Object.keys(checkedTasks).length;
+      document.getElementById('checked-counter').textContent = t.checkedSummary(doneTasksCount, totalTasksCount);
+
+      const cardContainer = document.getElementById('card-container');
+      const tableContainer = document.getElementById('table-container');
+      const emptyState = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        cardContainer.classList.add('hidden');
+        tableContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (viewMode === 'card') {
+        cardContainer.classList.remove('hidden');
+        tableContainer.classList.add('hidden');
+
+        cardContainer.innerHTML = filtered.map(role => {
+          const name = currentLang === 'zh' ? role.nameZh : role.nameId;
+          const deptLabel = currentLang === 'zh' ? role.deptLabelZh : role.deptLabelId;
+          const roleTitle = currentLang === 'zh' ? role.roleZh : role.roleId;
+          const tags = currentLang === 'zh' ? role.tagsZh : role.tagsId;
+          const isVacant = role.status === 'vacant';
+          const isExternal = role.status === 'external';
+
+          const tasksHtml = role.tasks.map((task, idx) => {
+            const taskKey = `${role.id}_${idx}`;
+            const isChecked = !!checkedTasks[taskKey];
+            const cat = currentLang === 'zh' ? task.catZh : task.catId;
+            const text = currentLang === 'zh' ? task.textZh : task.textId;
+
+            return `
+              <div
+                onclick="toggleTaskCheck('${taskKey}')"
+                class="task-item ${isChecked ? 'task-checked' : ''} cursor-pointer rounded-xl border border-[#e5dfd5]/80 p-3 flex items-start gap-2.5 select-none"
+              >
+                <div class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                  isChecked
+                    ? 'bg-[#8c6d46] border-[#8c6d46] text-white'
+                    : 'border-[#8c6d46]/50 bg-white'
+                }">
+                  ${isChecked ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                </div>
+                <div class="text-xs sm:text-[13px] leading-relaxed">
+                  <div class="font-semibold text-[#8c6d46] mb-0.5">${cat}</div>
+                  <div class="task-text text-[#2c241e]">${text}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="bg-white rounded-2xl border ${isVacant ? 'border-dashed border-rose-300' : 'border-[#e5dfd5]'} p-5 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+              <div class="space-y-3">
+                <!-- Card Header -->
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="text-lg font-bold text-[#2c241e]">${name}</h3>
+                      ${isVacant ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${t.vacantTag}</span>` : ''}
+                      ${isExternal ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">${t.externalTag}</span>` : ''}
+                    </div>
+                    <p class="text-xs sm:text-sm font-medium text-[#6b5e53] mt-0.5">${roleTitle}</p>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${getDeptBadgeClass(role.dept)}">
+                    ${deptLabel}
+                  </span>
+                </div>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-1.5">
+                  ${tags.map(tag => `
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#f6f3ed] text-[#6b5e53] border border-[#e5dfd5]">
+                      ${tag}
+                    </span>
+                  `).join('')}
+                </div>
+
+                <!-- Tasks -->
+                <div class="space-y-2 pt-1">
+                  ${tasksHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+      } else {
+        cardContainer.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = filtered.map(role => {
+          const name = currentLang === 'zh' ? role.nameZh : role.nameId;
+          const deptLabel = currentLang === 'zh' ? role.deptLabelZh : role.deptLabelId;
+          const roleTitle = currentLang === 'zh' ? role.roleZh : role.roleId;
+          const isVacant = role.status === 'vacant';
+
+          const tasksList = role.tasks.map((task, idx) => {
+            const taskKey = `${role.id}_${idx}`;
+            const isChecked = !!checkedTasks[taskKey];
+            const cat = currentLang === 'zh' ? task.catZh : task.catId;
+            const text = currentLang === 'zh' ? task.textZh : task.textId;
+
+            return `
+              <div
+                onclick="toggleTaskCheck('${taskKey}')"
+                class="task-item ${isChecked ? 'task-checked' : ''} cursor-pointer rounded-lg p-2 flex items-start gap-2.5 select-none"
+              >
+                <div class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                  isChecked ? 'bg-[#8c6d46] border-[#8c6d46] text-white' : 'border-[#8c6d46]/50 bg-white'
+                }">
+                  ${isChecked ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                </div>
+                <div class="text-xs sm:text-sm leading-relaxed">
+                  <span class="font-semibold text-[#8c6d46]">【${cat}】</span>
+                  <span class="task-text text-[#2c241e]">${text}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <tr class="${isVacant ? 'bg-rose-50/20' : 'hover:bg-[#faf8f4]'} align-top">
+              <td class="py-4 px-4 font-bold text-[#2c241e]">
+                <div>${name}</div>
+                ${isVacant ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${t.vacantTag}</span>` : ''}
+              </td>
+              <td class="py-4 px-4">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-1.5 ${getDeptBadgeClass(role.dept)}">
+                  ${deptLabel}
+                </span>
+                <div class="text-xs sm:text-sm text-[#6b5e53] font-medium">${roleTitle}</div>
+              </td>
+              <td class="py-3 px-4 space-y-1">
+                ${tasksList}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderCommonNotes() {
+      const grid = document.getElementById('rules-grid');
+      grid.innerHTML = COMMON_NOTES.map(note => {
+        const title = currentLang === 'zh' ? note.titleZh : note.titleId;
+        const desc = currentLang === 'zh' ? note.descZh : note.descId;
+        return `
+          <div class="rounded-xl bg-[#f6f3ed]/70 border border-[#e5dfd5] p-4 flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl ${note.iconBg} flex items-center justify-center shrink-0 mt-0.5">
+              ${note.iconSvg}
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold text-[#2c241e]">${title}</h3>
+              <p class="text-xs sm:text-[13px] leading-relaxed text-[#6b5e53]">${desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderStaticUI();
+      renderDeptTabs();
+      renderQuickChips();
+      renderRoles();
+      renderCommonNotes();
+    }
+
+    // Initialize
+    renderAll();
+  </script>
+</body>
+</html>
