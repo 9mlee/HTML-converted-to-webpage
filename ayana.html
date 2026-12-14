@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYANA 體系訂房對帳與全額付清檢核總表 (OLD BHA - AYANA)</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            // 低飽和度商務莫蘭迪色票系統
+            sand: {
+              50: '#FAF9F6',   // 柔和米白主底色
+              100: '#F3F1EC',  // 淺米灰區塊底色
+              200: '#E5E1D8',  // 細緻邊框色
+              300: '#D3CEC2',
+            },
+            slateink: {
+              900: '#24292F',  // 深炭灰主文字
+              700: '#424A53',  // 次要內文
+              500: '#6E7781',  // 輔助標籤文字
+            },
+            morandi: {
+              blue: '#4A6B82',      // 莫蘭迪藍（資訊 / 待補確認號）
+              blueBg: '#EDF3F7',
+              blueBorder: '#C5D6E2',
+              green: '#487562',     // 莫蘭迪綠（已確認正常）
+              greenBg: '#EBF3EF',
+              greenBorder: '#C1D9CE',
+              amber: '#9A671F',     // 莫蘭迪琥珀（需核對 / 年份警示）
+              amberBg: '#FBF5EA',
+              amberBorder: '#E8D5B5',
+              coral: '#A84A44',     // 莫蘭迪珊瑚紅（TENTATIVE 暫定高風險）
+              coralBg: '#F9ECEB',
+              coralBorder: '#E5C3C0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-sand-50 text-slateink-900 font-sans antialiased selection:bg-morandi-blueBg selection:text-morandi-blue">
+
+  <!-- 頂部導覽與操作列 -->
+  <header class="bg-white border-b border-sand-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-morandi-blueBg text-morandi-blue border border-morandi-blueBorder">
+            OLD BHA - AYANA
+          </span>
+          <span class="text-xs text-slateink-500">資料基準：台灣端訂房表（共 7 團）</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slateink-900 mt-1 tracking-tight">
+          AYANA 體系訂房對帳與全額付清檢核總表
+        </h1>
+        <p class="text-xs sm:text-sm text-slateink-500 mt-0.5">
+          台灣端訂房明細拆解（共 7 團 ｜ 已排除前段非 AYANA 之 The Light Exclusive Villa 29 間 / 58 間晚）
+        </p>
+      </div>
+
+      <!-- 快速操作按鈕群 -->
+      <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+        <button onclick="scrollToSection('audit-checklist')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sand-100 hover:bg-sand-200 text-slateink-900 border border-sand-200 transition cursor-pointer">
+          <svg class="w-4 h-4 text-morandi-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          付款前 4 大檢核
+        </button>
+        <button onclick="copyEmailDraft()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-morandi-blue hover:bg-[#3d5a6e] text-white shadow-xs transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+          一鍵複製給 AYANA 索取 PI 英文信
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. 重要提示橫幅（琥珀色警示卡片） -->
+    <section class="bg-morandi-amberBg border border-morandi-amberBorder rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div class="flex items-start gap-3.5">
+        <div class="p-2 rounded-xl bg-white/80 border border-morandi-amberBorder text-morandi-amber shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="space-y-1.5 text-sm">
+          <h2 class="font-bold text-morandi-amber text-base">
+            財務與訂房核對重要提示：目前尚無法直接結算全額匯款
+          </h2>
+          <p class="text-slateink-700 leading-relaxed">
+            1. <strong>缺乏房價與金額欄位</strong>：原表僅記錄房量、房型與確認進度，未列單價（含 WSY2CAI 專案價）、加床費與稅金，無法直接算出應付總額。<br class="hidden sm:inline" />
+            2. <strong>年份誤植修正提醒</strong>：原 Excel 日期欄全數誤植為 <code class="px-1.5 py-0.5 rounded bg-white text-morandi-coral font-mono text-xs border border-morandi-amberBorder">2026</code>，依團號前綴（如 <span class="font-mono text-xs">CLG270128</span>）與 Villa 確認碼判讀，實際入住年份全數為 <strong class="text-slateink-900 underline decoration-morandi-amber decoration-2">2027 年 1 月至 5 月</strong>。向飯店索取 Proforma Invoice (PI) 前，請務必先釐清下方 4 項風險。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 頂部 4 張核心 KPI 摘要卡片（支持點擊快速篩選） -->
+    <section aria-label="核心統計摘要" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: AYANA 總訂房量 -->
+      <div onclick="setFilter('ALL')" id="kpi-ALL" class="kpi-card group bg-white rounded-2xl p-5 border-2 border-morandi-blue shadow-xs hover:shadow-md transition cursor-pointer relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slateink-500">AYANA 總訂房量</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-sand-100 text-slateink-700">涵蓋 7 團</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-2xl sm:text-3xl font-bold text-slateink-900">120 間房</span>
+          <span class="text-sm font-semibold text-morandi-blue">+ 3 加床</span>
+        </div>
+        <p class="mt-1.5 text-xs text-slateink-500">
+          合計 <strong class="text-slateink-700">312 間晚</strong> + <strong class="text-slateink-700">15 晚加床</strong>
+        </p>
+        <div class="mt-3 pt-2.5 border-t border-sand-100 flex items-center justify-between text-xs text-morandi-blue font-medium">
+          <span>點擊顯示全部 7 團</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: 已確認成團 (DEFINITE) -->
+      <div onclick="setFilter('DEFINITE')" id="kpi-DEFINITE" class="kpi-card group bg-white rounded-2xl p-5 border border-sand-200 hover:border-morandi-green shadow-xs hover:shadow-md transition cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slateink-500">已確認成團 (DEFINITE)</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-morandi-greenBg text-morandi-green border border-morandi-greenBorder">佔比 92.5%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-2xl sm:text-3xl font-bold text-morandi-green">111 間房</span>
+          <span class="text-sm font-semibold text-morandi-green">+ 3 加床</span>
+        </div>
+        <p class="mt-1.5 text-xs text-slateink-500">
+          合計 <strong class="text-slateink-700">294 間晚</strong> + <strong class="text-slateink-700">15 晚加床</strong>（6 團）
+        </p>
+        <div class="mt-3 pt-2.5 border-t border-sand-100 flex items-center justify-between text-xs text-slateink-500 group-hover:text-morandi-green font-medium">
+          <span>篩選已成團 6 筆</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: 已有飯店確認號 -->
+      <div onclick="setFilter('READY_TO_BILL')" id="kpi-READY_TO_BILL" class="kpi-card group bg-white rounded-2xl p-5 border border-sand-200 hover:border-morandi-blue shadow-xs hover:shadow-md transition cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slateink-500">已有飯店確認號</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-morandi-blueBg text-morandi-blue border border-morandi-blueBorder">5 團有單號</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-2xl sm:text-3xl font-bold text-slateink-900">63 間房</span>
+          <span class="text-sm font-semibold text-morandi-blue">+ 3 加床</span>
+        </div>
+        <p class="mt-1.5 text-xs text-slateink-500">
+          <strong class="text-slateink-700">198 間晚</strong> + <strong class="text-slateink-700">15 晚加床</strong>（含 1 團暫定）
+        </p>
+        <div class="mt-3 pt-2.5 border-t border-sand-100 flex items-center justify-between text-xs text-slateink-500 group-hover:text-morandi-blue font-medium">
+          <span>篩選「可立即請款 4 團 / 54 間」</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: 付款風險待釐清 -->
+      <div onclick="setFilter('RISK_ALL')" id="kpi-RISK_ALL" class="kpi-card group bg-white rounded-2xl p-5 border border-sand-200 hover:border-morandi-coral shadow-xs hover:shadow-md transition cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slateink-500">付款風險待釐清</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-morandi-coralBg text-morandi-coral border border-morandi-coralBorder">需先確認再付</span>
+        </div>
+        <div class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span class="text-xl sm:text-2xl font-bold text-morandi-blue">57 間無單號</span>
+          <span class="text-sm text-slateink-500">+</span>
+          <span class="text-xl sm:text-2xl font-bold text-morandi-coral">9 間暫定</span>
+        </div>
+        <p class="mt-1.5 text-xs text-slateink-500">
+          無單號 2 團 (114 晚) ＋ TENTATIVE 1 團 (18 晚)
+        </p>
+        <div class="mt-3 pt-2.5 border-t border-sand-100 flex items-center justify-between text-xs text-slateink-500 group-hover:text-morandi-coral font-medium">
+          <span>檢視待補件與暫定風險團</span>
+          <span>→</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 分館統計摘要列（橫向小卡） -->
+    <section aria-label="分館小計" class="bg-white rounded-2xl border border-sand-200 p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+        <h3 class="text-sm font-bold text-slateink-900 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-morandi-blue"></span>
+          AYANA 體系三大分館訂房分佈小計
+        </h3>
+        <span class="text-xs text-slateink-500">註：第 2 團 CLG27012802B 同時包含 AYANA SEGARA (23間) 與 RIMBA (1間)</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- 分館 1: RIMBA -->
+        <div class="bg-sand-50 rounded-xl p-3.5 border border-sand-200 flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-slateink-900">RIMBA BY AYANA</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-sand-200 text-slateink-500">含 WSY2CAI</span>
+            </div>
+            <p class="text-xs text-slateink-500 mt-1">跨 4 團（CLG27012801A、02B、PKT、CLG270426/27）</p>
+          </div>
+          <div class="text-right shrink-0 ml-2">
+            <div class="text-base font-bold text-slateink-900">40 間房</div>
+            <div class="text-xs font-medium text-morandi-blue">83 間晚</div>
+          </div>
+        </div>
+
+        <!-- 分館 2: AYANA RESORT -->
+        <div class="bg-sand-50 rounded-xl p-3.5 border border-sand-200 flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-slateink-900">AYANA RESORT</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-morandi-blueBg text-morandi-blue border border-morandi-blueBorder">均缺確認號</span>
+            </div>
+            <p class="text-xs text-slateink-500 mt-1">跨 2 團（4 月 LNFM27042125、FLY27042630A）</p>
+          </div>
+          <div class="text-right shrink-0 ml-2">
+            <div class="text-base font-bold text-slateink-900">57 間房</div>
+            <div class="text-xs font-medium text-morandi-blue">114 間晚</div>
+          </div>
+        </div>
+
+        <!-- 分館 3: AYANA SEGARA -->
+        <div class="bg-sand-50 rounded-xl p-3.5 border border-sand-200 flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-slateink-900">AYANA SEGARA</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-morandi-greenBg text-morandi-green border border-morandi-greenBorder">已確認 5 晚</span>
+            </div>
+            <p class="text-xs text-slateink-500 mt-1">1 團（CLG27012802B，含 3 張加床）</p>
+          </div>
+          <div class="text-right shrink-0 ml-2">
+            <div class="text-base font-bold text-slateink-900">23 間 + 3 床</div>
+            <div class="text-xs font-medium text-morandi-green">115 晚 + 15 床晚</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 互動篩選列與檢視切換器 -->
+    <section class="space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-sand-200 shadow-xs">
+        <!-- 篩選按鈕群 -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="訂房狀態篩選">
+          <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-morandi-blue text-white shadow-xs">
+            全部顯示 (7團)
+          </button>
+          <button onclick="setFilter('READY_TO_BILL')" data-filter="READY_TO_BILL" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-sand-100 text-slateink-700 hover:bg-sand-200">
+            可立即向飯店請款 (有確認號且DEFINITE - 4團/54間)
+          </button>
+          <button onclick="setFilter('NO_CONF')" data-filter="NO_CONF" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-sand-100 text-slateink-700 hover:bg-sand-200">
+            尚無確認號 (2團/57間)
+          </button>
+          <button onclick="setFilter('TENTATIVE')" data-filter="TENTATIVE" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-sand-100 text-slateink-700 hover:bg-sand-200">
+            暫定狀態 TENTATIVE (1團/9間)
+          </button>
+        </div>
+
+        <!-- 視圖模式切換 + 展開全部備註 -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 border-t lg:border-t-0 pt-2.5 lg:pt-0 border-sand-100">
+          <button onclick="toggleAllDetails()" id="toggle-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slateink-700 bg-sand-50 hover:bg-sand-100 border border-sand-200 transition cursor-pointer">
+            展開全部備註
+          </button>
+          <div class="inline-flex rounded-xl bg-sand-100 p-1 border border-sand-200">
+            <button onclick="setViewMode('table')" id="btn-view-table" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slateink-900 shadow-xs transition cursor-pointer">
+              表格模式
+            </button>
+            <button onclick="setViewMode('card')" id="btn-view-card" class="px-3 py-1 rounded-lg text-xs font-medium text-slateink-500 hover:text-slateink-900 transition cursor-pointer">
+              卡片模式
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 篩選狀態動態提示條 -->
+      <div id="filter-summary-bar" class="flex items-center justify-between px-4 py-2 rounded-xl bg-sand-100/80 border border-sand-200 text-xs text-slateink-700">
+        <span id="filter-summary-text">目前顯示：全部 7 團（共 120 間房 + 3 加床 ｜ 312 間晚 + 15 晚加床）</span>
+        <span class="text-slateink-500 hidden sm:inline">點擊任一列可展開／收合詳細對帳備註</span>
+      </div>
+
+      <!-- 表格模式容器 -->
+      <div id="table-view-container" class="bg-white rounded-2xl border border-sand-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sand-100/90 border-b border-sand-200 text-xs font-semibold text-slateink-700 uppercase tracking-wider">
+                <th class="py-3.5 px-4 w-10 text-center">#</th>
+                <th class="py-3.5 px-4 min-w-[175px]">團號 / 人數天數</th>
+                <th class="py-3.5 px-4 min-w-[165px]">實際入住～退房 (修正2027)</th>
+                <th class="py-3.5 px-4 min-w-[165px]">AYANA 分館</th>
+                <th class="py-3.5 px-4 min-w-[210px]">訂購房型與間數</th>
+                <th class="py-3.5 px-4 min-w-[170px]">飯店確認號 (Conf. No.)</th>
+                <th class="py-3.5 px-4 min-w-[165px]">對帳狀態標記</th>
+                <th class="py-3.5 px-4 w-12 text-center">明細</th>
+              </tr>
+            </thead>
+            <tbody id="groups-table-body" class="divide-y divide-sand-200 text-sm">
+              <!-- 由 JavaScript 動態渲染 7 筆資料與可展開備註列 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 卡片模式容器（預設隱藏，切換時顯示） -->
+      <div id="card-view-container" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 由 JavaScript 動態渲染卡片 -->
+      </div>
+    </section>
+
+    <!-- 5. 「全額付清前必查 4 大檢核清單」＋「一鍵複製給 AYANA 索取 PI 英文對帳信」模組 -->
+    <section id="audit-checklist" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+      
+      <!-- 左側：4 大檢核清單互動勾選區 (佔 6 欄) -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-sand-100">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-morandi-amber">Pre-Payment Audit Checklist</span>
+              <h3 class="text-lg font-bold text-slateink-900 mt-0.5">全額付清前必查 4 大檢核清單</h3>
+            </div>
+            <div class="text-right">
+              <span id="checklist-progress-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sand-100 text-slateink-700 border border-sand-200">
+                已完成 0 / 4 項
+              </span>
+            </div>
+          </div>
+
+          <!-- 進度條 -->
+          <div class="w-full bg-sand-100 h-2 rounded-full mt-3 overflow-hidden">
+            <div id="checklist-progress-bar" class="bg-morandi-green h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- 4 項檢核項目 -->
+          <div class="mt-4 space-y-3" id="checklist-items-container">
+            <!-- 項目 1 -->
+            <label class="checklist-item flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sand-100/70 transition cursor-pointer">
+              <input type="checkbox" onchange="updateChecklistProgress()" class="audit-checkbox mt-1 w-4 h-4 rounded text-morandi-green focus:ring-morandi-green cursor-pointer" />
+              <div class="text-sm">
+                <div class="font-semibold text-slateink-900">1. 向飯店索取 PI 並確認合約單價與加床費</div>
+                <p class="text-xs text-slateink-500 mt-1 leading-relaxed">
+                  原表無金額欄位，須取得各團正式 Proforma Invoice (PI)，核對 <span class="font-mono text-slateink-700">WSY2CAI</span> 專案價，以及第 2 團（CLG27012802B）<strong class="text-slateink-700">3 張加床 × 5 晚</strong>之計費標準。
+                </p>
+              </div>
+            </label>
+
+            <!-- 項目 2 -->
+            <label class="checklist-item flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sand-100/70 transition cursor-pointer">
+              <input type="checkbox" onchange="updateChecklistProgress()" class="audit-checkbox mt-1 w-4 h-4 rounded text-morandi-green focus:ring-morandi-green cursor-pointer" />
+              <div class="text-sm">
+                <div class="font-semibold text-slateink-900">2. 全面修正入住年份為「2027 年」再核對帳期</div>
+                <p class="text-xs text-slateink-500 mt-1 leading-relaxed">
+                  原 Excel 誤植為 <span class="line-through text-morandi-coral">2026</span>，向 AYANA 調閱訂房紀錄與電匯備註時，務必全數以 <strong class="text-slateink-700">2027 年 1 月至 5 月</strong> 進行核銷。
+                </p>
+              </div>
+            </label>
+
+            <!-- 項目 3 -->
+            <label class="checklist-item flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sand-100/70 transition cursor-pointer">
+              <input type="checkbox" onchange="updateChecklistProgress()" class="audit-checkbox mt-1 w-4 h-4 rounded text-morandi-green focus:ring-morandi-green cursor-pointer" />
+              <div class="text-sm">
+                <div class="font-semibold text-slateink-900">3. 追回 4 月兩大團共 57 間房之飯店確認號</div>
+                <p class="text-xs text-slateink-500 mt-1 leading-relaxed">
+                  <span class="font-mono text-slateink-700">LNFM27042125</span>（27 間）與 <span class="font-mono text-slateink-700">FLY27042630A</span>（30 間）目前無 Confirmation Number 且 J 欄未標 OK，取得確認號前<strong>切勿先行匯款</strong>。
+                </p>
+              </div>
+            </label>
+
+            <!-- 項目 4 -->
+            <label class="checklist-item flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sand-100/70 transition cursor-pointer">
+              <input type="checkbox" onchange="updateChecklistProgress()" class="audit-checkbox mt-1 w-4 h-4 rounded text-morandi-green focus:ring-morandi-green cursor-pointer" />
+              <div class="text-sm">
+                <div class="font-semibold text-slateink-900">4. 釐清房型拆數（19 間）與暫定團（9 間）狀態</div>
+                <p class="text-xs text-slateink-500 mt-1 leading-relaxed">
+                  向台灣端與 PI 核對 <span class="font-mono text-slateink-700">CLG27042701A</span>（19 間）中 RESORT VIEW 與 2BR 各自間數；並確認 <span class="font-mono text-slateink-700">CLG27012801A</span>（9 間）是否已由 <strong class="text-morandi-coral">TENTATIVE 轉為 DEFINITE</strong>。
+                </p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-sand-100 flex items-center justify-between text-xs text-slateink-500">
+          <span>建議優先處理已有確認號且 DEFINITE 之 4 團（54 間）</span>
+          <button onclick="resetChecklist()" class="text-morandi-blue hover:underline cursor-pointer">重設勾選</button>
+        </div>
+      </div>
+
+      <!-- 右側：一鍵複製給 AYANA 索取 PI 英文對帳信模組 (佔 6 欄) -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sand-100">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-morandi-blue">Email Template for Reservation</span>
+              <h3 class="text-lg font-bold text-slateink-900 mt-0.5">給 AYANA 訂房部索取 PI 英文對帳信</h3>
+            </div>
+            <button onclick="copyEmailDraft()" id="copy-btn-main" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-morandi-blue hover:bg-[#3d5a6e] text-white transition cursor-pointer shadow-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              <span id="copy-btn-text">一鍵複製英文信件</span>
+            </button>
+          </div>
+
+          <p class="text-xs text-slateink-500 mt-3 mb-2">
+            已自動將日期修正為 <strong>2027 年</strong>，並明確區分「已取得確認號之確定團」、「待補確認號之 4 月團體」與「待確認轉正之暫定團」，可直接貼上寄給 AYANA Group Reservation：
+          </p>
+
+          <!-- 可編輯 / 檢視之英文信件文字框 -->
+          <textarea id="ayana-email-draft" rows="16" class="w-full rounded-xl bg-sand-50 border border-sand-200 p-3.5 text-xs font-mono text-slateink-900 leading-relaxed focus:outline-none focus:border-morandi-blue resize-y"></textarea>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-sand-100 flex items-center justify-between text-xs text-slateink-500">
+          <span>支援直接於上方框內微調收件人稱謂或公司落款後複製</span>
+          <span class="text-morandi-green font-medium">✓ 已自動校正 2027 年度</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 頁尾說明 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slateink-500 border-t border-sand-200 mt-8">
+    AYANA Room Allotment & Pre-Payment Audit Dashboard ｜ 依據台灣端訂房明細表（OLD BHA - AYANA）建置 ｜ 非 AYANA 住宿（The Light Exclusive Villa 29 間 / 58 間晚）已自動排除於請款總額外
+  </footer>
+
+  <!-- 自訂 Toast 提示訊息框（絕不使用 alert） -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slateink-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slateink-700">
+      <span class="w-5 h-5 rounded-full bg-morandi-green flex items-center justify-center text-white text-xs">✓</span>
+      <span id="toast-message">已成功複製英文對帳信件至剪貼簿！</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 7 團 AYANA 訂房結構化資料庫（嚴格精確一致）
+    // =========================================================================
+    const bookingGroups = [
+      {
+        id: 1,
+        groupCode: "CLG27012801A",
+        groupSub: "18 人 / 5D4N",
+        checkIn2027: "2027/01/30",
+        checkOut2027: "2027/02/01",
+        origDateNote: "原表誤植 2026/01/30–02/01",
+        nights: 2,
+        hotel: "RIMBA BY AYANA",
+        contractCode: "",
+        roomDetail: "RESORT VIEW ROOM (8 間) + 2BR RESORT VIEW ROOM (1 間)",
+        rooms: 9,
+        extraBeds: 0,
+        roomNights: 18,
+        extraBedNights: 0,
+        confNo: "#1875775, 1875195, 1875776, 1875777, 1875778, 1875196, 1875779 及 #1875198",
+        hasConf: true,
+        isDefinite: false,
+        statusLabel: "TENTATIVE (暫定)",
+        statusTheme: "coral", // 琥珀紅警示
+        filterTags: ["ALL", "TENTATIVE", "RISK_ALL"],
+        auditNote: "同團 1/28–1/30 住 The Light Exclusive Villa (ROH Villa 10 間) 不在 AYANA 帳內；目前為 TENTATIVE 暫定狀態，切勿先付清以免後續取消或減房產生全額取消費。"
+      },
+      {
+        id: 2,
+        groupCode: "CLG27012802B",
+        groupSub: "49 人 / 6D5N",
+        checkIn2027: "2027/01/28",
+        checkOut2027: "2027/02/02",
+        origDateNote: "原表誤植 2026/01/28–02/02",
+        nights: 5,
+        hotel: "AYANA SEGARA + RIMBA BY AYANA",
+        contractCode: "",
+        roomDetail: "AYANA SEGARA: RESORT VIEW ROOM (23 間 + 3 E.BED) ＋ RIMBA: RESORT VIEW ROOM (1 間)",
+        rooms: 24,
+        extraBeds: 3,
+        roomNights: 120,
+        extraBedNights: 15,
+        confNo: "#1896214 (CONFIRMATION GROUP)（註：RIMBA 1 間同組或未另列單號）",
+        hasConf: true,
+        isDefinite: true,
+        statusLabel: "DEFINITE (備註 9/16)",
+        statusTheme: "green", // 綠色正常
+        filterTags: ["ALL", "DEFINITE", "READY_TO_BILL"],
+        auditNote: "全程 5 晚皆住 AYANA 體系（SEGARA 115 間晚 + 15 晚加床；RIMBA 5 間晚），請款時需向飯店確認 3 張加床費與 RIMBA 1 間是否併入同一張 PI。"
+      },
+      {
+        id: 3,
+        groupCode: "PKT27022125A",
+        groupSub: "20 人 / 5D4N",
+        checkIn2027: "2027/02/23",
+        checkOut2027: "2027/02/25",
+        origDateNote: "原表誤植 2026/02/23–02/25",
+        nights: 2,
+        hotel: "RIMBA BY AYANA",
+        contractCode: "WSY2CAI",
+        roomDetail: "RESORT VIEW ROOM (10 間)",
+        rooms: 10,
+        extraBeds: 0,
+        roomNights: 20,
+        extraBedNights: 0,
+        confNo: "#1857457, 458, 459, #1857860, 861",
+        hasConf: true,
+        isDefinite: true,
+        statusLabel: "DEFINITE 1203",
+        statusTheme: "green", // 綠色正常
+        filterTags: ["ALL", "DEFINITE", "READY_TO_BILL"],
+        auditNote: "前兩晚 (2/21–2/23) 原表標記 x（非 AYANA 體系），後兩晚住 RIMBA，請款時需核對是否正確套用 WSY2CAI 專案合約價。"
+      },
+      {
+        id: 4,
+        groupCode: "LNFM27042125",
+        groupSub: "54 人 / 5D4N",
+        checkIn2027: "2027/04/23",
+        checkOut2027: "2027/04/25",
+        origDateNote: "原表誤植 2026/04/23–04/25",
+        nights: 2,
+        hotel: "AYANA RESORT",
+        contractCode: "",
+        roomDetail: "RESORT VIEW ROOM (27 間)",
+        rooms: 27,
+        extraBeds: 0,
+        roomNights: 54,
+        extraBedNights: 0,
+        confNo: "DON'T HAVE CONFIRMATION NUMBER YET（無確認號）",
+        hasConf: false,
+        isDefinite: true,
+        statusLabel: "DEFINITE (備註 11/26)",
+        statusTheme: "blue", // 藍色待補件
+        filterTags: ["ALL", "DEFINITE", "NO_CONF", "RISK_ALL"],
+        auditNote: "原表 J 欄未標 OK 且尚無飯店確認號，在取得正式 Confirmation Number 與 PI 前不可先行匯款；前兩晚原表標記 X（非 AYANA）。"
+      },
+      {
+        id: 5,
+        groupCode: "FLY27042630A",
+        groupSub: "61 人 / 5D4N",
+        checkIn2027: "2027/04/28",
+        checkOut2027: "2027/04/30",
+        origDateNote: "原表誤植 2026/04/28–04/30",
+        nights: 2,
+        hotel: "AYANA RESORT",
+        contractCode: "",
+        roomDetail: "JIMBARAN BAY VIEW (3 間) + RESORT VIEW ROOM (27 間)",
+        rooms: 30,
+        extraBeds: 0,
+        roomNights: 60,
+        extraBedNights: 0,
+        confNo: "DON'T HAVE CONFIRMATION NUMBER YET（無確認號）",
+        hasConf: false,
+        isDefinite: true,
+        statusLabel: "DEFINITE (備註 11/23)",
+        statusTheme: "blue", // 藍色待補件
+        filterTags: ["ALL", "DEFINITE", "NO_CONF", "RISK_ALL"],
+        auditNote: "原表 J 欄未標 OK 且尚無確認號，需先向飯店追確認號並分別核對 JIMBARAN BAY VIEW (3間) 與 RESORT VIEW (27間) 兩種房型單價；前兩晚標記 X。"
+      },
+      {
+        id: 6,
+        groupCode: "CLG27042630A",
+        groupSub: "要給FLL的TL ｜ 2 人 / 5D4N",
+        checkIn2027: "2027/04/28",
+        checkOut2027: "2027/04/30",
+        origDateNote: "原表誤植 2026/04/28–04/30",
+        nights: 2,
+        hotel: "RIMBA BY AYANA",
+        contractCode: "WSY2CAI",
+        roomDetail: "RESORT VIEW ROOM (1 間)",
+        rooms: 1,
+        extraBeds: 0,
+        roomNights: 2,
+        extraBedNights: 0,
+        confNo: "#1959494",
+        hasConf: true,
+        isDefinite: true,
+        statusLabel: "DEFINITE 14-DEC",
+        statusTheme: "green", // 綠色正常
+        filterTags: ["ALL", "DEFINITE", "READY_TO_BILL"],
+        auditNote: "給 FLL 領隊 (TL) 用房，適用 WSY2CAI 專案價；前兩晚標記 X（非 AYANA）。已有確認號可納入第一波請款。"
+      },
+      {
+        id: 7,
+        groupCode: "CLG27042701A",
+        groupSub: "38 人 / 5D4N",
+        checkIn2027: "2027/04/29",
+        checkOut2027: "2027/05/01",
+        origDateNote: "原表誤植 2026/04/29–05/01",
+        nights: 2,
+        hotel: "RIMBA BY AYANA",
+        contractCode: "WSY2CAI",
+        roomDetail: "RESORT VIEW ROOM + 2BR RESORT VIEW（合計 19 間，表內未拆各自間數）",
+        rooms: 19,
+        extraBeds: 0,
+        roomNights: 38,
+        extraBedNights: 0,
+        confNo: "#1887936",
+        hasConf: true,
+        isDefinite: true,
+        statusLabel: "DEFINITE (需核對房型比例)",
+        statusTheme: "amber", // 琥珀色需核對房型比例
+        filterTags: ["ALL", "DEFINITE", "READY_TO_BILL"],
+        auditNote: "同團 4/27–4/29 住 The Light Exclusive Villa (1BR Villa 19 間)；兩種房型在表中合併為 19 間未拆細，核對 PI 時務必確認 RESORT VIEW 與 2BR 各自幾間以核對總價。"
+      }
+    ];
+
+    // 狀態標籤樣式對照表
+    const themeStyles = {
+      green: {
+        badge: "bg-morandi-greenBg text-morandi-green border-morandi-greenBorder",
+        dot: "bg-morandi-green",
+        noteBox: "bg-morandi-greenBg/50 border-morandi-greenBorder text-slateink-700"
+      },
+      blue: {
+        badge: "bg-morandi-blueBg text-morandi-blue border-morandi-blueBorder",
+        dot: "bg-morandi-blue",
+        noteBox: "bg-morandi-blueBg/60 border-morandi-blueBorder text-slateink-700"
+      },
+      amber: {
+        badge: "bg-morandi-amberBg text-morandi-amber border-morandi-amberBorder",
+        dot: "bg-morandi-amber",
+        noteBox: "bg-morandi-amberBg/70 border-morandi-amberBorder text-slateink-700"
+      },
+      coral: {
+        badge: "bg-morandi-coralBg text-morandi-coral border-morandi-coralBorder",
+        dot: "bg-morandi-coral",
+        noteBox: "bg-morandi-coralBg/60 border-morandi-coralBorder text-slateink-700"
+      }
+    };
+
+    // 目前互動狀態
+    let currentFilter = "ALL";
+    let currentView = "table";
+    let expandedIds = new Set([1, 4, 5, 7]); // 預設展開有風險或需特別核對的 4 筆備註，方便財務人員一眼看到重點
+
+    // =========================================================================
+    // 2. 渲染表格與卡片視圖
+    // =========================================================================
+    function renderData() {
+      const filtered = bookingGroups.filter(g => g.filterTags.includes(currentFilter));
+      
+      // 更新篩選摘要列數字
+      const totalRooms = filtered.reduce((acc, g) => acc + g.rooms, 0);
+      const totalBeds = filtered.reduce((acc, g) => acc + g.extraBeds, 0);
+      const totalRN = filtered.reduce((acc, g) => acc + g.roomNights, 0);
+      const totalEBN = filtered.reduce((acc, g) => acc + g.extraBedNights, 0);
+
+      const filterNames = {
+        ALL: "全部 7 團",
+        READY_TO_BILL: "可立即向飯店請款（有確認號且 DEFINITE）",
+        NO_CONF: "尚無飯店確認號（待補件不可先付）",
+        TENTATIVE: "暫定狀態 TENTATIVE（未轉正不可先付）",
+        DEFINITE: "已確認成團 DEFINITE（含無確認號團）",
+        RISK_ALL: "付款風險待釐清（無確認號 + 暫定狀態）"
+      };
+
+      document.getElementById("filter-summary-text").innerHTML = 
+        `目前篩選：<strong>${filterNames[currentFilter] || currentFilter}</strong> ｜ 共 <strong>${filtered.length} 團</strong>（<strong>${totalRooms} 間房</strong>${totalBeds > 0 ? ` + ${totalBeds} 加床` : ""} ｜ <strong>${totalRN} 間晚</strong>${totalEBN > 0 ? ` + ${totalEBN} 晚加床` : ""}）`;
+
+      // 渲染表格列
+      const tbody = document.getElementById("groups-table-body");
+      tbody.innerHTML = "";
+
+      filtered.forEach(g => {
+        const style = themeStyles[g.statusTheme];
+        const isExpanded = expandedIds.has(g.id);
+
+        // 主資料列
+        const tr = document.createElement("tr");
+        tr.className = `hover:bg-sand-50/90 transition cursor-pointer ${isExpanded ? "bg-sand-50/60" : "bg-white"}`;
+        tr.onclick = () => toggleRowDetail(g.id);
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 text-center font-mono text-xs font-semibold text-slateink-500">0${g.id}</td>
+          <td class="py-3.5 px-4">
+            <div class="font-mono font-bold text-slateink-900 text-sm">${g.groupCode}</div>
+            <div class="text-xs text-slateink-500 mt-0.5">${g.groupSub}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="font-semibold text-slateink-900 text-xs sm:text-sm">
+              ${g.checkIn2027} – ${g.checkOut2027}
+              <span class="ml-1 inline-block px-1.5 py-0.2 rounded bg-sand-100 text-slateink-700 font-semibold text-xs">${g.nights}晚</span>
+            </div>
+            <div class="text-[11px] text-morandi-amber mt-0.5">${g.origDateNote}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="font-semibold text-slateink-900 text-xs sm:text-sm">${g.hotel}</div>
+            ${g.contractCode ? `<span class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-sand-100 text-slateink-700 border border-sand-200">專案碼: ${g.contractCode}</span>` : ""}
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="text-xs sm:text-sm text-slateink-900 leading-snug">${g.roomDetail}</div>
+            <div class="mt-1 text-xs font-bold text-morandi-blue">
+              小計：${g.rooms} 間${g.extraBeds > 0 ? ` + ${g.extraBeds} 加床` : ""}（${g.roomNights} 間晚${g.extraBedNights > 0 ? ` + ${g.extraBedNights} 晚加床` : ""}）
+            </div>
+          </td>
+          <td class="py-3.5 px-4">
+            ${g.hasConf 
+              ? `<div class="font-mono text-xs text-slateink-900 bg-sand-50 px-2.5 py-1.5 rounded-lg border border-sand-200 break-words leading-relaxed">${g.confNo}</div>`
+              : `<div class="text-xs font-semibold text-morandi-coral bg-morandi-coralBg/70 px-2.5 py-1.5 rounded-lg border border-morandi-coralBorder leading-snug">${g.confNo}</div>`
+            }
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${style.badge}">
+              <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+              ${g.statusLabel}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <button type="button" class="p-1.5 rounded-lg hover:bg-sand-200/70 text-slateink-500 transition" aria-label="展開或收合備註">
+              <svg class="w-4 h-4 transform transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // 展開備註列
+        if (isExpanded) {
+          const detailTr = document.createElement("tr");
+          detailTr.className = "bg-sand-50/40";
+          detailTr.innerHTML = `
+            <td colspan="8" class="px-4 pb-4 pt-1">
+              <div class="rounded-xl p-3 border text-xs leading-relaxed flex items-start gap-2.5 ${style.noteBox}">
+                <span class="font-bold shrink-0 px-2 py-0.5 rounded bg-white/80 border border-current/20">對帳與風險備註</span>
+                <span>${g.auditNote}</span>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(detailTr);
+        }
+      });
+
+      // 渲染卡片模式
+      const cardContainer = document.getElementById("card-view-container");
+      cardContainer.innerHTML = "";
+
+      filtered.forEach(g => {
+        const style = themeStyles[g.statusTheme];
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-sand-200 p-5 shadow-xs flex flex-col justify-between space-y-4";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-sand-100">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-sand-100 text-slateink-700">#0${g.id}</span>
+                  <h4 class="font-mono font-bold text-base text-slateink-900">${g.groupCode}</h4>
+                </div>
+                <p class="text-xs text-slateink-500 mt-1">${g.groupSub} ｜ ${g.hotel} ${g.contractCode ? `(${g.contractCode})` : ""}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border shrink-0 ${style.badge}">
+                <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                ${g.statusLabel}
+              </span>
+            </div>
+
+            <div class="mt-3 space-y-2.5 text-xs">
+              <div class="flex justify-between items-center bg-sand-50 px-3 py-2 rounded-xl border border-sand-200">
+                <span class="text-slateink-500">實際入住區間 (2027)</span>
+                <span class="font-bold text-slateink-900">${g.checkIn2027} – ${g.checkOut2027}（${g.nights} 晚）</span>
+              </div>
+
+              <div>
+                <span class="text-slateink-500 block mb-1">訂購房型與間數：</span>
+                <div class="font-medium text-slateink-900 text-sm">${g.roomDetail}</div>
+                <div class="text-morandi-blue font-bold mt-0.5">
+                  小計：${g.rooms} 間${g.extraBeds > 0 ? ` + ${g.extraBeds} 加床` : ""}（合計 ${g.roomNights} 間晚${g.extraBedNights > 0 ? ` + ${g.extraBedNights} 晚加床` : ""}）
+                </div>
+              </div>
+
+              <div>
+                <span class="text-slateink-500 block mb-1">飯店確認號 (Conf. No.)：</span>
+                ${g.hasConf 
+                  ? `<div class="font-mono text-slateink-900 bg-sand-50 px-3 py-2 rounded-xl border border-sand-200 break-words">${g.confNo}</div>`
+                  : `<div class="font-semibold text-morandi-coral bg-morandi-coralBg/70 px-3 py-2 rounded-xl border border-morandi-coralBorder">${g.confNo}</div>`
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-3 border text-xs leading-relaxed ${style.noteBox}">
+            <strong>對帳備註：</strong>${g.auditNote}
+          </div>
+        `;
+        cardContainer.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 3. 篩選、視圖切換與展開互動邏輯
+    // =========================================================================
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+
+      // 更新篩選按鈕樣式
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        if (btn.dataset.filter === filterKey) {
+          btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-morandi-blue text-white shadow-xs";
+        } else {
+          btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-sand-100 text-slateink-700 hover:bg-sand-200";
+        }
+      });
+
+      // 更新頂部 KPI 卡片外框高亮
+      document.querySelectorAll(".kpi-card").forEach(card => {
+        card.classList.remove("border-2", "border-morandi-blue");
+        card.classList.add("border", "border-sand-200");
+      });
+      const activeKpi = document.getElementById(`kpi-${filterKey}`);
+      if (activeKpi) {
+        activeKpi.classList.remove("border", "border-sand-200");
+        activeKpi.classList.add("border-2", "border-morandi-blue");
+      }
+
+      renderData();
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      const tableContainer = document.getElementById("table-view-container");
+      const cardContainer = document.getElementById("card-view-container");
+      const btnTable = document.getElementById("btn-view-table");
+      const btnCard = document.getElementById("btn-view-card");
+
+      if (mode === "table") {
+        tableContainer.classList.remove("hidden");
+        cardContainer.classList.add("hidden");
+        btnTable.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slateink-900 shadow-xs transition cursor-pointer";
+        btnCard.className = "px-3 py-1 rounded-lg text-xs font-medium text-slateink-500 hover:text-slateink-900 transition cursor-pointer";
+      } else {
+        tableContainer.classList.add("hidden");
+        cardContainer.classList.remove("hidden");
+        btnCard.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slateink-900 shadow-xs transition cursor-pointer";
+        btnTable.className = "px-3 py-1 rounded-lg text-xs font-medium text-slateink-500 hover:text-slateink-900 transition cursor-pointer";
+      }
+    }
+
+    function toggleRowDetail(id) {
+      if (expandedIds.has(id)) {
+        expandedIds.delete(id);
+      } else {
+        expandedIds.add(id);
+      }
+      renderData();
+    }
+
+    function toggleAllDetails() {
+      const btn = document.getElementById("toggle-all-btn");
+      if (expandedIds.size === bookingGroups.length) {
+        expandedIds.clear();
+        btn.textContent = "展開全部備註";
+      } else {
+        bookingGroups.forEach(g => expandedIds.add(g.id));
+        btn.textContent = "收合全部備註";
+      }
+      renderData();
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 4. 檢核清單進度追蹤
+    // =========================================================================
+    function updateChecklistProgress() {
+      const checkboxes = document.querySelectorAll(".audit-checkbox");
+      const total = checkboxes.length;
+      let checked = 0;
+      checkboxes.forEach(cb => {
+        const parent = cb.closest(".checklist-item");
+        if (cb.checked) {
+          checked++;
+          parent.classList.add("bg-morandi-greenBg/40", "border-morandi-greenBorder");
+          parent.classList.remove("bg-sand-50/60", "border-sand-200");
+        } else {
+          parent.classList.remove("bg-morandi-greenBg/40", "border-morandi-greenBorder");
+          parent.classList.add("bg-sand-50/60", "border-sand-200");
+        }
+      });
+
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById("checklist-progress-bar").style.width = `${pct}%`;
+      const badge = document.getElementById("checklist-progress-badge");
+      badge.textContent = `已完成 ${checked} / ${total} 項`;
+      
+      if (checked === total) {
+        badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-morandi-greenBg text-morandi-green border border-morandi-greenBorder";
+        showToast("4 項付款前檢核已全數確認完成！");
+      } else {
+        badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sand-100 text-slateink-700 border border-sand-200";
+      }
+    }
+
+    function resetChecklist() {
+      document.querySelectorAll(".audit-checkbox").forEach(cb => cb.checked = false);
+      updateChecklistProgress();
+    }
+
+    // =========================================================================
+    // 5. 生成與複製給 AYANA 訂房部的英文對帳信件
+    // =========================================================================
+    const defaultEmailContent = `Subject: Request for Proforma Invoices (PI) & Confirmation Number Verification – 2027 Group Bookings (Ref: OLD BHA - AYANA)
+
+Dear AYANA Group Reservation Team,
+
+Greetings from Bali.
+
+We are currently reconciling our upcoming 2027 group allotments with AYANA Resort, AYANA Segara, and RIMBA by AYANA in order to arrange full pre-payment. 
+
+Please note that all stay dates below are for **2027** (Jan – May 2027). Kindly issue the respective Proforma Invoices (PI) with applicable contract rates (including WSY2CAI promo rates & extra bed charges) and assist with the pending confirmation numbers listed below:
+
+====================================================================
+PART A: DEFINITE GROUPS WITH CONFIRMATION NUMBERS (Ready for PI)
+====================================================================
+
+1. Group Code: CLG27012802B (49 Pax / 5 Nights)
+   - Stay Dates: 28 Jan 2027 – 02 Feb 2027 (5 Nights)
+   - Property & Rooms: 
+     * AYANA SEGARA: 23 x Resort View Room + 3 Extra Beds (115 Room Nights + 15 E.Bed Nights)
+     * RIMBA BY AYANA: 1 x Resort View Room (5 Room Nights)
+   - Confirmation No.: #1896214 (Group) – Please advise if RIMBA 1 room is under the same PI.
+
+2. Group Code: PKT27022125A (20 Pax / 2 Nights)
+   - Stay Dates: 23 Feb 2027 – 25 Feb 2027 (2 Nights)
+   - Property & Rooms: RIMBA BY AYANA (Rate Code: WSY2CAI) – 10 x Resort View Room (20 Room Nights)
+   - Confirmation No.: #1857457, #1857458, #1857459, #1857860, #1857861
+
+3. Group Code: CLG27042630A (Tour Leader for FLL / 2 Nights)
+   - Stay Dates: 28 Apr 2027 – 30 Apr 2027 (2 Nights)
+   - Property & Rooms: RIMBA BY AYANA (Rate Code: WSY2CAI) – 1 x Resort View Room (2 Room Nights)
+   - Confirmation No.: #1959494
+
+4. Group Code: CLG27042701A (38 Pax / 2 Nights)
+   - Stay Dates: 29 Apr 2027 – 01 May 2027 (2 Nights)
+   - Property & Rooms: RIMBA BY AYANA (Rate Code: WSY2CAI) – Total 19 Rooms (38 Room Nights)
+     * Note: Combined as "Resort View Room + 2BR Resort View" on our sheet; please specify the exact room breakdown on the PI.
+   - Confirmation No.: #1887936
+
+====================================================================
+PART B: DEFINITE GROUPS PENDING CONFIRMATION NUMBERS (Please Issue Conf. No. & PI)
+====================================================================
+
+5. Group Code: LNFM27042125 (54 Pax / 2 Nights)
+   - Stay Dates: 23 Apr 2027 – 25 Apr 2027 (2 Nights)
+   - Property & Rooms: AYANA RESORT – 27 x Resort View Room (54 Room Nights)
+   - Status: Definite (Booking remark 11/26) – Pending Confirmation Number.
+
+6. Group Code: FLY27042630A (61 Pax / 2 Nights)
+   - Stay Dates: 28 Apr 2027 – 30 Apr 2027 (2 Nights)
+   - Property & Rooms: AYANA RESORT – 3 x Jimbaran Bay View + 27 x Resort View Room (Total 30 Rooms / 60 Room Nights)
+   - Status: Definite (Booking remark 11/23) – Pending Confirmation Number.
+
+====================================================================
+PART C: TENTATIVE GROUP (Hold / Do Not Bill Yet)
+====================================================================
+
+7. Group Code: CLG27012801A (18 Pax / 2 Nights)
+   - Stay Dates: 30 Jan 2027 – 01 Feb 2027 (2 Nights)
+   - Property & Rooms: RIMBA BY AYANA – 8 x Resort View Room + 1 x 2BR Resort View Room (Total 9 Rooms / 18 Room Nights)
+   - Confirmation No.: #1875775, #1875195, #1875776, #1875777, #1875778, #1875196, #1875779 & #1875198
+   - Status: Currently marked TENTATIVE; we will confirm materialization before issuing payment.
+
+Thank you very much for your assistance. We look forward to receiving the PIs and missing confirmation numbers soon.
+
+Best regards,
+[Your Name / Title]
+[Company Name]`;
+
+    function copyEmailDraft() {
+      const textarea = document.getElementById("ayana-email-draft");
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      
+      try {
+        document.execCommand("copy");
+        showToast("已成功複製英文對帳信件至剪貼簿！");
+        const btnText = document.getElementById("copy-btn-text");
+        if (btnText) {
+          btnText.textContent = "已複製成功！";
+          setTimeout(() => { btnText.textContent = "一鍵複製英文信件"; }, 2200);
+        }
+      } catch (err) {
+        showToast("請手動全選文字框內容進行複製");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-notification");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2800);
+    }
+
+    // 初始化網頁
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("ayana-email-draft").value = defaultEmailContent;
+      renderData();
+    });
+  </script>
+</body>
+</html>
