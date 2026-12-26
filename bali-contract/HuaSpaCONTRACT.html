@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S01 Hua Spa — Contract Viewer</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --card: #ffffff;
+      --ink: #24211e;
+      --muted: #665e56;
+      --line: #e4ddd2;
+      --accent: #5c4328;
+      --accent-soft: #f3ede3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fcfbf9;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 17px; font-weight: 700; margin-top: 4px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .policy-box {
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">S01_Hua_Spa</span>
+          <span class="tag">2027/01/01 – 2027/06/30</span>
+          <span class="tag" id="tagRate">Ad Hoc / 含稅</span>
+        </div>
+        <h1 id="pageTitle">華斯巴 Hua Spa — 合約資訊總覽（文字表格版）</h1>
+        <div class="meta" id="pageMeta">
+          PT. Kopindo Jaya Group · Jl. Uluwatu II No.88 Jimbaran, Badung - Bali 80362 · Tel: +6281 999910827 / +6281337148475 · www.kopindo.com
+        </div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabBar"></div>
+    <div id="content"></div>
+    <div class="note" id="signNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentTab = 'spa';
+
+    const I18N = {
+      zh: {
+        title: '華斯巴 Hua Spa — 合約資訊總覽（文字表格版）',
+        tagRate: 'Ad Hoc / 含稅',
+        tabs: {
+          spa: '1. Hua Spa 療程與政策',
+          coffee: '2. Golden Rabbits 分潤表',
+          dapur: '3. Dapur Samudra 餐標',
+          ballroom: '4. Grand Ballroom 場地與宴會'
+        },
+        signNote: '簽署頁資訊（原檔未見完整簽名日期）：提案方 Johan VR（企業業務經理）/ 確認方 Mr. IVAN TAN（總經理），PT. Kopindo Jaya Group。',
+        spa: {
+          kpis: [
+            ['適用對象與效期', 'CN/TW 線下 · 2027/01–06'],
+            ['最大容納人數', '105 人（2F 雙人 35 間）'],
+            ['領隊 FOC 門檻', '同日同時段 >15 人送 1 位'],
+            ['付款與取消規則', '訂金 50% · 當日取消 100%']
+          ],
+          h2A: 'A. 雙人房療程價目（2F 雙人房，120 分鐘，IDR 含稅）',
+          headA: ['項目', '樓層／房型', '時長', '單價 (IDR)', '備註'],
+          rowsA: [
+            ['招牌華斯巴療程 (Signature Hua)', '2F 雙人房', '120 分鐘', '405,000', '不可與其他優惠併用'],
+            ['柳橙療程 (Orange)', '2F 雙人房', '120 分鐘', '405,000', '不可與其他優惠併用'],
+            ['番茄療程 (Tomato)', '2F 雙人房', '120 分鐘', '435,000', '不可與其他優惠併用'],
+            ['活力喚醒療程 (Energy Boost)', '2F 雙人房', '120 分鐘', '435,000', '不可與其他優惠併用'],
+            ['異國巧克力療程 (Exotic Chocolate)', '2F 雙人房', '120 分鐘', '435,000', '不可與其他優惠併用'],
+            ['曬後舒緩療程 (Sunburn)', '2F 雙人房', '120 分鐘', '475,000', '不可與其他優惠併用'],
+            ['紅酒療程 (Red Wine)', '2F 雙人房', '120 分鐘', '475,000', '不可與其他優惠併用']
+          ],
+          h2B: 'B. 按摩與足底價目表（IDR 含稅）',
+          headB: ['類別', '項目', '房型／樓層', '60 分鐘', '90 分鐘', '120 分鐘', '150 / 180 分鐘'],
+          rowsB: [
+            ['按摩', '招牌華斯巴 / 指壓 / 氣平衡', '2F 雙人房', '225,000', '300,000', '345,000', '—'],
+            ['按摩', '四手聯彈按摩', '2F 雙人房', '390,000', '495,000', '570,000', '—'],
+            ['按摩', '異國巧克力 / 熱石 / 淋巴排毒', '2F 雙人房', '255,000', '330,000', '375,000', '—'],
+            ['按摩', '活力喚醒按摩', '2F 雙人房', '—', '305,000', '365,000', '—'],
+            ['按摩', '身體按摩', '1F 一般房', '195,000', '225,000', '255,000', '—'],
+            ['按摩', '熱石按摩', '1F 一般房', '—', '245,000', '285,000', '—'],
+            ['按摩', '泰式按摩', '1F 泰式房（14人）', '—', '295,000', '330,000', '—'],
+            ['足底', '足底按摩', '1F 休息區（9人）', '180,000', '220,000', '245,000', '310,000 / 360,000']
+          ],
+          policyTitle: '設施、付款、加收與取消重點',
+          policies: [
+            '設施容量：2F 雙人房 35 間（70 人，含淋浴與雙浴缸）、1F 單人房 35 間（35 人，簾幕隔間無淋浴浴缸）、泰式房 14 人、足底休息區 9 人；營業時間 10:00–22:00（原檔最後點餐標示 10:00–12:00 PM，訂位請再確認）。',
+            '預約與 FOC：至少提前 24 小時預約；同日同時段逾 15 人享領隊 1 位 FOC（不累計）。',
+            '加收與罰則：單人房需求依房況加收淨價 35%；遲到逾 20 分鐘加收 50%；當日取消或 No-show 收 100%。',
+            '付款條件：50% 訂金、抵達付尾款；電匯需全額不含手續費；現金僅收 2006 年後 USD 100 鈔票。'
+          ]
+        },
+        coffee: {
+          heading: 'Golden Rabbits Coffee 分潤／佣金表（IDR，稅前淨額基準）',
+          head: ['角色', '咖啡比例', '奶精定額', '備註'],
+          rows: [
+            ['司機 (Driver)', '1.5%', 'IDR 5,000', '—'],
+            ['導遊 (Guide)', '20%', 'IDR 20,000', '—'],
+            ['公司／內勤 (Office)', '25%', 'IDR 20,000', '—'],
+            ['領隊 (Tour Leader)', '5%', 'IDR 10,000', '需隨團出席方有效']
+          ],
+          policies: [
+            '預約與時段：最晚提前 3 小時預約；營業時段 09:00–17:00。',
+            '結算時間：抵達後最多 3 天內轉帳；不可與一般合約其他促銷併用。'
+          ]
+        },
+        dapur: {
+          heading: 'Dapur Samudra 餐標一覽（IDR net / 人，含稅與服務費）',
+          head: ['方案', '單價 (IDR net/人)', '人數／桌型門檻', '重點內容'],
+          rows: [
+            ['GIT B', '120,000', '每桌 8–10 人', '海鮮蛋湯、春捲、川味炸雞、港式蒸石斑、麻婆豆腐、椒鹽蝦等'],
+            ['GIT C', '160,000', '每桌 8–10 人', '海帶湯、麻辣蟹、蒜蒸鯊魚頭、椒鹽蝦、豉汁貝類、炸花枝等'],
+            ['GIT D', '200,000', '每桌 8–10 人', '酸菜海鮮湯、港式蒸石斑、烤雞、川味蟹、牛肉、白灼蝦等'],
+            ['GIT MENU TAIWAN', '200,000', '合菜', '酸菜海鮮湯、魚咖哩、烤雞、紹興醉蟹、海鮮蒸蛋、川味四季豆等'],
+            ['FIT A / FIT B', '278,000', 'FIT A: 2–4人 / FIT B: 5–7人', '玉米雞湯、蒜蒸小龍蝦（1隻/人）、烤雞、青菜、水果、茶水'],
+            ['SUPER SEAFOOD A', '358,000', '合菜', '魚翅羹（原檔標示）、港式蒸石斑、蒜蒸小龍蝦、酒蒸蟹等'],
+            ['SUPER SEAFOOD B', '458,000', '合菜', '八寶羹、蒜蒸小龍蝦、麻辣蟹、烤魷魚、椒鹽蝦等']
+          ],
+          policies: [
+            '容量與預約：上限 100 人（10 桌），逾量轉移至大廳或花園；需提前 3×24 小時預約。',
+            'FOC 與晚餐：15 人以上領隊 1 位 FOC；晚餐於花園提供卡拉 OK 設備；每桌少於 10 人調整可能加收費。'
+          ]
+        },
+        ballroom: {
+          heading: 'Jimbaran Grand Ballroom 場地與宴會（2026 附頁，另加 5% 服務費 + 10% 稅）',
+          head: ['項目', '宴會廳 Ballroom (IDR)', '花園 Garden (IDR)'],
+          rows: [
+            ['純場地 400 人以上（4 小時）', '50,000,000', '—'],
+            ['純場地 300–400 人', '40,000,000', '—'],
+            ['純場地 250–300 人', '30,000,000', '—'],
+            ['純場地 150–200 人', '25,000,000', '15,000,000'],
+            ['自助餐 / 桌菜 / 會議餐', '自助餐 250k–360k/人；桌菜 3.3M–5.5M/桌；會議 80k–560k/人', '依方案另洽'],
+            ['Super Seafood A / B', '358,000 / 458,000 每人', '依方案另洽'],
+            ['加購重點', '加時 4M/時；LED 牆 25M；H-1 彩排 15M', '加時 1M/時；H-1 彩排 5M']
+          ],
+          policies: [
+            '付款與取消：最晚 1 個月前預約；訂金 10%、30 天前付 50%、14 天前付清尾款；取消款項不退。'
+          ]
+        }
+      },
+      id: {
+        title: 'Hua Spa — Ringkasan Kontrak (Teks & Tabel)',
+        tagRate: 'Ad Hoc / Termasuk Pajak',
+        tabs: {
+          spa: '1. Tarif & Kebijakan Hua Spa',
+          coffee: '2. Komisi Golden Rabbits',
+          dapur: '3. Paket Menu Dapur Samudra',
+          ballroom: '4. Venue & Jamuan Grand Ballroom'
+        },
+        signNote: 'Info tanda tangan (tanggal lengkap tidak tercantum di PDF): Diajukan oleh Johan VR (Corporate Sales Manager) / Disetujui oleh Mr. IVAN TAN (General Manager), PT. Kopindo Jaya Group.',
+        spa: {
+          kpis: [
+            ['Pasar & Periode', 'Offline CN/TW · 2027/01–06'],
+            ['Kapasitas Maks', '105 pax (35 Couple 2F)'],
+            ['Kebijakan FOC', '1 FOC > 15 pax (tanggal & jam sama)'],
+            ['Bayar & Batal', 'DP 50% · Batal hari H 100%']
+          ],
+          h2A: 'A. Tarif Treatment Kamar Couple (Lt. 2, 120 Menit, IDR Termasuk Pajak)',
+          headA: ['Menu / Treatment', 'Lantai / Kamar', 'Durasi', 'Tarif (IDR)', 'Catatan'],
+          rowsA: [
+            ['Signature Hua', 'Lt. 2 Couple Room', '120 menit', '405,000', 'Tidak dapat digabung promo lain'],
+            ['Orange', 'Lt. 2 Couple Room', '120 menit', '405,000', 'Tidak dapat digabung promo lain'],
+            ['Tomato', 'Lt. 2 Couple Room', '120 menit', '435,000', 'Tidak dapat digabung promo lain'],
+            ['Energy Boost', 'Lt. 2 Couple Room', '120 menit', '435,000', 'Tidak dapat digabung promo lain'],
+            ['Exotic Chocolate', 'Lt. 2 Couple Room', '120 menit', '435,000', 'Tidak dapat digabung promo lain'],
+            ['Sunburn', 'Lt. 2 Couple Room', '120 menit', '475,000', 'Tidak dapat digabung promo lain'],
+            ['Red Wine', 'Lt. 2 Couple Room', '120 menit', '475,000', 'Tidak dapat digabung promo lain']
+          ],
+          h2B: 'B. Tarif Massage & Reflexology (IDR Termasuk Pajak)',
+          headB: ['Kategori', 'Menu', 'Kamar / Lantai', '60 mnt', '90 mnt', '120 mnt', '150 / 180 mnt'],
+          rowsB: [
+            ['Massage', 'Signature Hua / Shiatsu / Qi Balancing', 'Lt. 2 Couple Room', '225,000', '300,000', '345,000', '—'],
+            ['Massage', 'Four Hands', 'Lt. 2 Couple Room', '390,000', '495,000', '570,000', '—'],
+            ['Massage', 'Exotic Chocolate / Hot Stone / Lymphatic Detox', 'Lt. 2 Couple Room', '255,000', '330,000', '375,000', '—'],
+            ['Massage', 'Energy Boost', 'Lt. 2 Couple Room', '—', '305,000', '365,000', '—'],
+            ['Massage', 'Body Massage', 'Lt. 1 Regular Room', '195,000', '225,000', '255,000', '—'],
+            ['Massage', 'Hot Stone', 'Lt. 1 Regular Room', '—', '245,000', '285,000', '—'],
+            ['Massage', 'Thai Massage', 'Lt. 1 Thai Room (14 pax)', '—', '295,000', '330,000', '—'],
+            ['Reflexology', 'Reflexology', 'Lt. 1 Lounge (9 pax)', '180,000', '220,000', '245,000', '310,000 / 360,000']
+          ],
+          policyTitle: 'Fasilitas, Pembayaran, Biaya Tambahan & Pembatalan',
+          policies: [
+            'Kapasitas fasilitas: Lt. 2 Couple Room 35 unit (70 pax, shower & 2 bathtub), Lt. 1 Single Room 35 unit (35 pax, sekat tirai tanpa shower/bathtub), Thai Room 14 pax, Reflexology Lounge 9 pax; jam operasional 10:00–22:00 (cetakan last order 10:00–12:00 PM, harap konfirmasi ulang).',
+            'Reservasi & FOC: minimal H-1 (24 jam); rombongan >15 pax di tanggal & jam sama mendapat 1 FOC Tour Leader (tidak berlaku kelipatan).',
+            'Biaya tambahan & denda: permintaan Single Room sesuai ketersediaan dikenakan surcharge 35% nett; terlambat >20 menit surcharge 50%; pembatalan mendadak/no-show 100%.',
+            'Pembayaran: DP 50%, pelunasan saat kedatangan; transfer penuh tanpa potongan biaya bank; tunai hanya menerima pecahan USD 100 seri 2006 ke atas.'
+          ]
+        },
+        coffee: {
+          heading: 'Tabel Komisi Golden Rabbits Coffee (IDR, Nett Sebelum Pajak)',
+          head: ['Segmen', 'Komisi Kopi', 'Komisi Creamer', 'Catatan'],
+          rows: [
+            ['Driver', '1.5%', 'IDR 5,000', '—'],
+            ['Guide', '20%', 'IDR 20,000', '—'],
+            ['Office', '25%', 'IDR 20,000', '—'],
+            ['Tour Leader', '5%', 'IDR 10,000', 'Berlaku jika hadir bersama rombongan']
+          ],
+          policies: [
+            'Reservasi & jam buka: maksimal 3 jam sebelumnya; buka 09:00–17:00.',
+            'Pencairan: transfer maksimal 3 hari setelah kedatangan; tidak dapat digabung promo kontrak normal lainnya.'
+          ]
+        },
+        dapur: {
+          heading: 'Daftar Paket Menu Dapur Samudra (IDR Nett / Pax, Termasuk Pajak & Service)',
+          head: ['Paket', 'Tarif (IDR nett/pax)', 'Min. Pax / Meja', 'Ringkasan Menu'],
+          rows: [
+            ['GIT B', '120,000', '8–10 pax / meja', 'Sup telur seafood, lumpia saus tiam, ayam goreng Sichuan, kerapu steam HK, mapo tahu, udang cabe garam, dll.'],
+            ['GIT C', '160,000', '8–10 pax / meja', 'Sup rumput laut, kepiting saus mala, kepala ikan hiu bawang putih, udang cabe garam, kerang tausi, cumi crispy, dll.'],
+            ['GIT D', '200,000', '8–10 pax / meja', 'Sup seafood sayur asin, kerapu steam HK, ayam panggang, kepiting Sichuan, sapi irisan, udang rebus, dll.'],
+            ['GIT MENU TAIWAN', '200,000', 'Set menu', 'Sup seafood sayur asin, kari ikan, ayam panggang, kepiting arak Shaoxing, tim telur seafood, buncis Sichuan, dll.'],
+            ['FIT A / FIT B', '278,000', 'FIT A: 2–4 / FIT B: 5–7 pax', 'Sup jagung ayam, baby lobster steam bawang putih (1 ekor/pax), ayam bakakak, sayur, buah, teh/air.'],
+            ['SUPER SEAFOOD A', '358,000', 'Set menu', 'Sup angsio hipio (sesuai naskah), kerapu HK, baby lobster bawang putih, tim kepiting arak, dll.'],
+            ['SUPER SEAFOOD B', '458,000', 'Set menu', 'Sup angsio 8 harta, baby lobster bawang putih, kepiting saus mala, cumi panggang, udang cabe garam, dll.']
+          ],
+          policies: [
+            'Kapasitas & reservasi: maks 100 pax (10 meja), kelebihan dialihkan ke Lobby/Garden; reservasi minimal 3×24 jam.',
+            'FOC & dinner: >15 pax mendapat 1 FOC Tour Leader; dinner di Garden termasuk karaoke; penataan <10 pax/meja dapat dikenakan surcharge.'
+          ]
+        },
+        ballroom: {
+          heading: 'Tarif MICE & Jamuan Jimbaran Grand Ballroom (Lampiran 2026, Belum Termasuk Service 5% & Pajak 10%)',
+          head: ['Item', 'Ballroom (IDR)', 'Garden (IDR)'],
+          rows: [
+            ['Venue Only 400 pax+ (4 jam)', '50,000,000', '—'],
+            ['Venue Only 300–400 pax', '40,000,000', '—'],
+            ['Venue Only 250–300 pax', '30,000,000', '—'],
+            ['Venue Only 150–200 pax', '25,000,000', '15,000,000'],
+            ['Buffet / Set Menu / Meeting', 'Buffet 250k–360k/pax; Set 3.3M–5.5M/meja; Meeting 80k–560k/pax', 'Sesuai paket'],
+            ['Super Seafood A / B', '358,000 / 458,000 per pax', 'Sesuai paket'],
+            ['Add-ons utama', 'Extra hour 4M/jam; LED 25M; Gladi H-1 15M', 'Extra hour 1M/jam; Gladi H-1 5M']
+          ],
+          policies: [
+            'Pembayaran & pembatalan: reservasi maks H-1 bulan; booking fee 10%, DP 50% (H-30), pelunasan maks H-14; seluruh pembayaran tidak dapat dikembalikan jika dibatalkan.'
+          ]
+        }
+      }
+    };
+
+    function renderTable(head, rows) {
+      return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
+        rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')
+      }</tbody></table>`;
+    }
+
+    function renderPolicy(title, list) {
+      return `<div class="policy-box">${title ? `<strong>${title}</strong>` : ''}<ul>${
+        list.map(item => `<li>${item}</li>`).join('')
+      }</ul></div>`;
+    }
+
+    function render() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = currentLang === 'id' ? 'id' : 'zh-Hant';
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('tagRate').textContent = d.tagRate;
+      document.getElementById('signNote').textContent = d.signNote;
+
+      const tabBar = document.getElementById('tabBar');
+      tabBar.innerHTML = Object.entries(d.tabs).map(([key, label]) =>
+        `<button class="${key === currentTab ? 'active' : ''}" onclick="openTab('${key}')">${label}</button>`
+      ).join('');
+
+      const content = document.getElementById('content');
+      if (currentTab === 'spa') {
+        const s = d.spa;
+        content.innerHTML = `
+          <div class="kpi-grid">${
+            s.kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join('')
+          }</div>
+          <h2>${s.h2A}</h2>${renderTable(s.headA, s.rowsA)}
+          <h2>${s.h2B}</h2>${renderTable(s.headB, s.rowsB)}
+          ${renderPolicy(s.policyTitle, s.policies)}
+        `;
+      } else if (currentTab === 'coffee') {
+        const c = d.coffee;
+        content.innerHTML = `<h2>${c.heading}</h2>${renderTable(c.head, c.rows)}${renderPolicy('', c.policies)}`;
+      } else if (currentTab === 'dapur') {
+        const p = d.dapur;
+        content.innerHTML = `<h2>${p.heading}</h2>${renderTable(p.head, p.rows)}${renderPolicy('', p.policies)}`;
+      } else {
+        const b = d.ballroom;
+        content.innerHTML = `<h2>${b.heading}</h2>${renderTable(b.head, b.rows)}${renderPolicy('', b.policies)}`;
+      }
+    }
+
+    function openTab(tab) {
+      currentTab = tab;
+      render();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
