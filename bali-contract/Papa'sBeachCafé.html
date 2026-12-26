@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P01 Papa's Beach Cafe — Contract Viewer</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --card: #ffffff;
+      --ink: #24211e;
+      --muted: #665e56;
+      --line: #e4ddd2;
+      --accent: #5c4328;
+      --accent-soft: #f3ede3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fcfbf9;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 17px; font-weight: 700; margin-top: 4px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">P01_AlamKulKul_Papas</span>
+          <span class="tag">2027/01/01 – 2028/03/31</span>
+          <span class="tag" id="tagRate">IDR NET / PAX</span>
+        </div>
+        <h1 id="pageTitle">Papa's Beach Cafe — 合約資訊總覽（文字表格版）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div id="content"></div>
+    <div class="note" id="signNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    const I18N = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        title: "Papa's Beach Cafe — 合約資訊總覽（文字表格版）",
+        tagRate: 'IDR NET / PAX',
+        meta: 'Jl. Pantai Kuta, Legian-Kuta 80361 Bali · Tel: +62.361-752520 Ext: 766 · reservation@alamkulkul.com · 簽發日：2026/12/18',
+        kpis: [
+          ['合作對象與效期', 'PT. Great Bali Tour · 2027/01–2028/03'],
+          ['領隊用餐基準', '每 20 位貴賓 1 位（不含司機）'],
+          ['兒童優惠', '11 歲以下套餐 50% 折扣'],
+          ['取消與訂金', 'FIT 1天 / 逾3人 5天；可轉 3 個月內浮動訂金']
+        ],
+        h2Menu: 'A. 套餐與自助餐價目表（IDR NET / PAX，內用限定）',
+        headMenu: ['系列', '方案名稱', '單價 (IDR NET/PAX)', '備註'],
+        rowsMenu: [
+          ['Volcano Set Menu', 'SET MENU A', '395,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）'],
+          ['Volcano Set Menu', 'SET MENU B', '475,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）'],
+          ['Volcano Set Menu', 'SET MENU C', '515,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）'],
+          ['Set Menu', 'MEDITERRANEAN SET MENU', '395,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）'],
+          ['Set Menu', 'ASIAN SET MENU', '395,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）'],
+          ['Set Menu', 'WESTERN SET DINNER', '395,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）'],
+          ['Set Menu', 'MENU BUFFET DINNER', '1,000,000', '原檔註明 MENU ENCLOSED（附件未附明細，待補）']
+        ],
+        h2Terms: 'B. 訂位、餐食與旺季條款',
+        terms: [
+          '訂位確認：需提前至少 1 天確認；原始授權訂位單須由導遊或領隊於抵達時提供，並註明套餐類型（僅限內用）。',
+          '領隊與司機：僅提供導遊／領隊餐點（不含司機），餐食內容依廚房安排；每 20 位貴賓享 1 位領隊用餐。',
+          '兒童折扣：未滿 11 歲兒童享套餐價格 50% 折扣。',
+          '旺季安排與價格異動：旺季及大旺季團體安排於 2 樓；若原物料或旺季有變動，餐廳須提前通知旅行社。',
+          '訂位窗口：可透過 AlamKulKul Boutique Resort 預約（Tel: (62)361-752520 / Direct: (62) 811-3900-6900）。'
+        ],
+        h2Pay: 'C. 付款與取消政策',
+        pays: [
+          '付款方式：預付制，可採銀行轉帳或由導遊現場付款，依合約 IDR 價格結算。',
+          '收款帳戶：PT. Wietasha Putrindo Wisata · Jl. Sunset Road No.88 B Kuta - Bali · A/C: 146-3082361 (IDR) · Swift: CENAIDJA。',
+          '取消期限：FIT（2–3 人）須於抵達前至少 1 天取消；超過 3 人須於抵達前至少 5 天取消；逾時或臨時取消收取套餐總額 100%。',
+          '浮動訂金：於允許期限內取消且已完成付款者，款項保留為浮動訂金，可於原訂位日起 3 個月內折抵未來訂位。'
+        ],
+        signNote: '簽署資訊：AlamKulKul Boutique Resort — Ni Luh Sulistyawati (Assistant DOS) / Aru Santhiran (General Manager)；PT. Great Bali Tour — Effendy Sakamoto (General Manager)。合約需於簽發後 14 天內簽回。'
+      },
+      id: {
+        htmlLang: 'id',
+        title: "Papa's Beach Cafe — Ringkasan Kontrak (Teks & Tabel)",
+        tagRate: 'IDR NET / PAX',
+        meta: 'Jl. Pantai Kuta, Legian-Kuta 80361 Bali · Tel: +62.361-752520 Ext: 766 · reservation@alamkulkul.com · Tanggal Terbit: 18 Des 2026',
+        kpis: [
+          ['Mitra & Periode', 'PT. Great Bali Tour · 01 Jan 2027–31 Mar 2028'],
+          ['Makan TL / Guide', '1 TL per 20 tamu (tidak termasuk driver)'],
+          ['Diskon Anak', '50% dari set menu (< 11 tahun)'],
+          ['Batal & Deposit', 'FIT H-1 / >3 pax H-5; floating deposit 3 bln']
+        ],
+        h2Menu: 'A. Daftar Harga Set Menu & Buffet (IDR NET / PAX, Dine-In)',
+        headMenu: ['Seri', 'Nama Paket', 'Tarif (IDR NET/PAX)', 'Catatan'],
+        rowsMenu: [
+          ['Volcano Set Menu', 'SET MENU A', '395,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)'],
+          ['Volcano Set Menu', 'SET MENU B', '475,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)'],
+          ['Volcano Set Menu', 'SET MENU C', '515,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)'],
+          ['Set Menu', 'MEDITERRANEAN SET MENU', '395,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)'],
+          ['Set Menu', 'ASIAN SET MENU', '395,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)'],
+          ['Set Menu', 'WESTERN SET DINNER', '395,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)'],
+          ['Set Menu', 'MENU BUFFET DINNER', '1,000,000', 'Tertulis MENU ENCLOSED (lampiran menu belum ada di PDF)']
+        ],
+        h2Terms: 'B. Syarat Reservasi, Makan & Musim Ramai',
+        terms: [
+          'Konfirmasi reservasi: minimal H-1 sebelum kedatangan; booking resmi wajib diterima lewat guide/TL saat tiba dan mencantumkan jenis set menu (khusus dine-in).',
+          'Guide, TL & Driver: makan hanya untuk guide/TL (tidak termasuk driver), jenis menu mengikuti dapur; 1 pax TL per 20 tamu.',
+          'Diskon anak: potongan 50% dari tarif set menu untuk anak di bawah 11 tahun.',
+          'High/Peak season & perubahan harga: grup ditempatkan di lantai 2 saat high/peak season; perubahan harga/menu diinformasikan ke travel agent.',
+          'Kontak reservasi: dapat melalui AlamKulKul Boutique Resort (Tel: (62)361-752520 / Direct: (62) 811-3900-6900).'
+        ],
+        h2Pay: 'C. Sistem Pembayaran & Pembatalan',
+        pays: [
+          'Pembayaran: pembayaran di muka via transfer bank atau bayar di tempat oleh guide sesuai harga kontrak (IDR).',
+          'Rekening: PT. Wietasha Putrindo Wisata · Jl. Sunset Road No.88 B Kuta - Bali · A/C: 146-3082361 (IDR) · Swift: CENAIDJA.',
+          'Pembatalan: minimal H-1 untuk FIT (2–3 pax), minimal H-5 untuk >3 pax; pembatalan mendadak dikenakan 100% dari total set menu.',
+          'Floating deposit: jika dibatalkan dalam batas waktu dan sudah dibayar, dana disimpan sebagai floating deposit berlaku 3 bulan.'
+        ],
+        signNote: 'Penandatanganan: AlamKulKul Boutique Resort — Ni Luh Sulistyawati (Assistant DOS) / Aru Santhiran (General Manager); PT. Great Bali Tour — Effendy Sakamoto (General Manager). Wajib dikembalikan maksimal 14 hari sejak terbit.'
+      }
+    };
+
+    function renderList(title, items) {
+      return `<h2>${title}</h2><div class="policy-box"><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+    }
+
+    function render() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('tagRate').textContent = d.tagRate;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('signNote').textContent = d.signNote;
+
+      const kpiHtml = `<div class="kpi-grid">${
+        d.kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join('')
+      }</div>`;
+
+      const tableHtml = `<h2>${d.h2Menu}</h2><table><thead><tr>${
+        d.headMenu.map(h => `<th>${h}</th>`).join('')
+      }</tr></thead><tbody>${
+        d.rowsMenu.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')
+      }</tbody></table>`;
+
+      document.getElementById('content').innerHTML =
+        kpiHtml +
+        tableHtml +
+        renderList(d.h2Terms, d.terms) +
+        renderList(d.h2Pay, d.pays);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
