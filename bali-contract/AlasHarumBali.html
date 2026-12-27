@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A01 Alas Harum Bali — F&B & Buffet 2027 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --card: #ffffff;
+      --ink: #1f2924;
+      --muted: #5c6862;
+      --line: #dce3de;
+      --accent: #2c5e4f;
+      --accent-soft: #eaf2ef;
+      --warn-bg: #fff8eb;
+      --warn-line: #f0c97a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.confidential {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fafcfb;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 15.5px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #fafcfb;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">A01_Alas_Harum_Cretya</span>
+          <span class="tag">2027/01/01 – 2027/12/31</span>
+          <span class="tag" id="tagScope">餐食與自助餐 (F&amp;B)</span>
+          <span class="tag confidential" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Alas Harum Bali — 餐食套票、下午茶與自助餐（2027）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="confBanner"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    const I18N = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagScope: '餐食與自助餐 (F&B)',
+        tagConf: '內部／B2B 機密',
+        title: 'Alas Harum Bali — 餐食套票、下午茶與自助餐（2027）',
+        meta: 'Jl. Raya Tegallalang, Gianyar, Bali · Local DMC Contract (PT Great Bali Tour · Market: Taiwan) · IDR 含稅與服務費、無額外佣金',
+        banner: '⚠️ 機密提醒：本合約費率屬內部／B2B 簽約價，未經 Alas Harum Bali 書面同意禁止公開上網或對外散佈。',
+        kpis: [
+          ['餐食套票 (2–25 pax)', 'IDR 230k – 335k（含門票）'],
+          ['自助餐 (30 pax 起)', 'IDR 350k – 400k（含門票）'],
+          ['下午茶 Tea Time', 'IDR 175k / 185k（含門票）'],
+          ['確認與取消門檻', '前 7 天確認／前 5 天取消轉浮動押金']
+        ],
+        h2Set: 'A. 餐食套票與下午茶（含 1x Alas Harum Journey 門票）',
+        headSet: ['代碼 / 項目', '合約價 (IDR)', '人數限制', '菜色與飲品說明'],
+        rowsSet: [
+          ['A01 · Meals Package 1', '235,000', '2 – 25 pax', 'Ayam Goreng Lengkuas 或 Ikan Dabu-dabu；飲品：白開水／冰茶／冰檸檬茶'],
+          ['A01 · Meals Package 2', '335,000', '2 – 25 pax', 'Bebek Goreng、Triple Pork Belly 或 Ikan Makarel；飲品：白開水／冰茶／冰檸檬茶'],
+          ['A02 · Indian Meals Package 1', '230,000', '2 – 25 pax', 'Kadai Paneer、Jhinga Biryani 或 Chicken Tikka Skewer；飲品：Masala Tea／冰荔枝茶／白開水'],
+          ['A02 · Indian Meals Package 2', '280,000', '2 – 25 pax', 'Vegetarian Thali 或 Meat Thali；飲品：Masala Tea／冰荔枝茶／白開水'],
+          ['A08 · Tea Time', '175,000', '依團確認', '1 杯咖啡或茶 + 3 種點心'],
+          ['A08 · Tea Time Balinese Taste', '185,000', '依團確認', '1 杯 Luwak 咖啡 + 3 種點心']
+        ],
+        h2Buffet: 'B. 團體自助餐（最低 30 pax，含 Alas Harum Journey）',
+        headBuffet: ['代碼 / 餐別', '合約價 (IDR)', '最低人數', '備註'],
+        rowsBuffet: [
+          ['A03 · Buffet Menu Indonesia', '350,000', '30 pax', '印尼風味自助餐'],
+          ['A03 · Buffet Menu Asian', '350,000', '30 pax', '亞式風味自助餐'],
+          ['A03 · Buffet Menu Indian', '375,000', '30 pax', '印式風味自助餐'],
+          ['A03 · Buffet Menu Western', '385,000', '30 pax', '西式風味自助餐'],
+          ['A03 · Buffet Menu Mix Asian–Western', '400,000', '30 pax', '亞式＋西式混合自助餐']
+        ],
+        h2Rules: 'C. F&B 執行與帳務重點',
+        rules: [
+          '供餐場地：一般午餐於 Cretya Lite；印式餐食於 Cretya Jungle；本合約不含 Cretya Ubud 場地使用。',
+          '確認時限：午餐或 Tea Time 最晚須於出發前 7 天確認。',
+          '取消與押金：F&B 取消最晚前 5 天通知，訂金不可退，將保留為 1 個月內有效之浮動押金（Floating Deposit）。',
+          '特殊飲食與加購：過敏／忌口須提前告知；入園後臨時加購一律按現場 Publish 價。'
+        ],
+        footer: '資料來源：ALAS HARUM - PT GREAT BALI TOUR - LOCAL DMC 2027（效期 2027/01/01–2027/12/31；門票與鞦韆設施請另開 Activities 頁）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagScope: 'F&B & Buffet',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Alas Harum Bali — Paket Makan, Tea Time & Buffet (2027)',
+        meta: 'Jl. Raya Tegallalang, Gianyar, Bali · Kontrak Lokal DMC (PT Great Bali Tour · Market: Taiwan) · IDR Termasuk Pajak & Service, Tanpa Komisi Tambahan',
+        banner: '⚠️ Ketentuan Kerahasiaan: Tarif bersifat rahasia; dilarang dipublikasikan atau disebarluaskan tanpa izin tertulis manajemen Alas Harum Bali.',
+        kpis: [
+          ['Meals Package (2–25 pax)', 'IDR 230k – 335k (incl. Journey)'],
+          ['Buffet (Min. 30 pax)', 'IDR 350k – 400k (incl. Journey)'],
+          ['Tea Time', 'IDR 175k / 185k (incl. Journey)'],
+          ['Konfirmasi & Batal F&B', 'H-7 konfirmasi · H-5 floating deposit 1 bln']
+        ],
+        h2Set: 'A. Paket Makan & Tea Time (Termasuk 1x Alas Harum Journey)',
+        headSet: ['Kode / Paket', 'Harga Agen (IDR)', 'Kapasitas', 'Detail Menu & Minuman'],
+        rowsSet: [
+          ['A01 · Meals Package 1', '235,000', '2 – 25 pax', 'Ayam Goreng Lengkuas atau Ikan Dabu-dabu; air putih / es teh / es teh lemon'],
+          ['A01 · Meals Package 2', '335,000', '2 – 25 pax', 'Bebek Goreng, Triple Pork Belly, atau Ikan Makarel; air putih / es teh / es teh lemon'],
+          ['A02 · Indian Meals Package 1', '230,000', '2 – 25 pax', 'Kadai Paneer, Jhinga Biryani, atau Chicken Tikka Skewer; masala tea / es leci / air putih'],
+          ['A02 · Indian Meals Package 2', '280,000', '2 – 25 pax', 'Vegetarian Thali atau Meat Thali; masala tea / es leci / air putih'],
+          ['A08 · Tea Time', '175,000', 'Sesuai grup', '1 kopi atau teh + 3 jenis jajanan'],
+          ['A08 · Tea Time Balinese Taste', '185,000', 'Sesuai grup', '1 kopi Luwak + 3 jenis jajanan']
+        ],
+        h2Buffet: 'B. Buffet Grup (Minimal 30 pax, Termasuk Alas Harum Journey)',
+        headBuffet: ['Kode / Menu', 'Harga Agen (IDR)', 'Min. Pax', 'Catatan'],
+        rowsBuffet: [
+          ['A03 · Buffet Menu Indonesia', '350,000', '30 pax', 'Buffet menu Indonesia'],
+          ['A03 · Buffet Menu Asian', '350,000', '30 pax', 'Buffet menu Asian'],
+          ['A03 · Buffet Menu Indian', '375,000', '30 pax', 'Buffet menu Indian'],
+          ['A03 · Buffet Menu Western', '385,000', '30 pax', 'Buffet menu Western'],
+          ['A03 · Buffet Menu Mix Asian–Western', '400,000', '30 pax', 'Buffet mix Asian–Western']
+        ],
+        h2Rules: 'C. Ketentuan Operasional F&B',
+        rules: [
+          'Lokasi: makan siang di Cretya Lite; menu India di Cretya Jungle; tidak termasuk area Cretya Ubud.',
+          'Konfirmasi: makan siang atau tea time wajib dikonfirmasi paling lambat H-7.',
+          'Pembatalan F&B: paling lambat H-5, deposit non-refundable dan ditahan sebagai floating deposit selama 1 bulan.',
+          'Diet khusus & tambahan: informasikan lebih awal; penambahan setelah check-in mengikuti harga publish.'
+        ],
+        footer: 'Sumber: ALAS HARUM - PT GREAT BALI TOUR - LOCAL DMC 2027 (01 Jan – 31 Des 2027; tiket & wahana dipisah ke halaman Activities).'
+      }
+    };
+
+    function render() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagScope').textContent = d.tagScope;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('confBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      const kpiHtml = `<div class="kpi-grid">${
+        d.kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join('')
+      }</div>`;
+
+      const makeTable = (title, heads, rows) => `
+        <h2>${title}</h2>
+        <table>
+          <thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+
+      const rulesHtml = `
+        <h2>${d.h2Rules}</h2>
+        <div class="policy-box"><ul>${d.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+
+      document.getElementById('content').innerHTML =
+        kpiHtml +
+        makeTable(d.h2Set, d.headSet, d.rowsSet) +
+        makeTable(d.h2Buffet, d.headBuffet, d.rowsBuffet) +
+        rulesHtml;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
