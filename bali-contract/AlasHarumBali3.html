@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A01 Alas Harum Bali — F&amp;B, Buffet &amp; Add-ons 2027 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --card: #ffffff;
+      --ink: #1f2924;
+      --muted: #5c6862;
+      --line: #dce3de;
+      --accent: #2c5e4f;
+      --accent-soft: #eaf2ef;
+      --warn-bg: #fff8eb;
+      --warn-line: #f0c97a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.confidential { background: #fee2e2; color: #991b1b; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 8px; }
+    .tab-btn { font-size: 13.5px; padding: 7px 13px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafcfb;
+      padding: 14px 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--accent); }
+    .card ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+    .policy-box {
+      background: #fafcfb;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">A01_Alas_Harum_Cretya</span>
+          <span class="tag">2027/01/01 – 2027/12/31</span>
+          <span class="tag" id="tagScope">餐食、自助餐與加購全覽</span>
+          <span class="tag confidential" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Alas Harum Bali（Cretya Lite / Jungle）— 餐食套票、自助餐與加購全覽</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="confBanner"></div>
+    <div class="tabs" id="quickTabs"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentFilter = 'ALL';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagScope: '餐食、自助餐與加購全覽',
+        tagConf: '內部／B2B 機密',
+        title: 'Alas Harum Bali（Cretya Lite / Jungle）— 餐食套票、自助餐與加購全覽',
+        meta: 'Jl. Raya Tegallalang, Gianyar, Bali · Local DMC Contract (PT Great Bali Tour · Market: Taiwan) · 皆含入園門票與稅服、無額外佣金',
+        banner: '⚠️ 機密提醒：本頁費率屬內部／B2B 簽約價，未經 Alas Harum Bali 書面同意禁止公開上網或對外散佈。',
+        filters: [
+          ['ALL', '全部顯示'],
+          ['SET', '餐食套票 (2–25 pax)'],
+          ['BUFFET', '自助餐 (30 pax 起)'],
+          ['ADDON', '加購單價']
+        ],
+        setTitle: 'A. 餐食套票與下午茶（含 1x Alas Harum Journey + 1 杯飲料）',
+        setHeads: ['代碼 / 套餐', '合約價 (IDR)', '人數', '主菜與飲品選項'],
+        setRows: [
+          ['A01 · Meals Package 1', '235,000', '2–25 pax', 'A. Ayam Goreng Lengkuas／B. Ikan Dabu-Dabu；飲品：白開水、冰茶、冰檸檬茶'],
+          ['A01 · Meals Package 2', '335,000', '2–25 pax', 'A. Bebek Goreng／B. Triple Pork Belly／C. Ikan Makarel；飲品：白開水、冰茶、冰檸檬茶'],
+          ['A02 · Indian Meals 1', '230,000', '2–25 pax', 'A. Kadai Paneer／B. Jhinga Biryani／C. Chicken Tikka Skewer；飲品：白開水、冰茶、冰檸檬茶／Masala'],
+          ['A02 · Indian Meals 2', '280,000', '2–25 pax', 'A. Vegetarian Thali／B. Meat Thali；飲品：白開水、冰茶、冰檸檬茶'],
+          ['A08 · Tea Time', '175,000', '依團確認', '1 杯咖啡或茶 + 3 種點心'],
+          ['A08 · Tea Time Balinese Taste', '185,000', '依團確認', '1 杯 Luwak 咖啡 + 3 種點心']
+        ],
+        buffetTitle: 'B. 五款自助餐完整菜色（最低 30 pax，含門票與飲料）',
+        buffets: [
+          {
+            name: 'A03 · Buffet Indonesia（IDR 350,000/pax）',
+            items: [
+              '前菜／沙拉：Jukut Lawar Paku、Sayur Serombotan',
+              '湯品：Soto Ayam',
+              '主菜：Nasi Putih、Ayam Taliwang、Ikan Dabu-Dabu、Sate Lilit Ayam、Cap Cay Goreng、Telur Kukus',
+              '配菜與甜點：Kerupuk Nasi、Sambal Terasi／Hijau／Matah、Acar、水果、Pandan Cake、Klepon'
+            ]
+          },
+          {
+            name: 'A03 · Buffet Asia（IDR 350,000/pax）',
+            items: [
+              '前菜／沙拉：Spring Roll、Thai Green Papaya Salad',
+              '湯品：Sweet Corn Soup',
+              '主菜：Nasi Putih、Beef Black Pepper、Chicken Basil、Sweet Sour Fish、Wok Vegetable',
+              '配菜與甜點：Kerupuk Udang、Sambal Mangga／Hijau、Sweet Chilli、Acar、水果、Chocolate Cake、Mango Sticky Rice'
+            ]
+          },
+          {
+            name: 'A03 · Buffet India（IDR 375,000/pax）',
+            items: [
+              '前菜／沙拉：Chickpeas Chaat Salad、Vegetable Samosa',
+              '湯品：Mulligatawny Soup',
+              '主菜：Basmati Rice、Butter Chicken、Alleppy Fish Curry、Kadai Paneer、Lentil Dall、Vegetable Tandoori',
+              '餅類與醬料：Garlic Naan、Paratha、Papadam、Mint Chutney、Mix Raita、Tamarind Chutney；甜點：水果、Chocolate Cake、Gulab Jamun'
+            ]
+          },
+          {
+            name: 'A03 · Buffet Western（IDR 385,000/pax）',
+            items: [
+              '前菜／沙拉：Mix Green Salad、Potato Salad',
+              '湯品：Pumpkin Soup',
+              '主菜：Penne Pomodoro、Chunky Parmesan Potato、Braised Beef、Roasted Chicken、Lemon Butter Fish、Charred Mix Vegetable',
+              '配菜與甜點：Mayonnaise、Mustard、番茄醬、酸黃瓜、水果、Chocolate Cake、Mango Yogurt'
+            ]
+          },
+          {
+            name: 'A03 · Buffet Asia Mix Western（IDR 400,000/pax）',
+            items: [
+              '前菜／沙拉：Mix Green Salad、Potato Salad、Spring Roll',
+              '湯品：Pumpkin Soup',
+              '主菜：Nasi Putih、Penne Pomodoro、Beef Black Pepper、Chicken Kung Pao、Lemon Butter Fish、Charred Mix Vegetable',
+              '配菜與甜點：Sambal Terasi／Hijau、Sweet Chilli、西式沾醬、水果、Chocolate Cake、Mango Yogurt'
+            ]
+          }
+        ],
+        addonTitle: 'C. Buffet 加購單價（Add-on Selection）',
+        addonHeads: ['類別', '加購單價', '可選項目'],
+        addonRows: [
+          ['牛肉 Daging Sapi', '60K / pax', 'Braised Beef、Beef Rendang、Semur Sapi、Beef Black Pepper'],
+          ['魚類 Ikan', '45K / pax', 'Sweet Sour Fish、Lemon Butter Fish、Ikan Dabu-Dabu、Ikan Jimbaran'],
+          ['雞肉 Ayam', '30K / pax', 'Roasted Chicken、Chicken Kung Pao、Chicken Basil、Ayam Taliwang、Ayam Woku、Chicken Curry'],
+          ['鴨肉 Bebek', '55K / pax', 'Bebek Krispi、Bebek Betutu'],
+          ['蔬菜 Sayuran', '20K / pax', 'Gado-gado、Lawar Pakis、Wok Vegetable、Chard Vegetable、Sauté Green Bean'],
+          ['沙嗲 Sate', '35K / pax', 'Sate Lilit Ayam、Sate Tusuk Ayam、Sate Lilit Ikan、Sate Maranggi'],
+          ['湯品 Soup', '25K / pax', 'Soto Ayam、Chicken Clear Soup、Pumpkin Soup、Cauliflower Soup'],
+          ['其他 Other', '15K / pax', 'Telur Balado、Telur Kukus、Telur Ceplok、Telur Dadar、Bakso、Tahu Tempe Manis']
+        ],
+        rulesTitle: 'D. 場地與執行提醒',
+        rules: [
+          '場地分流：一般午餐於 Cretya Lite；印式餐食於 Cretya Jungle；不含 Cretya Ubud 餐廳場地使用。',
+          '確認與取消：午餐／Tea Time 最晚前 7 天確認；F&B 取消最晚前 5 天通知，訂金轉 1 個月浮動押金。',
+          '入園後加購一律按現場 Publish 價；特殊飲食與忌口請提前備註。'
+        ],
+        footer: '整合來源：ALAS HARUM LOCAL DMC 2027 + Meals Package and Buffet Menu 2027 (1).pdf（門票與鞦韆設施請另開 Activities 頁）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagScope: 'F&B, Buffet & Add-on',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Alas Harum Bali (Cretya Lite / Jungle) — Paket Makan, Buffet & Add-on',
+        meta: 'Jl. Raya Tegallalang, Gianyar, Bali · Kontrak Lokal DMC (PT Great Bali Tour · Market: Taiwan) · Termasuk Tiket & Pajak, Tanpa Komisi Tambahan',
+        banner: '⚠️ Ketentuan Kerahasiaan: Tarif bersifat rahasia; dilarang dipublikasikan atau disebarluaskan tanpa izin tertulis manajemen Alas Harum Bali.',
+        filters: [
+          ['ALL', 'Semua'],
+          ['SET', 'Set Menu (2–25 pax)'],
+          ['BUFFET', 'Buffet (Min. 30 pax)'],
+          ['ADDON', 'Add-on']
+        ],
+        setTitle: 'A. Paket Makan & Tea Time (Termasuk 1x Journey + 1 Minuman)',
+        setHeads: ['Kode / Paket', 'Harga (IDR)', 'Pax', 'Pilihan Menu & Minuman'],
+        setRows: [
+          ['A01 · Meals Package 1', '235,000', '2–25 pax', 'A. Ayam Goreng Lengkuas / B. Ikan Dabu-Dabu; air putih, es teh, es teh lemon'],
+          ['A01 · Meals Package 2', '335,000', '2–25 pax', 'A. Bebek Goreng / B. Triple Pork Belly / C. Ikan Makarel; air putih, es teh, es teh lemon'],
+          ['A02 · Indian Meals 1', '230,000', '2–25 pax', 'A. Kadai Paneer / B. Jhinga Biryani / C. Chicken Tikka Skewer; minuman sesuai paket'],
+          ['A02 · Indian Meals 2', '280,000', '2–25 pax', 'A. Vegetarian Thali / B. Meat Thali; air putih, es teh, es teh lemon'],
+          ['A08 · Tea Time', '175,000', 'Sesuai grup', '1 kopi atau teh + 3 jajanan'],
+          ['A08 · Tea Time Balinese Taste', '185,000', 'Sesuai grup', '1 kopi Luwak + 3 jajanan']
+        ],
+        buffetTitle: 'B. Rincian 5 Buffet (Min. 30 pax, Termasuk Tiket & Minuman)',
+        buffets: [
+          {
+            name: 'A03 · Buffet Indonesia (IDR 350,000/pax)',
+            items: [
+              'Pembuka & Salad: Jukut Lawar Paku, Sayur Serombotan',
+              'Sup: Soto Ayam',
+              'Utama: Nasi Putih, Ayam Taliwang, Ikan Dabu-Dabu, Sate Lilit Ayam, Cap Cay Goreng, Telur Kukus',
+              'Pelengkap & Dessert: Kerupuk Nasi, Sambal Terasi/Hijau/Matah, Acar, Buah, Pandan Cake, Klepon'
+            ]
+          },
+          {
+            name: 'A03 · Buffet Asia (IDR 350,000/pax)',
+            items: [
+              'Pembuka & Salad: Spring Roll, Thai Green Papaya Salad',
+              'Sup: Sweet Corn Soup',
+              'Utama: Nasi Putih, Beef Black Pepper, Chicken Basil, Sweet Sour Fish, Wok Vegetable',
+              'Pelengkap & Dessert: Kerupuk Udang, Sambal Mangga/Hijau, Sweet Chilli, Acar, Buah, Chocolate Cake, Mango Sticky Rice'
+            ]
+          },
+          {
+            name: 'A03 · Buffet India (IDR 375,000/pax)',
+            items: [
+              'Pembuka & Salad: Chickpeas Chaat Salad, Vegetable Samosa',
+              'Sup: Mulligatawny Soup',
+              'Utama: Basmati Rice, Butter Chicken, Alleppy Fish Curry, Kadai Paneer, Lentil Dall, Vegetable Tandoori',
+              'Roti & Saus: Garlic Naan, Paratha, Papadam, Mint Chutney, Mix Raita, Tamarind Chutney; Dessert: Buah, Chocolate Cake, Gulab Jamun'
+            ]
+          },
+          {
+            name: 'A03 · Buffet Western (IDR 385,000/pax)',
+            items: [
+              'Pembuka & Salad: Mix Green Salad, Potato Salad',
+              'Sup: Pumpkin Soup',
+              'Utama: Penne Pomodoro, Chunky Parmesan Potato, Braised Beef, Roasted Chicken, Lemon Butter Fish, Charred Mix Vegetable',
+              'Pelengkap & Dessert: Mayonnaise, Mustard, Saus Tomat, Acar, Buah, Chocolate Cake, Mango Yogurt'
+            ]
+          },
+          {
+            name: 'A03 · Buffet Asia Mix Western (IDR 400,000/pax)',
+            items: [
+              'Pembuka & Salad: Mix Green Salad, Potato Salad, Spring Roll',
+              'Sup: Pumpkin Soup',
+              'Utama: Nasi Putih, Penne Pomodoro, Beef Black Pepper, Chicken Kung Pao, Lemon Butter Fish, Charred Mix Vegetable',
+              'Pelengkap & Dessert: Sambal Terasi/Hijau, Sweet Chilli, Kondimen Barat, Buah, Chocolate Cake, Mango Yogurt'
+            ]
+          }
+        ],
+        addonTitle: 'C. Menu Tambahan Buffet (Add-on Selection)',
+        addonHeads: ['Kategori', 'Harga', 'Pilihan Item'],
+        addonRows: [
+          ['Daging Sapi', '60K / pax', 'Braised Beef, Beef Rendang, Semur Sapi, Beef Black Pepper'],
+          ['Ikan', '45K / pax', 'Sweet Sour Fish, Lemon Butter Fish, Ikan Dabu-Dabu, Ikan Jimbaran'],
+          ['Ayam', '30K / pax', 'Roasted Chicken, Chicken Kung Pao, Chicken Basil, Ayam Taliwang, Ayam Woku, Chicken Curry'],
+          ['Bebek', '55K / pax', 'Bebek Krispi, Bebek Betutu'],
+          ['Sayuran', '20K / pax', 'Gado-gado, Lawar Pakis, Wok Vegetable, Chard Vegetable, Sauté Green Bean'],
+          ['Sate', '35K / pax', 'Sate Lilit Ayam, Sate Tusuk Ayam, Sate Lilit Ikan, Sate Maranggi'],
+          ['Soup', '25K / pax', 'Soto Ayam, Chicken Clear Soup, Pumpkin Soup, Cauliflower Soup'],
+          ['Other', '15K / pax', 'Telur Balado, Telur Kukus, Telur Ceplok, Telur Dadar, Bakso, Tahu Tempe Manis']
+        ],
+        rulesTitle: 'D. Catatan Operasional F&B',
+        rules: [
+          'Lokasi: makan siang di Cretya Lite; menu India di Cretya Jungle; tidak termasuk Cretya Ubud.',
+          'Konfirmasi & batal: H-7 konfirmasi; pembatalan F&B maks. H-5 menjadi floating deposit 1 bulan.',
+          'Penambahan setelah check-in mengikuti harga publish; diet khusus harap diinformasikan di awal.'
+        ],
+        footer: 'Sumber: ALAS HARUM LOCAL DMC 2027 + Meals Package and Buffet Menu 2027 (1).pdf.'
+      }
+    };
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagScope').textContent = d.tagScope;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('confBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('quickTabs').innerHTML = d.filters.map(([k, label]) =>
+        `<button class="tab-btn ${currentFilter === k ? 'active' : ''}" onclick="setFilter('${k}')">${label}</button>`
+      ).join('');
+
+      const setHtml = `
+        <h2>${d.setTitle}</h2>
+        <table>
+          <thead><tr>${d.setHeads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${d.setRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+
+      const buffetHtml = `
+        <h2>${d.buffetTitle}</h2>
+        <div class="grid-2">${d.buffets.map(b => `
+          <div class="card">
+            <h3>${b.name}</h3>
+            <ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+        `).join('')}</div>
+      `;
+
+      const addonHtml = `
+        <h2>${d.addonTitle}</h2>
+        <table>
+          <thead><tr>${d.addonHeads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${d.addonRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+
+      const rulesHtml = `
+        <h2>${d.rulesTitle}</h2>
+        <div class="policy-box"><ul>${d.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+
+      let body = '';
+      if (currentFilter === 'ALL' || currentFilter === 'SET') body += setHtml;
+      if (currentFilter === 'ALL' || currentFilter === 'BUFFET') body += buffetHtml;
+      if (currentFilter === 'ALL' || currentFilter === 'ADDON') body += addonHtml;
+      body += rulesHtml;
+      document.getElementById('content').innerHTML = body;
+    }
+
+    function setLang(lang) { currentLang = lang; document.getElementById('langZh').classList.toggle('active', lang === 'zh'); document.getElementById('langId').classList.toggle('active', lang === 'id'); render(); }
+    function setFilter(f) { currentFilter = f; render(); }
+    render();
+  </script>
+</body>
+</html>
