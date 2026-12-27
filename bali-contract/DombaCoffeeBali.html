@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C01 Domba Coffee Bali — Commission Contract 2026 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #241f1c;
+      --muted: #665c55;
+      --line: #e2dbd3;
+      --accent: #6b4423;
+      --accent-soft: #f3eae2;
+      --warn-bg: #fff8eb;
+      --warn-line: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.conf { background: #fee2e2; color: #991b1b; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #fcfaf7;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">C01_Domba_Coffee</span>
+          <span class="tag">No. KK/122026/0100</span>
+          <span class="tag">2026/12/24 起效</span>
+          <span class="tag conf" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Domba Coffee Bali — 分潤與佣金制度總覽</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="warnBanner"></div>
+    <div class="filters" id="filterBar"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentType = 'ALL';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagConf: '內部／B2B 機密',
+        title: 'Domba Coffee Bali — 分潤與佣金制度總覽',
+        meta: 'Jl. Mertanadi II No. 77, Abian Base - Kuta · 簽約方：PT. Great Bali Tour · 適用市場：MY / SG / TW / HK 等',
+        banner: '⚠️ 機密與對帳提醒：本分潤表屬內部帳務參考，未經雙方同意不得公開；刷卡／QRIS 收 3% 手續費，測試杯 Rp 25,000/cup 由 Guide 現金或轉帳支付。',
+        filters: [
+          ['ALL', '全部顯示'],
+          ['Group', '團體 (Group)'],
+          ['FIT', '散客 (FIT)']
+        ],
+        hTable: 'A. 分潤比例明細',
+        heads: ['代碼 / 商品', '客群', '辦公室 (Kantor)', 'T/L', 'Guide', '司機 (Supir)'],
+        rows: [
+          ['C01 · Premium Luwak Coffee', 'Group', '20%', '3%', '20%', '20,000 – 50,000 / pack'],
+          ['C01 · Premium Luwak Coffee', 'FIT', '20%', '—', '20%', '20,000 – 50,000 / pack'],
+          ['C02 · Bali Golden Coffee', 'Group', '20%', '5%', '20%', '5%'],
+          ['C02 · Bali Golden Coffee', 'FIT', '22.5%', '—', '22.5%', '5%'],
+          ['C03 · 非咖啡商品 (Concept Store)', 'Group', '9%', '2%', '9%', '2%'],
+          ['C03 · 非咖啡商品 (Concept Store)', 'FIT', '10%', '—', '10%', '2%']
+        ],
+        hRules: 'B. 結算、到店確認與效期重點',
+        rules: [
+          '匯率換算：所有銷售／佣金依 Domba Coffee 管理層設定之市場匯率折算為 IDR。',
+          '撥佣時效：Guide／T/L／司機佣金最晚於客人入店後 2 天內撥付至辦公室（特殊情況除外）。',
+          '到店確認：FIT 提前 30 分鐘、Group 提前 1 天致電確認（0361-4727268 / 0851-00421164）。',
+          '合約效期：2026/12/24 起生效；若無雙方修訂，持續有效至期滿。'
+        ],
+        footer: '來源檔案：WhatsApp Image 2026-12-24 at 13.13.01.jpg（KK/122026/0100）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Domba Coffee Bali — Sistem Pembagian Komisi',
+        meta: 'Jl. Mertanadi II No. 77, Abian Base - Kuta · Perusahaan: PT. Great Bali Tour · Market: MY, SG, TW, HK, dll.',
+        banner: '⚠️ Catatan: Pembayaran kartu/QRIS dikenakan biaya 3%; tester Luwak Rp 25.000/cup dibayar guide langsung (tunai/transfer).',
+        filters: [
+          ['ALL', 'Semua'],
+          ['Group', 'Group'],
+          ['FIT', 'FIT']
+        ],
+        hTable: 'A. Rincian Komisi',
+        heads: ['Kode / Jenis', 'Jenis', 'Kantor', 'T/L', 'Guide', 'Supir'],
+        rows: [
+          ['C01 · Premium Luwak Coffee', 'Group', '20%', '3%', '20%', '20.000 – 50.000 / pack'],
+          ['C01 · Premium Luwak Coffee', 'FIT', '20%', '-', '20%', '20.000 – 50.000 / pack'],
+          ['C02 · Bali Golden Coffee', 'Group', '20%', '5%', '20%', '5%'],
+          ['C02 · Bali Golden Coffee', 'FIT', '22,5%', '-', '22,5%', '5%'],
+          ['C03 · Selain kopi (Concept store)', 'Group', '9%', '2%', '9%', '2%'],
+          ['C03 · Selain kopi (Concept store)', 'FIT', '10%', '-', '10%', '2%']
+        ],
+        hRules: 'B. Pencairan, Konfirmasi & Masa Berlaku',
+        rules: [
+          'Konversi: seluruh penjualan/komisi di-convert ke Rupiah memakai rate pasaran manajemen Domba Coffee.',
+          'Pencairan: komisi Guide/T/L/Supir dikirim ke kantor paling lambat 2 hari setelah tamu masuk.',
+          'Konfirmasi: FIT min. 30 menit sebelumnya, Group H-1 ke 0361-4727268 / 0851-00421164.',
+          'Berlaku mulai 24-12-2026 selama tidak ada perubahan dari kedua belah pihak.'
+        ],
+        footer: 'Sumber: WhatsApp Image 2026-12-24 at 13.13.01.jpg (KK/122026/0100).'
+      }
+    };
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('warnBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('filterBar').innerHTML = d.filters.map(([k, label]) =>
+        `<button class="${currentType === k ? 'active' : ''}" onclick="setType('${k}')">${label}</button>`
+      ).join('');
+
+      const rows = d.rows.filter(r => currentType === 'ALL' || r[1] === currentType);
+      document.getElementById('content').innerHTML = `
+        <h2>${d.hTable}</h2>
+        <table>
+          <thead><tr>${d.heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+        <h2>${d.hRules}</h2>
+        <div class="policy-box"><ul>${d.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+    }
+
+    function setLang(l) { currentLang = l; document.getElementById('langZh').classList.toggle('active', l === 'zh'); document.getElementById('langId').classList.toggle('active', l === 'id'); render(); }
+    function setType(t) { currentType = t; render(); }
+    render();
+  </script>
+</body>
+</html>
