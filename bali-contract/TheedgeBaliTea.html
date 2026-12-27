@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P09 The edge Bali — Traditional High Tea 2027–2028</title>
+  <style>
+    :root { --bg:#f5f3ef; --card:#fff; --ink:#1f2428; --muted:#5c656d; --line:#dde2e6; --accent:#1f3a52; --soft:#eaf0f6; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:20px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif; line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; background:var(--card); border-radius:14px; padding:26px; box-shadow:0 8px 28px rgba(0,0,0,.06); }
+    .head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:14px; }
+    .tag { display:inline-block; background:var(--soft); color:var(--accent); font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-right:6px; }
+    .tag.conf { background:#fee2e2; color:#991b1b; }
+    h1 { margin:6px 0 4px; font-size:24px; }
+    .meta { color:var(--muted); font-size:13px; }
+    button { border:1px solid var(--accent); background:#fff; color:var(--accent); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; }
+    button.active { background:var(--accent); color:#fff; }
+    h2 { font-size:17px; margin:22px 0 10px; padding-left:10px; border-left:4px solid var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); }
+    ul { margin:8px 0 0; padding-left:20px; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag">P09_The_edge_Bali</span><span class="tag">FB/2027/2028</span><span class="tag conf" id="tConf">內部／B2B 機密</span>
+        <h1 id="title">The edge Bali — 傳統英式下午茶（Traditional High Tea）</h1>
+        <div class="meta">效期：2027/04/01 – 2028/03/31 · 合約價：IDR 500,000 net/人（最少 2 人）</div>
+      </div>
+      <div><button id="bZh" class="active" onclick="setLang('zh')">中文</button><button id="bId" onclick="setLang('id')">Indonesia</button></div>
+    </div>
+    <div id="body"></div>
+  </div>
+  <script>
+    let lang='zh';
+    const D={
+      zh:{conf:'內部／B2B 機密',title:'The edge Bali — 傳統英式下午茶（Traditional High Tea）',h1:'A. 菜單明細',rows:[['鹹點與三明治','龍蝦與大蝦布里歐、鮪魚可頌、培根菠菜蘑菇鹹派、脆皮鴨春捲、蔬菜咖哩餃、迷你雞肉包'],['小食','BBQ 豬肉串、三味醬海鮮串'],['甜點與飲品','椰子法芙娜巧克力松露、白巧克力卡布奇諾、香蕉吉拿棒佐海鹽焦糖、草莓香草塔、頂級巧克力蛋糕、愛爾蘭咖啡閃電泡芙、紅 Velvet 馬卡龍']],h2:'B. 時段與規則',rules:['時段：11:00–13:00、13:30–15:30、16:00–18:00（停留 2 小時，含泳池與毛巾）。','團體：16–20 人依供應情況提供餐盒；20 人以上自助式；逾 6 人需導遊簽署 one-eighty 規範表。','取消：前 72 小時內收 50%，前 48 小時內或 No-show 收 100%。','匯款：PT Bali Selaras Indah Sejati（BNI / BCA / Mandiri）。']},
+      id:{conf:'Rahasia B2B',title:'The edge Bali — Traditional High Tea (2027–2028)',h1:'A. Rincian Menu',rows:[['Savory & Sandwich','Lobster & king prawn brioche, tuna melt croissant, beef bacon quiche, crispy duck spring roll, samosa, chicken bun'],['Small Bites','Pork skewer BBQ, seafood brochette'],['Sweet & Pastry','Coconut Valrhona truffle, white chocolate cappuccino, banana churros, strawberry tartlette, chocolate cake, éclair, macaron']],h2:'B. Slot & Ketentuan',rules:['Slot: 11:00–13:00, 13:30–15:30, 16:00–18:00 (durasi 2 jam, termasuk kolam & handuk).','Grup: 16–20 pax set box (jika tersedia), >20 pax buffet; >6 pax wajib guide isi form one-eighty.','Batal: <72 jam 50%, <48 jam / No-show 100%.','Rekening: PT Bali Selaras Indah Sejati (BNI / BCA / Mandiri).']}
+    };
+    function render(){const d=D[lang];document.getElementById('tConf').textContent=d.conf;document.getElementById('title').textContent=d.title;document.getElementById('body').innerHTML=`<h2>${d.h1}</h2><table><tbody>${d.rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table><h2>${d.h2}</h2><ul>${d.rules.map(x=>`<li>${x}</li>`).join('')}</ul>`;}
+    function setLang(l){lang=l;document.getElementById('bZh').classList.toggle('active',l==='zh');document.getElementById('bId').classList.toggle('active',l==='id');render();}
+    render();
+  </script>
+</body>
+</html>
