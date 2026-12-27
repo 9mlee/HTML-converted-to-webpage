@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P13 AYANA Komodo Waecicu Beach — Meal Agreement 2027–2028 (DRAFT)</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --card: #ffffff;
+      --ink: #1f2428;
+      --muted: #5a626a;
+      --line: #dde1e5;
+      --accent: #1f3a52;
+      --accent-soft: #eaf0f6;
+      --warn-bg: #fff6e5;
+      --warn-line: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.draft { background: #fef3c7; color: #92400e; }
+    .tag.no-ota { background: #fee2e2; color: #991b1b; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fafbfc;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .num { text-align: right; white-space: nowrap; }
+    .policy-box {
+      background: #fafbfc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">P13_AYANA_Komodo</span>
+          <span class="tag">2027/04/01 – 2028/03/31</span>
+          <span class="tag draft" id="tagDraft">DRAFT 草稿待定稿</span>
+          <span class="tag no-ota" id="tagOta">禁售 OTA</span>
+        </div>
+        <h1 id="pageTitle">AYANA Komodo Waecicu Beach — 餐廳與餐飲合約價目表</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="draftBanner"></div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="filters" id="filterBar"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentArea = 'ALL';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagDraft: 'DRAFT 草稿待定稿',
+        tagOta: '禁售 OTA',
+        title: 'AYANA Komodo Waecicu Beach — 餐廳與餐飲合約價目表',
+        meta: '合約抬頭：Nono Tour · 稅制：IDR ++（另加 21% 稅與服務費）· 排除日：2027/12/31 全館餐廳',
+        banner: '⚠️ 草稿與核對提醒：本份 PDF 全文標示 DRAFT（簽署日 2026/12/11，部分欄位未齊），報價與請款前請確認正式簽署版；另禁止於 Klook、攜程、小紅書、抖音等 OTA 販售。',
+        kpis: [
+          ['合約效期', '2027/04/01 – 2028/03/31'],
+          ['稅制與人數', 'IDR ++（21%）· 2–35 住客 / 2–15 外客'],
+          ['訂位與取消', '提前 48 小時 · 當日取消/No-show 100%'],
+          ['匯率基準', 'USD 1 = IDR 18,000（超標調整）']
+        ],
+        areas: [
+          ['ALL', '全部餐區'],
+          ['OUTLET', '餐廳與下午茶'],
+          ['ROOM', 'In Room Dining / 浪漫專案']
+        ],
+        h2Outlet: 'A. 餐廳與下午茶（Contract Agent IDR ++）',
+        h2Room: 'B. In Room Dining 與浪漫專案（Contract Agent IDR ++）',
+        heads: ['餐區', '方案名稱', '合約價 (IDR++)', '住客牌價', '外客牌價', '備註'],
+        outletRows: [
+          ['Rinca / Kisik', 'Kids Menu（1 主菜 + 1 甜點 + 飲料）', '216,000', '270,000', '270,000', '限 11 歲（含）以下'],
+          ['Rinca / Kisik', 'Afternoon Tea', '216,000', '270,000', '270,000', '不含額外酒水'],
+          ['Mesa Bar', '1 A la Carte Menu（Nasi Goreng / Mie Goreng）', '234,000', 'N/A', 'N/A', '單點指定品項'],
+          ['Rinca', '3 Course Set Lunch or Dinner', '504,000', '612,000', '612,000', '不含酒水'],
+          ['Rinca', '4 Course Set Lunch or Dinner', '738,000', '900,000', '900,000', '不含酒水'],
+          ['Kisik', '3 Course Set Dinner', '504,000', '612,000', '612,000', '晚餐時段'],
+          ['Kisik', '4 Course Set Dinner', '738,000', '900,000', '900,000', '晚餐時段'],
+          ['Honzen', 'Set Lunch or Dinner', '522,000', '630,000', '630,000', '日式套餐'],
+          ['Honzen', 'Set Dinner', '738,000', '900,000', '900,000', '日式晚餐']
+        ],
+        roomRows: [
+          ['In Room Dining', 'Floataway Romantic Picnic', '738,000', 'N/A', 'N/A', '依飯店規範'],
+          ['In Room Dining', 'Lako Mane Boat Romantic Getaways', '792,000', 'N/A', 'N/A', '依飯店規範'],
+          ['In Room Dining', 'Candlelight Dinner', '1,854,000', 'N/A', 'N/A', '依飯店規範'],
+          ['In Room Dining', 'Pesta Lobster', '2,520,000', 'N/A', 'N/A', '依飯店規範'],
+          ['In Room Dining', 'Floataway Romance', '2,970,000', 'N/A', 'N/A', '依飯店規範']
+        ],
+        h2Terms: 'C. 訂位、付款與帳戶重點',
+        terms: [
+          '訂位窗口：至少提前 48 小時預約（komodo.fbreservation@ayana.com）；16 人以上轉 MICE（komodo.sales@ayana.com）。',
+          '取消與擔保：需提前 1 天取消；當日取消或 No-show 收 100%，且由簽約方承擔。',
+          '收款帳戶（PT. Prima Pratama Citra）：Bank Mandiri KCP Labuan Bajo（181.0000.1986.23）或 BCA KCP By Pass Mumbul（146.7596888）；核准信用額度者發票日後 30 天內付清。'
+        ],
+        footer: '來源檔案：Nono Tour - 01.04.27-31.03.28 - AYANA Komodo Meal Agreement.pdf（DRAFT）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagDraft: 'DRAFT (Menunggu Final)',
+        tagOta: 'Dilarang OTA',
+        title: 'AYANA Komodo Waecicu Beach — Daftar Tarif Meal Agreement',
+        meta: 'Perusahaan: Nono Tour · Pajak: IDR ++ (21% tax & service) · Pengecualian: 31 Des 2027 (All Outlets)',
+        banner: '⚠️ Catatan DRAFT: Dokumen berstatus DRAFT (tanggal 11 Des 2026, tanda tangan belum lengkap). Dilarang dijual di OTA (Klook, Ctrip, Xiaohongshu, TikTok, dll.).',
+        kpis: [
+          ['Masa Berlaku', '01 Apr 2027 – 31 Mar 2028'],
+          ['Pajak & Pax', 'IDR ++ (21%) · 2–35 In-house / 2–15 Outside'],
+          ['Reservasi & Batal', 'Min. H-2 · Same day/No-show 100%'],
+          ['Kurs Acuan', 'USD 1 = IDR 18,000']
+        ],
+        areas: [
+          ['ALL', 'Semua Outlet'],
+          ['OUTLET', 'Restoran & Afternoon Tea'],
+          ['ROOM', 'In Room Dining']
+        ],
+        h2Outlet: 'A. Restoran & Afternoon Tea (Contract Agent IDR ++)',
+        h2Room: 'B. In Room Dining & Paket Romantis (Contract Agent IDR ++)',
+        heads: ['Outlet', 'Meal Selection', 'Agent (IDR++)', 'In House', 'Outside', 'Catatan'],
+        outletRows: [
+          ['Rinca / Kisik', 'Kids Menu (1 Main + 1 Dessert + Drink)', '216,000', '270,000', '270,000', 'Usia ≤11 tahun'],
+          ['Rinca / Kisik', 'Afternoon Tea', '216,000', '270,000', '270,000', 'Tidak termasuk minuman lain'],
+          ['Mesa Bar', '1 A la Carte Menu (Nasi Goreng / Mie Goreng)', '234,000', 'N/A', 'N/A', 'Item tertentu'],
+          ['Rinca', '3 Course Set Lunch or Dinner', '504,000', '612,000', '612,000', 'Tidak termasuk minuman'],
+          ['Rinca', '4 Course Set Lunch or Dinner', '738,000', '900,000', '900,000', 'Tidak termasuk minuman'],
+          ['Kisik', '3 Course Set Dinner', '504,000', '612,000', '612,000', 'Dinner'],
+          ['Kisik', '4 Course Set Dinner', '738,000', '900,000', '900,000', 'Dinner'],
+          ['Honzen', 'Set Lunch or Dinner', '522,000', '630,000', '630,000', 'Japanese set'],
+          ['Honzen', 'Set Dinner', '738,000', '900,000', '900,000', 'Japanese dinner']
+        ],
+        roomRows: [
+          ['In Room Dining', 'Floataway Romantic Picnic', '738,000', 'N/A', 'N/A', 'Sesuai ketentuan'],
+          ['In Room Dining', 'Lako Mane Boat Romantic Getaways', '792,000', 'N/A', 'N/A', 'Sesuai ketentuan'],
+          ['In Room Dining', 'Candlelight Dinner', '1,854,000', 'N/A', 'N/A', 'Sesuai ketentuan'],
+          ['In Room Dining', 'Pesta Lobster', '2,520,000', 'N/A', 'N/A', 'Sesuai ketentuan'],
+          ['In Room Dining', 'Floataway Romance', '2,970,000', 'N/A', 'N/A', 'Sesuai ketentuan']
+        ],
+        h2Terms: 'C. Reservasi, Pembayaran & Rekening',
+        terms: [
+          'Reservasi: min. 48 jam sebelumnya (komodo.fbreservation@ayana.com); ≥16 pax ke MICE (komodo.sales@ayana.com).',
+          'Pembatalan: min. H-1; same day & No-show dikenakan 100% dari contract rate.',
+          'Rekening (PT. Prima Pratama Citra): Mandiri Labuan Bajo 181.0000.1986.23 / BCA By Pass Mumbul 146.7596888; kredit disetujui jatuh tempo 30 hari.'
+        ],
+        footer: 'Sumber: Nono Tour - 01.04.27-31.03.28 - AYANA Komodo Meal Agreement.pdf (DRAFT).'
+      }
+    };
+
+    function renderTable(title, heads, rows) {
+      return `
+        <h2>${title}</h2>
+        <table>
+          <thead><tr>${heads.map((h, i) => `<th class="${i >= 2 && i <= 4 ? 'num' : ''}">${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i >= 2 && i <= 4 ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagDraft').textContent = d.tagDraft;
+      document.getElementById('tagOta').textContent = d.tagOta;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('draftBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('kpiGrid').innerHTML = d.kpis.map(([l, v]) =>
+        `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`
+      ).join('');
+
+      document.getElementById('filterBar').innerHTML = d.areas.map(([k, label]) =>
+        `<button class="${currentArea === k ? 'active' : ''}" onclick="setArea('${k}')">${label}</button>`
+      ).join('');
+
+      let html = '';
+      if (currentArea === 'ALL' || currentArea === 'OUTLET') html += renderTable(d.h2Outlet, d.heads, d.outletRows);
+      if (currentArea === 'ALL' || currentArea === 'ROOM') html += renderTable(d.h2Room, d.heads, d.roomRows);
+      html += `<h2>${d.h2Terms}</h2><div class="policy-box"><ul>${d.terms.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+    function setArea(area) { currentArea = area; render(); }
+    render();
+  </script>
+</body>
+</html>
