@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P01 Papa's Beach Café — Set Menu Turki 2027</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --card: #ffffff;
+      --ink: #24211e;
+      --muted: #665e56;
+      --line: #e4ddd2;
+      --accent: #5c4328;
+      --accent-soft: #f3ede3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pkg-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fcfbf9;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pkg-photo {
+      height: 170px;
+      background: #faf7f2;
+      border-bottom: 1px dashed #cbbba6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 10px;
+      text-align: center;
+    }
+    .pkg-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pkg-body { padding: 14px; }
+    .pkg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .pkg-title { font-size: 16.5px; font-weight: 700; color: var(--accent); }
+    .pkg-price { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .pkg-list { list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+    .pkg-list li { margin-bottom: 7px; }
+    .pkg-list strong { color: var(--ink); }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">P01_AlamKulKul_Papas</span>
+          <span class="tag">2027/01 – 2027/12</span>
+          <span class="tag" id="tagMenu">三選一套餐 (NET)</span>
+        </div>
+        <h1 id="pageTitle">Papa's Beach Café — 地中海／亞式／西式套餐（三款全明細）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    // 若有已託管的圖片網址，填入 MED / ASIAN / WEST 即可顯示；留空顯示待補框
+    const PHOTO_URLS = { MED: '', ASIAN: '', WEST: '' };
+
+    const PACKAGES = [
+      {
+        code: 'MED',
+        price: 'IDR 395,000 net/pax',
+        zh: {
+          name: '地中海套餐（Mediterranean）',
+          photoEmpty: '待補照片（PDF 第 1 頁）',
+          drink: '冰水（Ice Water）',
+          bread: '土耳其麵包配香草油',
+          starter: '地中海蝦湯（附麵包丁、香菜）',
+          main: '焗烤千層麵 Lasagna al Forno（白醬、肉醬、莫札瑞拉與帕瑪森起司）',
+          dessert: '提拉米蘇蛋糕 Pick-Me-Up（新鮮草莓、香草脆片）'
+        },
+        id: {
+          name: 'Mediterranean Set Menu',
+          photoEmpty: 'Foto belum diisi (Hal. 1)',
+          drink: 'Air es (Ice Water)',
+          bread: 'Roti ala Turki dengan minyak herbal',
+          starter: 'Mediterranean Prawns Bisque (crouton, ketumbar)',
+          main: 'Lasagna al Forno (béchamel, saus Bolognese, mozzarella & parmesan)',
+          dessert: 'Tiramisu Cake Pick-Me-Up (stroberi segar, tuile vanila)'
+        }
+      },
+      {
+        code: 'ASIAN',
+        price: 'IDR 395,000 net/pax',
+        zh: {
+          name: '亞式套餐（Asian Set Menu）',
+          photoEmpty: '待補照片（PDF 第 2 頁）',
+          drink: '冰水（Ice Water）',
+          bread: '法式香草奶油麵包',
+          starter: '泰式酸辣蝦柚子沙拉（米粉、香菜）',
+          main: '印尼荷蘭菜拼盤 Rijsttafel（個人份：黃咖哩椰汁魚排、紅辣雞肉沙嗲、峇里香料鴨、清炒時蔬、蝦餅、白飯）',
+          dessert: '焦糖椰絲可麗餅 Orange Coconut Crepes'
+        },
+        id: {
+          name: 'Asian Set Menu',
+          photoEmpty: 'Foto belum diisi (Hal. 2)',
+          drink: 'Air es (Ice Water)',
+          bread: 'Roti Prancis dengan mentega herbal',
+          starter: 'Thai Prawns & Pomelo Salad (bihun, ketumbar)',
+          main: 'Indonesian Rijsttafel (individu: ikan kuah kuning santan, sate ayam pedas, bebek bumbu Bali, tumis sayur, kerupuk, nasi)',
+          dessert: 'Orange Coconut Crepes (gula aren karamel)'
+        }
+      },
+      {
+        code: 'WEST',
+        price: 'IDR 395,000 net/pax',
+        zh: {
+          name: '西式套餐（Western Set Dinner）',
+          photoEmpty: '待補照片（PDF 第 3 頁）',
+          drink: '冰水（Ice Water）',
+          bread: '土耳其麵包配香草油',
+          starter: '煙燻鮭魚佐蒜香酪梨烤麵包（Salmon Affumicato）',
+          main: '主廚雙拼 Chef Duo（黑胡椒烤進口牛紐約客＋蒜香奶油蝦、時蔬、蒜味馬鈴薯）',
+          dessert: '溫熱巧克力蛋糕（巧克力醬、新鮮草莓、香草脆片）'
+        },
+        id: {
+          name: 'Western Set Dinner',
+          photoEmpty: 'Foto belum diisi (Hal. 3)',
+          drink: 'Air es (Ice Water)',
+          bread: 'Roti ala Turki dengan minyak herbal',
+          starter: 'Salmon Affumicato (roti panggang salmon asap, bawang merah, alpukat minyak bawang putih)',
+          main: 'Chef Duo (striploin impor lada hitam & udang mentega bawang putih, sayur, kentang bawang putih)',
+          dessert: 'Warm chocolate cake (saus cokelat, stroberi, tuile vanila)'
+        }
+      }
+    ];
+
+    const LABELS = {
+      zh: {
+        title: "Papa's Beach Café — 地中海／亞式／西式套餐（三款全明細）",
+        tagMenu: '三選一套餐 (NET)',
+        meta: 'AlamKulKul Boutique Resort · Jl. Pantai Legian Kuta, Legian, Bali · Tel: (62-361) 752520 · Fax: (62-361) 752519',
+        drink: '飲品', bread: '麵包', starter: '前菜', main: '主菜', dessert: '甜點',
+        footer: '來源：04. SET MENU TURKI JANUARY 2027 - DECEMBER 2027 WITH PHOTO_2.pdf（原檔拼字瑕疵已轉譯供對照）。'
+      },
+      id: {
+        title: "Papa's Beach Café — Mediterranean, Asian & Western Set Menu (3 Paket)",
+        tagMenu: 'Pilihan 3 Set Menu (NET)',
+        meta: 'AlamKulKul Boutique Resort · Jl. Pantai Legian Kuta, Legian, Bali · Tel: (62-361) 752520 · Fax: (62-361) 752519',
+        drink: 'Minuman', bread: 'Roti', starter: 'Appetizer', main: 'Main Course', dessert: 'Dessert',
+        footer: 'Sumber: 04. SET MENU TURKI JANUARY 2027 - DECEMBER 2027 WITH PHOTO_2.pdf (salah ketik asli dinormalkan).'
+      }
+    };
+
+    function render() {
+      const L = LABELS[currentLang];
+      document.documentElement.lang = currentLang === 'id' ? 'id' : 'zh-Hant';
+      document.getElementById('pageTitle').textContent = L.title;
+      document.getElementById('tagMenu').textContent = L.tagMenu;
+      document.getElementById('pageMeta').textContent = L.meta;
+      document.getElementById('footerNote').textContent = L.footer;
+
+      document.getElementById('menuGrid').innerHTML = PACKAGES.map(pkg => {
+        const d = pkg[currentLang];
+        const url = (PHOTO_URLS[pkg.code] || '').trim();
+        const photoHtml = url ? `<img src="${url}" alt="${d.name}" />` : d.photoEmpty;
+        return `
+          <div class="pkg-card">
+            <div class="pkg-photo">${photoHtml}</div>
+            <div class="pkg-body">
+              <div class="pkg-head">
+                <span class="pkg-title">${d.name}</span>
+                <span class="pkg-price">${pkg.price}</span>
+              </div>
+              <ul class="pkg-list">
+                <li><strong>${L.drink}：</strong>${d.drink}</li>
+                <li><strong>${L.bread}：</strong>${d.bread}</li>
+                <li><strong>${L.starter}：</strong>${d.starter}</li>
+                <li><strong>${L.main}：</strong>${d.main}</li>
+                <li><strong>${L.dessert}：</strong>${d.dessert}</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
