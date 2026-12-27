@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B01 Caspla Bali Group — Contract Rate 2027 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f1f5f7;
+      --card: #ffffff;
+      --ink: #1b2a32;
+      --muted: #566873;
+      --line: #d6e0e6;
+      --accent: #0f5c7a;
+      --accent-soft: #e6f2f6;
+      --warn-bg: #fff8eb;
+      --warn-line: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.conf { background: #fee2e2; color: #991b1b; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .num { text-align: right; white-space: nowrap; }
+    .policy-box {
+      background: #f8fbfc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">B01_Caspla_Bali</span>
+          <span class="tag">2027/01/01 – 2027/06/30</span>
+          <span class="tag" id="tagScope">快艇、水上活動與包船</span>
+          <span class="tag conf" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Caspla Bali Group — 2027 合約價目與包船套裝</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="warnBanner"></div>
+    <div class="filters" id="filterBar"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentSec = 'ALL';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagScope: '快艇、水上活動與包船',
+        tagConf: '內部／B2B 機密',
+        title: 'Caspla Bali Group — 2027 合約價目與包船套裝',
+        meta: 'PT. Caspla Bali Nusa Bahari · 住宿協議 Ref: 2026-CBG-00001（China Market 標示）· 皆為 IDR NET（不含 25k 稅費與目的地門票）',
+        banner: '⚠️ 機密與浮動提醒：費率屬機密，未簽回契約或違反保密可能終止合作；另附油價調整條款（Fuel Price Adjustment），且 2027/01/01 起依印尼央行規定以 IDR 結算。',
+        filters: [
+          ['ALL', '全部顯示'],
+          ['WATER', '水上活動 L–P'],
+          ['TOUR', '藍夢島／佩妮達／浮潛／包車'],
+          ['BOAT_ADD', '單程快艇與加購']
+        ],
+        hWater: 'A. Watersports Packages（最低 2 pax，含來回快艇、午餐與保險）',
+        waterHeads: ['套裝', '2 pax 單價', '包含項目摘要'],
+        waterRows: [
+          ['Package L', '400,000', 'Snorkeling、Banana、Donut'],
+          ['Package M', '550,000', 'Snorkeling、Banana、Donut、Jetski'],
+          ['Package N', '625,000', 'Canoe、Snorkeling、Banana、Donut、Jetski、Seawalker'],
+          ['Package O', '525,000', 'Canoe、Snorkeling、Banana、Donut、Seawalker'],
+          ['Package P', '675,000', 'Canoe、Snorkeling、Banana、Donut、Jetski、Seawalker']
+        ],
+        hTour: 'B. 藍夢島／佩妮達包船、浮潛與一日遊（2–5 pax 階梯價）',
+        tourHeads: ['方案系列', '2 pax', '3 pax', '4 pax', '5 pax', '備註'],
+        tourRows: [
+          ['Lembongan Q–D', '725k–1,050k', '650k–975k', '625k–950k', '525k–850k', '含快艇、車導、午餐、保險'],
+          ['Penida F–J', '775k–1,175k', '700k–1,100k', '665k–1,065k', '550k–950k', '含快艇、車導、午餐、保險'],
+          ['Snorkeling Safari', '1,025,000', '950,000', '915,000', '800,000', '含浮潛點與車導'],
+          ['Private West Penida + Snorkeling', '1,050,000', '1,000,000', '965,000', '850,000', '西島景點＋浮潛'],
+          ['One Day Tour Penida (West/East/Mix)', '800k–825k', '725k–755k', '685k–715k', '575k–605k', '依路線分計']
+        ],
+        hBoatAdd: 'C. 單程快艇票、水上加購、潛水艇與島上包車',
+        boatHeads: ['項目', 'Net (IDR)', 'Publish / 備註'],
+        boatRows: [
+          ['Fastboat One Way — Foreign (Sanur/Serangan)', '成人 125k / 兒童 100k', '單程快艇票'],
+          ['Fastboat One Way — Local (Sanur/Serangan)', '成人 100k / 兒童 80k', '單程快艇票'],
+          ['Snorkeling / Canoe', '65,000', 'Publish 250k · 不限時'],
+          ['Banana Boat / Donut Boat', '80k / 90k', 'Publish 480k · 最少 2 pax'],
+          ['Jetski / Flyfish', '250,000', 'Publish 800k'],
+          ['Seawalker / Diving', '300k / 400k', 'Publish 1,450k / 1,600k'],
+          ['Foto / Submarine Doc', '100k / 500k', 'Publish 200k / 750k'],
+          ['Submarine 15 min / 30 min (含照)', '1,250k / 2,800k', 'Publish 2,500k / 4,300k'],
+          ['Car Add Charge（Lembongan / Penida）', '500k–900k', 'Lembongan 500k · West 700k · East 800k · Mix 900k']
+        ],
+        hRules: 'D. 票齡、取消與匯款重點',
+        rules: [
+          '年齡分級：成人 11 歲以上、兒童 3–10 歲、嬰兒 0–3 歲 FOC；不含 Retribution 25,000/pax 與目的地門票。',
+          '取消與 No-show：出發當週取消收 50%，出發當日或 No-show 全額計費；改名視同取消重訂。',
+          '匯款帳戶：Bank Mandiri KCP Denpasar Timur · 1450020263212（CASPLA BALI NUSA BAHARI PT，SWIFT: BMRIIDJA）。'
+        ],
+        footer: '來源檔案：v2 Special Great Bali Tour Contract Rate Caspla Bali 2027.pdf（01 Jan – 30 Jun 2027）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagScope: 'Fastboat, Watersports & Tour',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Caspla Bali Group — Daftar Tarif Kontrak 2027',
+        meta: 'PT. Caspla Bali Nusa Bahari · Ref: 2026-CBG-00001 · IDR NET (tidak termasuk retribusi 25k & tiket destinasi)',
+        banner: '⚠️ Catatan Kerahasiaan & Bahan Bakar: Tarif rahasia; berlaku klausul penyesuaian harga BBM & penyelesaian IDR mulai 01 Jan 2027.',
+        filters: [
+          ['ALL', 'Semua'],
+          ['WATER', 'Watersports L–P'],
+          ['TOUR', 'Lembongan, Penida & Car'],
+          ['BOAT_ADD', 'Fastboat & Add-on']
+        ],
+        hWater: 'A. Watersports Packages (Min. 2 pax, Fastboat PP, Lunch & Asuransi)',
+        waterHeads: ['Paket', 'Tarif 2 pax', 'Ringkasan'],
+        waterRows: [
+          ['Package L', '400,000', 'Snorkeling, Banana, Donut'],
+          ['Package M', '550,000', 'Snorkeling, Banana, Donut, Jetski'],
+          ['Package N', '625,000', 'Canoe, Snorkeling, Banana, Donut, Jetski, Seawalker'],
+          ['Package O', '525,000', 'Canoe, Snorkeling, Banana, Donut, Seawalker'],
+          ['Package P', '675,000', 'Canoe, Snorkeling, Banana, Donut, Jetski, Seawalker']
+        ],
+        hTour: 'B. Paket Pulau, Snorkeling & Private Tour (2–5 pax)',
+        tourHeads: ['Seri', '2 pax', '3 pax', '4 pax', '5 pax', 'Catatan'],
+        tourRows: [
+          ['Lembongan Q–D', '725k–1,050k', '650k–975k', '625k–950k', '525k–850k', 'Fastboat, car tour, lunch, asuransi'],
+          ['Penida F–J', '775k–1,175k', '700k–1,100k', '665k–1,065k', '550k–950k', 'Fastboat, car tour, lunch, asuransi'],
+          ['Snorkeling Safari', '1,025,000', '950,000', '915,000', '800,000', 'Termasuk spot snorkeling & car'],
+          ['Private West Penida + Snorkeling', '1,050,000', '1,000,000', '965,000', '850,000', 'West island & snorkeling'],
+          ['One Day Tour Penida (West/East/Mix)', '800k–825k', '725k–755k', '685k–715k', '575k–605k', 'Sesuai rute']
+        ],
+        hBoatAdd: 'C. Fastboat One Way, Watersports Add-on, Submarine & Car',
+        boatHeads: ['Item', 'Net (IDR)', 'Publish / Catatan'],
+        boatRows: [
+          ['Fastboat One Way — Foreign (Sanur/Serangan)', 'Adult 125k / Child 100k', 'One way'],
+          ['Fastboat One Way — Local (Sanur/Serangan)', 'Adult 100k / Child 80k', 'One way'],
+          ['Snorkeling / Canoe', '65,000', 'Publish 250k · Unlimited'],
+          ['Banana Boat / Donut Boat', '80k / 90k', 'Publish 480k · Min 2 pax'],
+          ['Jetski / Flyfish', '250,000', 'Publish 800k'],
+          ['Seawalker / Diving', '300k / 400k', 'Publish 1,450k / 1,600k'],
+          ['Foto / Submarine Doc', '100k / 500k', 'Publish 200k / 750k'],
+          ['Submarine 15 min / 30 min (incl. photo)', '1,250k / 2,800k', 'Publish 2,500k / 4,300k'],
+          ['Car Add Charge (Lembongan / Penida)', '500k–900k', 'Lembongan 500k · West 700k · East 800k · Mix 900k']
+        ],
+        hRules: 'D. Usia, Pembatalan & Rekening',
+        rules: [
+          'Usia: dewasa ≥11 thn, anak 3–10 thn, bayi 0–3 thn FOC; tidak termasuk retribusi 25k/pax & tiket destinasi.',
+          'Pembatalan & No-show: minggu keberangkatan 50%, hari-H / No-show 100%; ganti nama dianggap batal & rebooking.',
+          'Rekening: Mandiri KCP Denpasar Timur · 1450020263212 (CASPLA BALI NUSA BAHARI PT, SWIFT: BMRIIDJA).'
+        ],
+        footer: 'Sumber: v2 Special Great Bali Tour Contract Rate Caspla Bali 2027.pdf (01 Jan – 30 Jun 2027).'
+      }
+    };
+
+    function renderTable(title, heads, rows, numCols = []) {
+      return `
+        <h2>${title}</h2>
+        <table>
+          <thead><tr>${heads.map((h, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagScope').textContent = d.tagScope;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('warnBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('filterBar').innerHTML = d.filters.map(([k, label]) =>
+        `<button class="${currentSec === k ? 'active' : ''}" onclick="setSec('${k}')">${label}</button>`
+      ).join('');
+
+      let html = '';
+      if (currentSec === 'ALL' || currentSec === 'WATER') html += renderTable(d.hWater, d.waterHeads, d.waterRows, [1]);
+      if (currentSec === 'ALL' || currentSec === 'TOUR') html += renderTable(d.hTour, d.tourHeads, d.tourRows, [1,2,3,4]);
+      if (currentSec === 'ALL' || currentSec === 'BOAT_ADD') html += renderTable(d.hBoatAdd, d.boatHeads, d.boatRows, [1]);
+      html += `<h2>${d.hRules}</h2><div class="policy-box"><ul>${d.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function setLang(l) { currentLang = l; document.getElementById('langZh').classList.toggle('active', l === 'zh'); document.getElementById('langId').classList.toggle('active', l === 'id'); render(); }
+    function setSec(s) { currentSec = s; render(); }
+    render();
+  </script>
+</body>
+</html>
