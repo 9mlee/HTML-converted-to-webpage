@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P01 Papa's Beach Café — Volcano Set Menu 2027</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --card: #ffffff;
+      --ink: #24211e;
+      --muted: #665e56;
+      --line: #e4ddd2;
+      --accent: #5c4328;
+      --accent-soft: #f3ede3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fcfbf9;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 16px; font-weight: 700; margin-top: 4px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 12px 0 22px;
+    }
+    .photo-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fcfbf9;
+      overflow: hidden;
+    }
+    .photo-slot {
+      height: 160px;
+      border-bottom: 1px dashed #cbbba6;
+      background: #faf7f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">P01_AlamKulKul_Papas</span>
+          <span class="tag">2027/01 – 2027/12</span>
+          <span class="tag" id="tagMenu">火山套餐 (NET)</span>
+        </div>
+        <h1 id="pageTitle">Papa's Beach Café — 火山套餐菜單（文字表格＋輔助圖區）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    // 若有已託管的圖片網址，依 A / B / C / D 順序填入；留空則顯示待補圖框
+    const PHOTO_URLS = {
+      A: '',
+      B: '',
+      C: '',
+      D: ''
+    };
+
+    const I18N = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        title: "Papa's Beach Café — 火山套餐菜單（文字表格＋輔助圖區）",
+        tagMenu: '火山套餐 (NET)',
+        meta: 'AlamKulKul Boutique Resort · Jl. Pantai Legian Kuta, Legian, Bali · Tel: (62-361) 752520 · Fax: (62-361) 752519',
+        kpis: [
+          ['套餐方案數', 'Set Menu A / B / C / D'],
+          ['價格區間', 'IDR 395k – 545k net/pax'],
+          ['共同亮點', '2人份火山海鮮披薩分享'],
+          ['菜單效期', '2027/01 – 2027/12']
+        ],
+        h2Photos: 'A. 套餐輔助圖片區（可填入雲端／GitHub 圖片網址）',
+        photoLabels: {
+          A: 'Set Menu A（IDR 395k net/pax）',
+          B: 'Set Menu B（IDR 475k net/pax）',
+          C: 'Set Menu C（IDR 515k net/pax）',
+          D: 'Set Menu D（IDR 545k net/pax）'
+        },
+        photoPlaceholder: '待補參考圖（對應 PDF 第 ',
+        h2Table: 'B. 火山套餐明細對照表',
+        head: ['項目', 'Set Menu A (395k)', 'Set Menu B (475k)', 'Set Menu C (515k)', 'Set Menu D (545k)'],
+        rows: [
+          ['迎賓飲料', 'Papa’s Young Coconut（嫩椰子）', 'Papa’s Virgin Vina Colada（無酒精鳳梨椰奶）', 'Papa’s Puch Granita（特調無酒精冰沙）', 'Papa’s Sangria（西班牙水果紅酒飲）'],
+          ['麵包籃', '新鮮麵包配香草奶油油', '切片新鮮麵包配香草奶油油', '切片新鮮麵包配香草奶油油', '切片新鮮麵包配香草奶油油'],
+          ['湯品', '南瓜薑湯（佐香菜）', '玉米雞肉濃湯（芝麻油、香菜）', '鮮蝦米粉湯（小白菜、香菜）', '馬鈴薯韭蔥濃湯（Vichyssoise）'],
+          ['個人主菜', '（此方案無獨立個人主菜）', 'Spaghetti Arrabiata（蒜辣番茄起司義大利麵）', 'Pollo Fungi（牛肝菌奶油雞排、蔬菜與馬鈴薯）', 'Beef Sirloin Steak（炙烤沙朗牛排、蘑菇醬與時蔬）'],
+          ['分享主菜（2人份）', 'Volcano Frutti di Mare（雙層火山海鮮披薩）', 'Volcano Frutti di Mare（雙層火山海鮮披薩）', 'Volcano Frutti di Mare（雙層火山海鮮披薩）', 'Volcano Frutti di Mare（雙層火山海鮮披薩）'],
+          ['甜點', 'Chocolate Mud Cake（溫熱巧克力泥蛋糕）', 'Orange Coconut Crepes（焦糖椰絲可麗餅）', 'Molten Chocolate Cake（熔岩巧克力蛋糕）', 'Red Velvet Cake（紅絲絨蛋糕）']
+        ],
+        h2Notes: 'C. 內勤核對提醒',
+        notes: [
+          '菜單效期為 2027/01–2027/12，但合約主文標示至 2028/03/31；跨年或 2028 年初訂位前請再確認價格。',
+          '原檔文字有部分拼字瑕疵（如 dumb pizza、Box choy、Leak Soup、Puch Granita、Desert），已轉譯為清楚餐名供對照。'
+        ],
+        footerNote: '來源檔案：03. SET MENU VOLCANO JANUARY 2027 - DECEMBER 2027 WITH PHOTO_2.pdf（共 4 頁）'
+      },
+      id: {
+        htmlLang: 'id',
+        title: "Papa's Beach Café — Menu Set Menu Volcano (Teks, Tabel & Foto)",
+        tagMenu: 'Volcano Set Menu (NET)',
+        meta: 'AlamKulKul Boutique Resort · Jl. Pantai Legian Kuta, Legian, Bali · Tel: (62-361) 752520 · Fax: (62-361) 752519',
+        kpis: [
+          ['Pilihan Paket', 'Set Menu A / B / C / D'],
+          ['Rentang Tarif', 'IDR 395k – 545k net/pax'],
+          ['Highlight', 'Sharing Volcano Frutti di Mare (2 pax)'],
+          ['Periode Menu', 'Jan – Des 2027']
+        ],
+        h2Photos: 'A. Area Foto Pendukung (Opsional URL Cloud / GitHub)',
+        photoLabels: {
+          A: 'Set Menu A (IDR 395k net/pax)',
+          B: 'Set Menu B (IDR 475k net/pax)',
+          C: 'Set Menu C (IDR 515k net/pax)',
+          D: 'Set Menu D (IDR 545k net/pax)'
+        },
+        photoPlaceholder: 'Foto belum diisi (Hal. PDF ',
+        h2Table: 'B. Tabel Perbandingan Set Menu Volcano',
+        head: ['Bagian', 'Set Menu A (395k)', 'Set Menu B (475k)', 'Set Menu C (515k)', 'Set Menu D (545k)'],
+        rows: [
+          ['Welcome Drink', 'Papa’s Young Coconut', 'Papa’s Virgin Vina Colada', 'Papa’s Puch Granita', 'Papa’s Sangria'],
+          ['Bread Basket', 'Fresh bread & herb butter oil', 'Sliced fresh bread & herb butter oil', 'Sliced fresh bread & herb butter oil', 'Sliced fresh bread & herb butter oil'],
+          ['Soup', 'Pumpkin & Ginger Soup', 'Chicken & Sweet Corn Soup', 'Prawns & Noodles Soup', 'Potato & Leak Soup'],
+          ['Main Course (Pax)', '— (langsung sharing volcano)', 'Spaghetti Arrabiata', 'Pollo Fungi', 'Beef Sirloin Steak'],
+          ['Sharing (2 Pax)', 'Volcano Frutti di Mare', 'Volcano Frutti di Mare', 'Volcano Frutti di Mare', 'Volcano Frutti di Mare'],
+          ['Dessert', 'Chocolate Mud Cake', 'Orange Coconut Crepes', 'Molten Chocolate Cake', 'Red Velvet Cake']
+        ],
+        h2Notes: 'C. Catatan Verifikasi Internal',
+        notes: [
+          'Periode menu tertulis Jan–Des 2027, sedangkan kontrak utama berlaku s.d. 31 Mar 2028; konfirmasi ulang untuk pemesanan 2028.',
+          'Beberapa salah ketik pada PDF asli (dumb pizza, Box choy, Leak Soup, Puch Granita, Desert) telah dinormalkan.'
+        ],
+        footerNote: 'Sumber: 03. SET MENU VOLCANO JANUARY 2027 - DECEMBER 2027 WITH PHOTO_2.pdf (4 halaman)'
+      }
+    };
+
+    function render() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('tagMenu').textContent = d.tagMenu;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('footerNote').textContent = d.footerNote;
+
+      const kpiHtml = `<div class="kpi-grid">${
+        d.kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join('')
+      }</div>`;
+
+      const pageMap = { A: 1, B: 2, C: 3, D: 4 };
+      const photoHtml = `<h2>${d.h2Photos}</h2><div class="photo-grid">${
+        ['A', 'B', 'C', 'D'].map(k => {
+          const url = (PHOTO_URLS[k] || '').trim();
+          const slot = url
+            ? `<img src="${url}" alt="${d.photoLabels[k]}" />`
+            : `${d.photoPlaceholder}${pageMap[k]})`;
+          return `<div class="photo-card"><div class="photo-slot">${slot}</div><div class="photo-caption">${d.photoLabels[k]}</div></div>`;
+        }).join('')
+      }</div>`;
+
+      const tableHtml = `<h2>${d.h2Table}</h2><table><thead><tr>${
+        d.head.map(h => `<th>${h}</th>`).join('')
+      }</tr></thead><tbody>${
+        d.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')
+      }</tbody></table>`;
+
+      const noteHtml = `<h2>${d.h2Notes}</h2><div class="policy-box"><ul>${
+        d.notes.map(n => `<li>${n}</li>`).join('')
+      }</ul></div>`;
+
+      document.getElementById('content').innerHTML = kpiHtml + photoHtml + tableHtml + noteHtml;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
