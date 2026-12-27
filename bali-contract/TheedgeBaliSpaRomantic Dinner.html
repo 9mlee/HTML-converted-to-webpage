@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P09 The edge Bali — Spa &amp; Romantic Dinner + The Parlour</title>
+  <style>
+    :root { --bg:#f5f3ef; --card:#fff; --ink:#1f2428; --muted:#5c656d; --line:#dde2e6; --accent:#1f3a52; --soft:#eaf0f6; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:20px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif; line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; background:var(--card); border-radius:14px; padding:26px; box-shadow:0 8px 28px rgba(0,0,0,.06); }
+    .head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:2px solid var(--line); padding-bottom:14px; }
+    .tag { display:inline-block; background:var(--soft); color:var(--accent); font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-right:6px; }
+    .tag.conf { background:#fee2e2; color:#991b1b; }
+    h1 { margin:6px 0 4px; font-size:24px; }
+    button { border:1px solid var(--accent); background:#fff; color:var(--accent); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; }
+    button.active { background:var(--accent); color:#fff; }
+    h2 { font-size:17px; margin:22px 0 10px; padding-left:10px; border-left:4px solid var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); }
+    ul { margin:8px 0 0; padding-left:20px; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag">P09_The_edge_Bali</span><span class="tag">2027/04–2028/03</span><span class="tag conf" id="tConf">內部／B2B 機密</span>
+        <h1 id="title">The edge Bali — Spa＋浪漫晚餐 &amp; The Parlour 專案</h1>
+      </div>
+      <div><button id="bZh" class="active" onclick="setLang('zh')">中文</button><button id="bId" onclick="setLang('id')">Indonesia</button></div>
+    </div>
+    <div id="body"></div>
+  </div>
+  <script>
+    let lang='zh';
+    const D={
+      zh:{conf:'內部／B2B 機密',title:'The edge Bali — Spa＋浪漫晚餐 & The Parlour 專案',rows:[['Spa & Romantic Dinner','IDR 2,500,000 net/人（Publish 2,500,000++）','Spa 16:00–18:00（2 小時，Oceanic 或 Powerful Balancing Ritual）＋ 晚餐 18:30–20:30；限 2 人起、每日 1 對、需全額預付；取消 <48h 50%、<24h/No-show 100%'],
+      ['Sweet Savory at Parlour','IDR 450,000 net/人（Publish 450,000++）','11:00–18:00（最晚 16:00 預約，2 小時含泳池與毛巾）；海鮮三明治、鮪魚恰巴塔、鹹派、脆皮鴨春捲、咖哩餃、炸魷魚、蝦串、甜點與咖啡/茶暢飲'],
+      ['Chef Selection at Parlour','IDR 380,000 net/人（Publish 380,000++）','蝦握壽司、鮪魚壽司捲、唐揚雞、海苔點心、煎蝦餃、鹹蛋包、荔枝冰茶；大節日（開齋節、農曆年、聖誕、跨年）不適用；取消 <48h 50%、<24h/No-show 100%']],
+      note:'稅制提醒：合約附錄標示 ++ 稅率略有差異（Spa 頁為 11% service + 10% gov tax；Parlour 頁為 10% service + 11% gov tax），請款依正式發票為準。'},
+      id:{conf:'Rahasia B2B',title:'The edge Bali — Spa & Romantic Dinner + The Parlour',rows:[['Spa & Romantic Dinner','IDR 2,500,000 net/pax (Publish 2,500,000++)','Spa 16:00–18:00 (2 jam) + Dinner 18:30–20:30; min 2 pax, 1 couple/hari, prepayment; batal <48j 50%, <24j/No-show 100%'],
+      ['Sweet Savory at Parlour','IDR 450,000 net/pax (Publish 450,000++)','11:00–18:00 (last book 16:00, 2 jam termasuk kolam & handuk); brioche, ciabatta, quiche, spring roll, samosa, calamari, skewer, dessert & free flow kopi/teh'],
+      ['Chef Selection at Parlour','IDR 380,000 net/pax (Publish 380,000++)','Prawn nigiri, tuna roll, karaage, nori dim sum, gyoza, bao salted egg, lychee ice tea; blackout hari raya; batal <48j 50%, <24j/No-show 100%']],
+      note:'Catatan pajak: lampiran kontrak mencantumkan rincian ++ berbeda tipis (Spa: 11% service + 10% tax; Parlour: 10% service + 11% tax), ikuti invoice resmi.'}
+    };
+    function render(){const d=D[lang];document.getElementById('tConf').textContent=d.conf;document.getElementById('title').textContent=d.title;document.getElementById('body').innerHTML=`<table><thead><tr><th>專案</th><th>費率</th><th>重點</th></tr></thead><tbody>${d.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><p style="color:#5c656d;font-size:13px;margin-top:14px;">${d.note}</p>`;}
+    function setLang(l){lang=l;document.getElementById('bZh').classList.toggle('active',l==='zh');document.getElementById('bId').classList.toggle('active',l==='id');render();}
+    render();
+  </script>
+</body>
+</html>
