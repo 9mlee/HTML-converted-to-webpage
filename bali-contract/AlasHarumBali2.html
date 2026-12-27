@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A01 Alas Harum Bali — Tickets, Swings &amp; Add-ons 2027 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --card: #ffffff;
+      --ink: #1f2924;
+      --muted: #5c6862;
+      --line: #dce3de;
+      --accent: #2c5e4f;
+      --accent-soft: #eaf2ef;
+      --warn-bg: #fff8eb;
+      --warn-line: #f0c97a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.confidential {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button, a.nav-link {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fafcfb;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 15.5px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #fafcfb;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">A01_Alas_Harum_Cretya</span>
+          <span class="tag">2027/01/01 – 2027/12/31</span>
+          <span class="tag" id="tagScope">門票、鞦韆與設施</span>
+          <span class="tag confidential" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Alas Harum Bali — 門票、鞦韆設施、婚紗與加購（2027）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <a class="nav-link" href="./alas-harum-fb-2027.html" id="navFb">切換餐食與自助餐頁</a>
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="confBanner"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    const I18N = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagScope: '門票、鞦韆與設施',
+        tagConf: '內部／B2B 機密',
+        navFb: '切換餐食與自助餐頁',
+        title: 'Alas Harum Bali — 門票、鞦韆設施、婚紗與加購（2027）',
+        meta: 'Jl. Raya Tegallalang, Gianyar, Bali · Local DMC Contract (PT Great Bali Tour · Market: Taiwan) · IDR 含稅與服務費、無額外佣金',
+        banner: '⚠️ 機密提醒：本合約費率屬內部／B2B 簽約價，未經 Alas Harum Bali 書面同意禁止公開上網或對外散佈。',
+        kpis: [
+          ['入園門票 Journey', 'Agen IDR 50k（Publish 100k）'],
+          ['單人設施套票', 'IDR 175k – 200k（含門票）'],
+          ['雙人／床式／Pass', 'IDR 235k – 375k'],
+          ['付款與取消門檻', '訂金 50% · 尾款與取消皆為前 3 天']
+        ],
+        h2Tickets: 'A. 門票與設施套票（含 Alas Harum Journey）',
+        headTickets: ['代碼 / 項目', '合約價 (IDR)', 'Publish (IDR)', '規則與限制摘要'],
+        rowsTickets: [
+          ['A04 · Alas Harum Journey', '50,000', '100,000', '入園手環含保險、Luwak 咖啡導覽、商店／4 間餐飲區、梯田與 12 處拍照點'],
+          ['A05 · Single Angel Swing Package', '175,000', '—', '1x Journey + 單人鞦韆／人；體重 35–150 kg'],
+          ['A05 · Super Extreme Swing Package', '200,000', '—', '1x Journey + 極限鞦韆／人；體重 35–150 kg'],
+          ['A05 · Flying Fox Package (Zip Line)', '175,000', '—', '1x Journey + 單人飛索／人；體重 35–90 kg'],
+          ['A05 · Single Sky Bike Package', '175,000', '—', '1x Journey + 單人空中腳踏車／人；身高 165 cm 起、體重上限 80 kg'],
+          ['A06 · Couple Face to Face Swing', '235,000', '—', '2x Journey + 面對面雙人鞦韆／組；總重上限 150 kg'],
+          ['A06 · Couple Swing Package', '250,000', '—', '2x Journey + 雙人鞦韆／組；總重上限 250 kg'],
+          ['A06 · Couple Sky Bike Package', '250,000', '—', '2x Journey + 雙人空中腳踏車／組；身高 150 cm 起、總重上限 140 kg'],
+          ['A06 · Couple Flying Fox Package', '275,000', '—', '2x Journey + 雙人飛索／組；身高 150 cm 起、總重上限 110 kg'],
+          ['A06 · Tandem Flying Fox Package', '275,000', '—', '2x Journey + 親子雙人飛索（1 大 + 1 童 7 歲以上）；身高 150 cm 起、總重 100 kg'],
+          ['A06 · Bed Swing Package', '375,000', '—', '2x Journey + 床式鞦韆（2 人起、最多 4 人，3–4 人需另補門票）；總重 350 kg、5 歲以上需家長陪同'],
+          ['A07 · Adventure Pass', '375,000', '—', '1x Journey + 3 項設施（Super Extreme Swing + Single Sky Bike + Single Flying Fox）／人']
+        ],
+        h2BundleAdd: 'B. 餐食搭設施、婚紗、團建與加購項目',
+        headBundleAdd: ['代碼 / 項目', '合約價 (IDR)', 'Publish (IDR)', '說明與門檻'],
+        rowsBundleAdd: [
+          ['A01/A05 · Bundling Indian Meals 1 + Activity', '330,000', '—', '每人；含 Journey + 印式餐 1 + 1 項設施（Single Angel Swing / Sky Bike / Flying Fox）'],
+          ['A09 · Pre-Wedding Package', '1,200,000', '1,999,000', '最多 6 人 Journey + 1x Couple Swing + 1x Bed Swing + 3 Set Combination（不含 Swing 與 Cretya Ubud 區空拍）'],
+          ['A10 · Kopi Luwak', '75,000', '118,000', '每杯'],
+          ['A10 · Set Combination', '75,000', '—', '14 小杯（9 茶 + 5 咖啡），上限 50 套'],
+          ['A10 · Long Dress', '100,000', '235,000', '每人；玩完鞦韆後最長穿 1 小時'],
+          ['A10 · Photo Package', '100,000', '294,000', '僅限鞦韆區；20 張未修圖照片 + 1 支未剪輯影片（雙人按點位、單人按人）'],
+          ['A10 · Camera 360', '100,000', '294,000', '限 Sky Bike 與 Flying Fox；1 支 RAW/原檔 + 1 支剪輯檔'],
+          ['A10 · Team Building', '100,000', '—', '最低 20 人；Outdoor Deck（Ganesha 雕像前），含主持人、道具、獎品與暢飲水']
+        ],
+        h2Rules: 'C. 票務、付款、巴士與取消重點',
+        rules: [
+          '票券與兒童：Journey 為手環核銷（單次進出）；3 歲以上正常門票，5 歲以上才享保險；7 歲以下搭設施需大人陪同；孕婦與心臟／先天性疾病者禁玩。',
+          '付款與 FOC：訂金 50%，尾款最晚出發前 3 天付清；每滿 20 付費 pax 送 1 FOC、每滿 10 pax 送 1 TL 門票。',
+          '取消與減人：最晚出發前 3 天可取消或減 pax，逾期扣款；Journey 門票不可退；入園後加購按現場 Publish 價。',
+          '大巴接駁與收款：大廳僅限 35 席以下單輛巴士上下客；40 席以上須停南側停車場搭接駁。匯款帳號：BNI IDR 4242426160（PT. ALAS HARUM MULIA）。'
+        ],
+        footer: '資料來源：ALAS HARUM - PT GREAT BALI TOUR - LOCAL DMC 2027_2（效期 2027/01/01–2027/12/31；餐食與自助餐請見 FB 頁）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagScope: 'Tiket, Swing & Wahana',
+        tagConf: 'Rahasia Internal / B2B',
+        navFb: 'Ke Halaman F&B & Buffet',
+        title: 'Alas Harum Bali — Tiket, Wahana Swing, Pre-Wedding & Add-on (2027)',
+        meta: 'Jl. Raya Tegallalang, Gianyar, Bali · Kontrak Lokal DMC (PT Great Bali Tour · Market: Taiwan) · IDR Termasuk Pajak & Service, Tanpa Komisi Tambahan',
+        banner: '⚠️ Ketentuan Kerahasiaan: Tarif bersifat rahasia; dilarang dipublikasikan atau disebarluaskan tanpa izin tertulis manajemen Alas Harum Bali.',
+        kpis: [
+          ['Tiket Journey', 'Agen IDR 50k (Publish 100k)'],
+          ['Paket Wahana Single', 'IDR 175k – 200k (incl. Journey)'],
+          ['Couple / Bed / Pass', 'IDR 235k – 375k'],
+          ['Bayar & Batal', 'DP 50% · Pelunasan & batal H-3']
+        ],
+        h2Tickets: 'A. Tiket Masuk & Paket Wahana (Termasuk Alas Harum Journey)',
+        headTickets: ['Kode / Paket', 'Harga Agen (IDR)', 'Publish (IDR)', 'Syarat & Batasan'],
+        rowsTickets: [
+          ['A04 · Alas Harum Journey', '50,000', '100,000', 'Wristband + asuransi, coffee tour Luwak, akses shop/4 resto/cafe, rice terrace & 12 spot foto'],
+          ['A05 · Single Angel Swing Package', '175,000', '—', '1x Journey + Single Angel Swing/pax; berat 35–150 kg'],
+          ['A05 · Super Extreme Swing Package', '200,000', '—', '1x Journey + Super Extreme Swing/pax; berat 35–150 kg'],
+          ['A05 · Flying Fox Package (Zip Line)', '175,000', '—', '1x Journey + Single Flying Fox/pax; berat 35–90 kg'],
+          ['A05 · Single Sky Bike Package', '175,000', '—', '1x Journey + Single Sky Bike/pax; tinggi min. 165 cm, maks. 80 kg'],
+          ['A06 · Couple Face to Face Swing', '235,000', '—', '2x Journey + Couple Face to Face Swing; total maks. 150 kg'],
+          ['A06 · Couple Swing Package', '250,000', '—', '2x Journey + Couple Swing; total maks. 250 kg'],
+          ['A06 · Couple Sky Bike Package', '250,000', '—', '2x Journey + Couple Sky Bike; tinggi min. 150 cm, total maks. 140 kg'],
+          ['A06 · Couple Flying Fox Package', '275,000', '—', '2x Journey + Couple Flying Fox; tinggi min. 150 cm, total maks. 110 kg'],
+          ['A06 · Tandem Flying Fox Package', '275,000', '—', '2x Journey + Tandem (1 dewasa + 1 anak min. 7 thn); tinggi min. 150 cm, maks. 100 kg'],
+          ['A06 · Bed Swing Package', '375,000', '—', '2x Journey + Bed Swing (2–4 pax, 3–4 pax wajib tiket masuk tambahan); maks. 350 kg, anak min. 5 thn didampingi'],
+          ['A07 · Adventure Pass', '375,000', '—', '1x Journey + 3 Aktivitas (Super Extreme Swing + Single Sky Bike + Single Flying Fox)/pax']
+        ],
+        h2BundleAdd: 'B. Bundling, Pre-Wedding, Team Building & Additional',
+        headBundleAdd: ['Kode / Item', 'Harga Agen (IDR)', 'Publish (IDR)', 'Keterangan & Minimum'],
+        rowsBundleAdd: [
+          ['A01/A05 · Bundling Indian Meals 1 + Activity', '330,000', '—', 'Per pax; Journey + Indian Meals 1 + 1 wahana (Single Angel Swing / Sky Bike / Flying Fox)'],
+          ['A09 · Pre-Wedding Package', '1,200,000', '1,999,000', 'Journey maks. 6 pax + 1x Couple Swing + 1x Bed Swing + 3 Set Combination (drone dilarang di area swing & Cretya Ubud)'],
+          ['A10 · Kopi Luwak', '75,000', '118,000', 'Per cangkir'],
+          ['A10 · Set Combination', '75,000', '—', '14 minicup (9 teh + 5 kopi), maks. 50 set'],
+          ['A10 · Long Dress', '100,000', '235,000', 'Per pax; maks. pemakaian 1 jam setelah swing'],
+          ['A10 · Photo Package', '100,000', '294,000', 'Khusus swing; 20 foto soft file & 1 video (tanpa edit)'],
+          ['A10 · Camera 360', '100,000', '294,000', 'Sky Bike & Flying Fox; 1 file RAW/original + 1 file edit'],
+          ['A10 · Team Building', '100,000', '—', 'Min. 20 pax; Outdoor Deck depan Patung Ganesha, termasuk Master of Games, alat, hadiah & air free flow']
+        ],
+        h2Rules: 'C. Ketentuan Tiket, Pembayaran, Bus & Pembatalan',
+        rules: [
+          'Tiket & anak: wristband single entry; anak ≥3 thn tiket normal, asuransi berlaku usia ≥5 thn; <7 thn wajib didampingi; ibu hamil & kondisi jantung/kongenital dilarang.',
+          'Pembayaran & FOC: DP 50%, pelunasan maks. H-3; FOC 1/20 pax berbayar & 1 tiket TL/10 pax.',
+          'Pembatalan & pax: H-3; tiket Journey non-refundable; penambahan setelah check-in mengikuti harga publish.',
+          'Akses bus & transfer: lobi maks. 1 bus ≤35 kursi; ≥40 kursi parkir selatan + shuttle. Rekening: BNI IDR 4242426160 (PT. ALAS HARUM MULIA).'
+        ],
+        footer: 'Sumber: ALAS HARUM - PT GREAT BALI TOUR - LOCAL DMC 2027_2 (01 Jan – 31 Des 2027; lihat halaman F&B untuk paket makan & buffet).'
+      }
+    };
+
+    function render() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagScope').textContent = d.tagScope;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('navFb').textContent = d.navFb;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('confBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      const kpiHtml = `<div class="kpi-grid">${
+        d.kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join('')
+      }</div>`;
+
+      const makeTable = (title, heads, rows) => `
+        <h2>${title}</h2>
+        <table>
+          <thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+
+      const rulesHtml = `
+        <h2>${d.h2Rules}</h2>
+        <div class="policy-box"><ul>${d.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+
+      document.getElementById('content').innerHTML =
+        kpiHtml +
+        makeTable(d.h2Tickets, d.headTickets, d.rowsTickets) +
+        makeTable(d.h2BundleAdd, d.headBundleAdd, d.rowsBundleAdd) +
+        rulesHtml;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
