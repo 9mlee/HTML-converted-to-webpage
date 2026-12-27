@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P06 Veranda Mixed Buffet Dinner — Viewer</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --card: #ffffff;
+      --ink: #24211e;
+      --muted: #665e56;
+      --line: #e4ddd2;
+      --accent: #5c4328;
+      --accent-soft: #f3ede3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fcfbf9;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 16px; font-weight: 700; margin-top: 4px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">P06_AlamKulKul_Veranda</span>
+          <span class="tag">2027 – 2028</span>
+          <span class="tag" id="tagType">Mixed Buffet Dinner</span>
+        </div>
+        <h1 id="pageTitle">Veranda 餐廳酒吧 — 混合自助晚餐菜單（文字表格版）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    const I18N = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        title: 'Veranda 餐廳酒吧 — 混合自助晚餐菜單（文字表格版）',
+        tagType: '混合自助晚餐',
+        meta: 'AlamKulKul Boutique Resort · Jl. Pantai Legian Kuta, Legian, Bali · Tel: (62-361) 752520 · Fax: (62-361) 752519',
+        kpis: [
+          ['餐區主題', '混合自助晚餐（共 6 大區）'],
+          ['現烤亮點', 'Live BBQ Grill & Carving'],
+          ['合約效期標示', '2027 – 2028（PDF 未列單價）'],
+          ['核對提醒', '請與主合約／報價表對照稅制']
+        ],
+        h2Menu: 'A. 自助晚餐菜色明細表',
+        headMenu: ['餐區分類', '菜色項目', '說明 / 備註'],
+        rowsMenu: [
+          ['湯品 / Soup', 'Wild Mushroom Velouté（野菇濃湯）', '附松露油、香草麵包丁、新鮮香草'],
+          ['冷盤前菜 / Cold Appetizers', 'Marinated olives & pickles（醃漬橄欖與酸菜）', '—'],
+          ['冷盤前菜 / Cold Appetizers', 'Smoked salmon with lemon & capers（檸檬酸豆煙燻鮭魚）', '—'],
+          ['冷盤前菜 / Cold Appetizers', 'Prawn cocktail, Assorted cold cuts（鮮蝦雞尾酒杯、綜合冷肉盤）', '—'],
+          ['冷盤前菜 / Cold Appetizers', 'International cheese selection（國際起司拼盤）', '—'],
+          ['沙拉 / Salads', 'Classic Caesar salad（經典凱撒沙拉）', '醬料：千島醬、凱撒醬、蜂蜜醬、義式醬'],
+          ['沙拉 / Salads', 'Greek salad, mixed garden salad（希臘沙拉、綜合田園沙拉）', '—'],
+          ['沙拉 / Salads', 'Caprese salad, Smoked chicken salad（卡布里沙拉、煙燻雞肉沙拉）', '—'],
+          ['沙拉 / Salads', 'Thai seafood salad, Vietnams papaya salad（泰式海鮮沙拉、越式木瓜沙拉）', '原檔拼字為 Vietnams'],
+          ['主菜 / Main Dishes', 'Steamed Jasmine Rice（茉莉香米飯）', '—'],
+          ['主菜 / Main Dishes', 'Beef Tenderloin with Black Pepper Jus（黑胡椒醬汁牛菲力）', '—'],
+          ['主菜 / Main Dishes', 'Grilled Seabass with Lemon Butter（檸檬奶油烤海鱸魚）', '—'],
+          ['主菜 / Main Dishes', 'Stir-fried prawns with garlic（蒜香炒蝦）', '—'],
+          ['主菜 / Main Dishes', 'Nurnberger pork with caramelized onion（焦糖洋蔥紐倫堡香腸）', '—'],
+          ['主菜 / Main Dishes', 'Pork Belly with honey soy glaze（蜜汁醬油五花肉）', '—'],
+          ['主菜 / Main Dishes', 'Herb Roasted Chicken, Chicken Teriyaki（香草烤雞、照燒雞肉）', '—'],
+          ['主菜 / Main Dishes', 'Bok choy with oyster sauce（蠔油青江菜）', '—'],
+          ['主菜 / Main Dishes', 'Vegetable chow Mein（時蔬炒麵）', '—'],
+          ['現烤與切肉檯 / Live BBQ Grill & Carving', 'Pork ribs, pork chops（豬肋排、豬排）', '—'],
+          ['現烤與切肉檯 / Live BBQ Grill & Carving', 'chicken wings, lamb chops, corn cob（雞翅、羊排、玉米）', '—'],
+          ['現烤與切肉檯 / Live BBQ Grill & Carving', 'roasted beef, prawns, squid（爐烤牛肉、蝦、魷魚）', '—'],
+          ['現烤與切肉檯 / Live BBQ Grill & Carving', 'fish fillets, mixed skewer（魚排、綜合串燒）', '附印尼與西式沾醬（原檔 verity）'],
+          ['甜點與水果 / Sweet Dessert', 'Espresso Cream Brule（義式濃縮焦糖布蕾）', '—'],
+          ['甜點與水果 / Sweet Dessert', 'New York Cheesecake, Chocolate Brownies（紐約起司蛋糕、巧克力布朗尼）', '—'],
+          ['甜點與水果 / Sweet Dessert', 'Salted Caramel, Mango Sticky Rice, Chocolate Mousse（海鹽焦糖、芒果糯米飯、巧克力慕斯）', '—'],
+          ['甜點與水果 / Sweet Dessert', 'Assorted French Pastries, Chocolate & Vanilla Sauce（法式糕點拼盤、巧克力與香草醬）', '—'],
+          ['甜點與水果 / Sweet Dessert', 'Classic Tiramisu, Crème Brulé（經典提拉米蘇、焦糖布丁）', '—'],
+          ['甜點與水果 / Sweet Dessert', 'Fresh Tropical Fruits（新鮮熱帶水果）', '—']
+        ],
+        h2Notes: 'B. 內勤查核備註',
+        notes: [
+          '此份 PDF 為單頁菜單，未包含價格、稅制（NET / ++）與最小成團人數，報價時需搭配主合約或試算表確認。',
+          '原檔文字有兩處拼字瑕疵（Vietnams papaya salad、verity assorted Indonesian & Western condiment sauce），已於網頁保留原意供對照。'
+        ],
+        footerNote: '來源檔案：00. MENU BUFFET DINNER 2027 - 2028.pdf（AlamKulKul Boutique Resort · Veranda Restaurant & Bar）'
+      },
+      id: {
+        htmlLang: 'id',
+        title: 'Veranda Restaurant & Bar — Menu Mixed Buffet Dinner (Teks & Tabel)',
+        tagType: 'Mixed Buffet Dinner',
+        meta: 'AlamKulKul Boutique Resort · Jl. Pantai Legian Kuta, Legian, Bali · Tel: (62-361) 752520 · Fax: (62-361) 752519',
+        kpis: [
+          ['Kategori Menu', 'Mixed Buffet Dinner (6 Bagian)'],
+          ['Stasiun Utama', 'Live BBQ Grill & Carving'],
+          ['Periode Label', '2027 – 2028 (Harga tidak tercantum)'],
+          ['Catatan Cek', 'Cocokkan dengan kontrak utama & pajak']
+        ],
+        h2Menu: 'A. Rincian Menu Buffet Dinner',
+        headMenu: ['Bagian', 'Item Menu', 'Catatan'],
+        rowsMenu: [
+          ['Soup', 'Wild Mushroom Velouté', 'Truffle oil, herb croutons, fresh herbs'],
+          ['Cold Appetizers', 'Marinated olives & pickles', '—'],
+          ['Cold Appetizers', 'Smoked salmon with lemon & capers', '—'],
+          ['Cold Appetizers', 'Prawn cocktail, Assorted cold cuts', '—'],
+          ['Cold Appetizers', 'International cheese selection', '—'],
+          ['Salads', 'Classic Caesar salad', 'Saus: thousand island, Caesar, honey, Italian'],
+          ['Salads', 'Greek salad, mixed garden salad', '—'],
+          ['Salads', 'Caprese salad, Smoked chicken salad', '—'],
+          ['Salads', 'Thai seafood salad, Vietnams papaya salad', 'Ejaan asli PDF: Vietnams'],
+          ['Main Dishes', 'Steamed Jasmine Rice', '—'],
+          ['Main Dishes', 'Beef Tenderloin with Black Pepper Jus', '—'],
+          ['Main Dishes', 'Grilled Seabass with Lemon Butter', '—'],
+          ['Main Dishes', 'Stir-fried prawns with garlic', '—'],
+          ['Main Dishes', 'Nurnberger pork with caramelized onion', '—'],
+          ['Main Dishes', 'Pork Belly with honey soy glaze', '—'],
+          ['Main Dishes', 'Herb Roasted Chicken, Chicken Teriyaki', '—'],
+          ['Main Dishes', 'Bok choy with oyster sauce', '—'],
+          ['Main Dishes', 'Vegetable chow Mein', '—'],
+          ['Live BBQ Grill & Carving', 'Pork ribs, pork chops', '—'],
+          ['Live BBQ Grill & Carving', 'chicken wings, lamb chops, corn cob', '—'],
+          ['Live BBQ Grill & Carving', 'roasted beef, prawns, squid', '—'],
+          ['Live BBQ Grill & Carving', 'fish fillets, mixed skewer', 'Saus Indonesia & Barat (asli: verity)'],
+          ['Sweet Dessert', 'Espresso Cream Brule', '—'],
+          ['Sweet Dessert', 'New York Cheesecake, Chocolate Brownies', '—'],
+          ['Sweet Dessert', 'Salted Caramel, Mango Sticky Rice, Chocolate Mousse', '—'],
+          ['Sweet Dessert', 'Assorted French Pastries, Chocolate & Vanilla Sauce', '—'],
+          ['Sweet Dessert', 'Classic Tiramisu, Crème Brulé', '—'],
+          ['Sweet Dessert', 'Fresh Tropical Fruits', '—']
+        ],
+        h2Notes: 'B. Catatan Verifikasi Internal',
+        notes: [
+          'PDF ini hanya memuat daftar menu 1 halaman tanpa harga, status pajak (NET/++), atau minimum pax.',
+          'Terdapat kesalahan ketik pada naskah asli (Vietnams papaya salad, verity) dan dicatat untuk referensi.'
+        ],
+        footerNote: 'Sumber: 00. MENU BUFFET DINNER 2027 - 2028.pdf (AlamKulKul Boutique Resort · Veranda Restaurant & Bar)'
+      }
+    };
+
+    function render() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('tagType').textContent = d.tagType;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('footerNote').textContent = d.footerNote;
+
+      const kpiHtml = `<div class="kpi-grid">${
+        d.kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`).join('')
+      }</div>`;
+
+      const tableHtml = `<h2>${d.h2Menu}</h2><table><thead><tr>${
+        d.headMenu.map(h => `<th>${h}</th>`).join('')
+      }</tr></thead><tbody>${
+        d.rowsMenu.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')
+      }</tbody></table>`;
+
+      const noteHtml = `<h2>${d.h2Notes}</h2><div class="policy-box"><ul>${
+        d.notes.map(n => `<li>${n}</li>`).join('')
+      }</ul></div>`;
+
+      document.getElementById('content').innerHTML = kpiHtml + tableHtml + noteHtml;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('langId').classList.toggle('active', lang === 'id');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
