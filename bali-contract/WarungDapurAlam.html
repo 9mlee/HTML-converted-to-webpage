@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D01 Warung Dapur Alam — Contract Rates 2027 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #222522;
+      --muted: #5d645e;
+      --line: #dfe3dc;
+      --accent: #3b5e47;
+      --accent-soft: #eaf1ec;
+      --warn-bg: #fff8eb;
+      --warn-line: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.conf { background: #fee2e2; color: #991b1b; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .num { text-align: right; white-space: nowrap; }
+    .policy-box {
+      background: #fafbf9;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">D01_Warung_Dapur_Alam</span>
+          <span class="tag">2027/01/01 – 2027/12/31</span>
+          <span class="tag" id="tagMarket">China / Taiwan Market</span>
+          <span class="tag conf" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Warung Dapur Alam — 2027 合約價目與菜單總覽</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="warnBanner"></div>
+    <div class="filters" id="filterBar"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentSec = 'ALL';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagMarket: 'China / Taiwan Market',
+        tagConf: '內部／B2B 機密',
+        title: 'Warung Dapur Alam — 2027 合約價目與菜單總覽',
+        meta: 'Jl. By Pass Ngurah Rai No. 72, Sanur · Tel: 085 779 199 048 · warungdapuralam@gmail.com · 含 15% 稅與服務費',
+        banner: '⚠️ 核對與機密提醒：合約標示為暫定效期（temporary）且需簽章回傳生效；費率屬機密，未搭配機票等服務不得公開宣傳。另 ½ Crispy Duck 合約價 110,000，內頁描述見 1½ 字樣，訂位請雙向確認。',
+        filters: [
+          ['ALL', '全部顯示'],
+          ['RATES', '合約價目表'],
+          ['MENUS', '桌菜與套餐明細'],
+          ['TERMS', '付款、取消與匯款']
+        ],
+        hRates: 'A. 2027 合約價目表（IDR，含 15% 稅與服務費）',
+        rateHeads: ['方案名稱', '合約價 (IDR)', '對應分頁代碼'],
+        rateRows: [
+          ['CHINESE FOOD 8+1 (GIT)', '100,000', 'D01'],
+          ['CHINESE FOOD 5+1 (FIT)', '110,000', 'D02'],
+          ['PORK RIBS SET MENU 300 Gr', '130,000', 'D03'],
+          ['INDONESIAN FOOD (NASI TAMAS)', '110,000', 'D03 / 印尼餐'],
+          ['INDONESIAN FOOD', '100,000', 'D03 / 印尼餐'],
+          ['CRISPY DUCK SET MENU', '80,000', 'D03'],
+          ['½ CRISPY DUCK SET MENU', '110,000', 'D03（待核對內頁 1½ 描述）']
+        ],
+        hMenus: 'B. 菜單內容明細',
+        menuHeads: ['套餐／桌菜', '包含菜色摘要'],
+        menuRows: [
+          ['Chinese Food GIT (A) 8+1 (8-Up)', '番茄蛋湯、白飯、糖醋魚、鹹蛋蝦、奶油炸雞、豆豉四季豆、蒜炒芥菜、什錦炒菜、川味茄子、炒蛋、冰茶、新鮮水果'],
+          ['Chinese Food GIT (B) 8+1 (8-Up)', '川味蘑菇雞、白飯、炸花枝、醬油炸雞、蒜香蒸魚、辣炒芥菜、甜辣米粉、娃娃菜、炒蛋、調味豆腐、冰茶、新鮮水果'],
+          ['Chinese Food (A) FIT 5+1 (1–7 pax)', '玉米濃湯、白飯、糖醋魚、醬油炸雞、炒蛋、川味茄子、炒芥菜、冰茶、新鮮水果'],
+          ['Chinese Food (B) FIT 5+1 (1–7 pax)', '川味蘑菇雞、白飯、奶油炸雞、糖醋魚、娃娃菜、鹹魚炒豆芽、炒蛋、冰茶、新鮮水果'],
+          ['Pork Ribs Set Menu', '豬肋排、薯條或飯、沙拉、2 種參峇醬、冰茶、新鮮水果'],
+          ['Crispy Duck (¼ / 內頁描述)', '脆皮鴨、白飯、炸豆腐、時蔬搭峇里辣醬、新鮮水果、冰茶或冰水'],
+          ['Indonesian Food (Nasi Campur)', '白飯、雞肉沙嗲捲、炸皮、手撕雞、蒜辣魚、川味茄子、涼拌菜、水果、冰茶'],
+          ['Indonesian Food (Nasi Tamas)', '單人峇里 Rijsttafel：白飯、峇里生辣雞絲、魚沙嗲、雞沙嗲、巴拉多蛋、甜炸天貝、時蔬、參峇與花生、冰茶或冰水、水果']
+        ],
+        hTerms: 'C. 營業時間、訂位、付款與匯款帳戶',
+        terms: [
+          '營業時間與訂位：每日 10:00–21:00；需提前 1 天預約；自助餐適用最低 30 人。',
+          '兒童政策：未滿 3 歲免費、3–7 歲享原價 5 折、8 歲以上成人計費。',
+          '付款與取消：活動前 14 天付 50% 訂金、前 3 天付清尾款；緊急取消需前 7 天通知可轉浮動押金。',
+          '匯款帳戶：Bank Central Asia（BCA）· 611 541 3965（戶名：Desak Manik Utari）。'
+        ],
+        footer: '來源檔案：WARUNG DAPUR ALAM 2027.pdf（01 Jan – 31 Dec 2027）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagMarket: 'China / Taiwan Market',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Warung Dapur Alam — Daftar Tarif & Menu Kontrak 2027',
+        meta: 'Jl. By Pass Ngurah Rai No. 72, Sanur · Tel: 085 779 199 048 · warungdapuralam@gmail.com · Termasuk 15% pajak & service',
+        banner: '⚠️ Catatan: Masa berlaku sementara (temporary) & wajib tanda tangan/stempel resmi; tarif rahasia. Periksa deskripsi ½ vs 1½ Crispy Duck saat reservasi.',
+        filters: [
+          ['ALL', 'Semua'],
+          ['RATES', 'Tarif Kontrak'],
+          ['MENUS', 'Rincian Menu'],
+          ['TERMS', 'Ketentuan & Rekening']
+        ],
+        hRates: 'A. Tarif Kontrak 2027 (IDR, Termasuk 15% Pajak & Service)',
+        rateHeads: ['Paket', 'Contract Rate (IDR)', 'Kode Sheet'],
+        rateRows: [
+          ['CHINESE FOOD 8+1 (GIT)', '100,000', 'D01'],
+          ['CHINESE FOOD 5+1 (FIT)', '110,000', 'D02'],
+          ['PORK RIBS SET MENU 300 Gr', '130,000', 'D03'],
+          ['INDONESIAN FOOD (NASI TAMAS)', '110,000', 'D03'],
+          ['INDONESIAN FOOD', '100,000', 'D03'],
+          ['CRISPY DUCK SET MENU', '80,000', 'D03'],
+          ['½ CRISPY DUCK SET MENU', '110,000', 'D03 (cek catatan 1½)']
+        ],
+        hMenus: 'B. Ringkasan Menu',
+        menuHeads: ['Paket', 'Isi Menu'],
+        menuRows: [
+          ['Chinese Food GIT (A) 8+1', 'Sup tomat telur, nasi putih, ikan asam manis, udang telur asin, ayam mentega, tumis tempe kacang panjang, capcay, terong Sichuan, telur orak-arik, es teh, buah'],
+          ['Chinese Food GIT (B) 8+1', 'Sichuan chicken mushrooms, cumi goreng tepung, ayam goreng kecap, ikan steam bawang putih, bihun pedas manis, baby pokcoy, tahu bumbu, es teh, buah'],
+          ['Chinese Food (A) FIT 5+1', 'Sweet corn soup, nasi putih, ikan asam manis, ayam goreng kecap, telur orak-arik, terong Sichuan, tumis sawi, es teh, buah'],
+          ['Chinese Food (B) FIT 5+1', 'Sichuan chicken mushrooms, butter fried chicken, ikan asam manis, baby pokcoy, taoge ikan asin, telur orak-arik, es teh, buah'],
+          ['Pork Ribs Set Menu', 'Pork ribs, kentang goreng/nasi, salad, 2 sambal, es teh, buah'],
+          ['Crispy Duck', 'Bebek krispi, nasi, tahu goreng, sayur & sambal Bali, buah, es teh/air es'],
+          ['Indonesian Food (Nasi Campur)', 'Nasi putih, sate lilit ayam, kulit ayam, ayam sisit, ikan sambal bawang, terong, sayur urab, buah, es teh'],
+          ['Indonesian Food (Nasi Tamas)', 'Single Balinese Rijsttafel: nasi, ayam suwir sambal matah, sate ikan & ayam, telur balado, tempe manis, sayur, sambal & kacang, es teh/air es, buah']
+        ],
+        hTerms: 'C. Jam Buka, Reservasi, Pembayaran & Rekening',
+        terms: [
+          'Buka 10:00–21:00 setiap hari; reservasi H-1; buffet min. 30 pax.',
+          'Anak: <3 thn gratis, 3–7 thn diskon 50%, ≥8 thn dewasa.',
+          'Pembayaran & batal: DP 50% H-14, pelunasan H-3; batal darurat H-7 menjadi floating deposit.',
+          'Rekening: BCA · 611 541 3965 (a/n Desak Manik Utari).'
+        ],
+        footer: 'Sumber: WARUNG DAPUR ALAM 2027.pdf (01 Jan – 31 Des 2027).'
+      }
+    };
+
+    function renderTable(title, heads, rows, numCols = []) {
+      return `
+        <h2>${title}</h2>
+        <table>
+          <thead><tr>${heads.map((h, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('warnBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('filterBar').innerHTML = d.filters.map(([k, label]) =>
+        `<button class="${currentSec === k ? 'active' : ''}" onclick="setSec('${k}')">${label}</button>`
+      ).join('');
+
+      let html = '';
+      if (currentSec === 'ALL' || currentSec === 'RATES') html += renderTable(d.hRates, d.rateHeads, d.rateRows, [1]);
+      if (currentSec === 'ALL' || currentSec === 'MENUS') html += renderTable(d.hMenus, d.menuHeads, d.menuRows);
+      if (currentSec === 'ALL' || currentSec === 'TERMS') {
+        html += `<h2>${d.hTerms}</h2><div class="policy-box"><ul>${d.terms.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      }
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function setLang(l) { currentLang = l; document.getElementById('langZh').classList.toggle('active', l === 'zh'); document.getElementById('langId').classList.toggle('active', l === 'id'); render(); }
+    function setSec(s) { currentSec = s; render(); }
+    render();
+  </script>
+</body>
+</html>
