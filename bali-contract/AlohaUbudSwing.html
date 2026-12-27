@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A11 Aloha Ubud Swing — Active Package 1 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f3f6f2;
+      --card: #ffffff;
+      --ink: #1e2822;
+      --muted: #58665d;
+      --line: #d7e2da;
+      --accent: #2f6b4f;
+      --accent-soft: #e8f2ec;
+      --warn-bg: #fff8eb;
+      --warn-line: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.conf { background: #fee2e2; color: #991b1b; }
+    .tag.tbc { background: #fef3c7; color: #92400e; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fafcfb;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    h2 {
+      font-size: 18px;
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .policy-box {
+      background: #fafcfb;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">A11_Aloha_Ubud_Swing</span>
+          <span class="tag">park</span>
+          <span class="tag tbc" id="tagValidity">效期待確認</span>
+          <span class="tag conf" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Aloha Ubud Swing — 方案 1（Active Package 1）</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="warnBanner"></div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagValidity: '效期待確認',
+        tagConf: '內部／B2B 機密',
+        title: 'Aloha Ubud Swing — 方案 1（Active Package 1）',
+        meta: '合作對象：Great Bali Tour · 聯絡窗口：Nadya · 稅制：NET（0.0%）',
+        banner: '⚠️ 付款與核對提醒：合約價每人 IDR 200,000，現場由導遊以現金付款；目前確認信未標示合約效期與取消條款，變更請提前通知。',
+        kpis: [
+          ['合約單價', 'IDR 200,000 / 人'],
+          ['付款方式', '現場導遊現金付款'],
+          ['包含項目', '5 種鞦韆 + 3 種造景'],
+          ['試算表位置', 'park 分頁 · A11']
+        ],
+        hInc: 'A. Active Package 1 包含項目',
+        heads: ['類別', '項目名稱', '數量'],
+        rows: [
+          ['鞦韆', '雙人鞦韆（Tandem Swing）', '1 次'],
+          ['鞦韆', '天秤鞦韆（Libra Swing）', '1 次'],
+          ['鞦韆', '單人鞦韆（Single Swing）', '1 次'],
+          ['鞦韆', '極限腎上腺素鞦韆（Adrenaline Swing）', '1 次'],
+          ['鞦韆', '床型鞦韆（Bed Swing）', '1 次'],
+          ['造景', '雞窩造景（Chicken Nest）', '1 個'],
+          ['造景', '鳥巢造景（Bird Nest）', '1 個'],
+          ['造景', '愛心天鵝造景（Swan Love）', '1 個']
+        ],
+        hRules: 'B. 營運與歸檔備註',
+        rules: [
+          '入園與帶團：依確認信內容安排，若有團員、時段或人數異動，請及早聯繫 Nadya 更新。',
+          '雲端歸檔：建議在 Drive park 分頁對應的 A11 資料夾放入原信截圖，並回填至 J／K 欄。',
+          '網頁綁定：部署至 GitHub Pages 後，將網址填入 park 分頁 A11 對應列的 I 欄。'
+        ],
+        footer: '來源：Aloha Ubud Swing 確認信（Nadya 致 Great Bali Tour）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagValidity: 'Masa Berlaku TBC',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Aloha Ubud Swing — Active Package 1',
+        meta: 'Partner: Great Bali Tour · Kontak: Nadya · Pajak: NET (0.0%)',
+        banner: '⚠️ Catatan Pembayaran: Harga kontrak IDR 200.000/pax, dibayar tunai di lokasi oleh guide. Masa berlaku & kebijakan pembatalan belum tercantum.',
+        kpis: [
+          ['Harga Kontrak', 'IDR 200.000 / pax'],
+          ['Pembayaran', 'Tunai di lokasi (Guide)'],
+          ['Inklusi', '5 Swing + 3 Spot Foto'],
+          ['Referensi Sheet', 'Tab park · A11']
+        ],
+        hInc: 'A. Rincian Active Package 1',
+        heads: ['Kategori', 'Item', 'Jumlah'],
+        rows: [
+          ['Swing', 'Tandem Swing', '1x'],
+          ['Swing', 'Libra Swing', '1x'],
+          ['Swing', 'Single Swing', '1x'],
+          ['Swing', 'Adrenaline Swing', '1x'],
+          ['Swing', 'Bed Swing', '1x'],
+          ['Photo Spot', 'Chicken Nest', '1x'],
+          ['Photo Spot', 'Bird Nest', '1x'],
+          ['Photo Spot', 'Swan Love', '1x']
+        ],
+        hRules: 'B. Catatan Operasional & Arsip',
+        rules: [
+          'Perubahan jadwal atau jumlah tamu harap segera diinformasikan kepada Nadya.',
+          'Simpan tangkapan layar konfirmasi di folder Drive A11 dan tautkan ke kolom J/K.',
+          'Setelah diunggah ke GitHub Pages, masukkan URL ke kolom I baris A11 pada tab park.'
+        ],
+        footer: 'Sumber: Konfirmasi tertulis Aloha Ubud Swing (Nadya untuk Great Bali Tour).'
+      }
+    };
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagValidity').textContent = d.tagValidity;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('warnBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('kpiGrid').innerHTML = d.kpis.map(([l, v]) =>
+        `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`
+      ).join('');
+
+      document.getElementById('content').innerHTML = `
+        <h2>${d.hInc}</h2>
+        <table>
+          <thead><tr>${d.heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${d.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+        <h2>${d.hRules}</h2>
+        <div class="policy-box"><ul>${d.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+    }
+
+    function setLang(l) {
+      currentLang = l;
+      document.getElementById('langZh').classList.toggle('active', l === 'zh');
+      document.getElementById('langId').classList.toggle('active', l === 'id');
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
