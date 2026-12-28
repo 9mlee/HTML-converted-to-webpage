@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Light Exclusive Villas & Spa — 合約資訊總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-6 px-4 sm:py-10 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. 頁首區塊 -->
+    <header class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">CONTRACT RATE AGREEMENT</span>
+            <span id="badge-validity" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line"></span>
+            <span id="badge-tax" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p class="text-sm text-muted leading-relaxed">
+            Jl. Pangkung Sari No. 11, Seminyak, Kuta, Badung, Bali 80361 · Tel: +62-361 8499577 · WA: +62 857 9200 9902 ·
+            <a href="mailto:sales@thelightvillas.com" class="underline decoration-line hover:text-accent">sales@thelightvillas.com</a> ·
+            <a href="https://drive.google.com/drive/folders/1BF2GBcFrQVxdgUB6w-g46n-dNpzJalJe" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">Property Photos</a>
+          </p>
+        </div>
+
+        <!-- 語言切換按鈕 -->
+        <div class="inline-flex rounded-xl bg-bg p-1 border border-line self-start shrink-0" role="group" aria-label="Language Switcher">
+          <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200">
+            中文
+          </button>
+          <button id="btn-id" type="button" onclick="setLang('id')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200">
+            Indonesia
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 稽核與警示卡片 -->
+    <section class="bg-amber-50 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <ul id="audit-list" class="text-xs sm:text-sm text-amber-900 space-y-1 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI 指標卡片 -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. 分頁導覽 -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm" role="tablist">
+      <button id="tab-rates" type="button" role="tab" onclick="setTab('rates')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-rooms" type="button" role="tab" onclick="setTab('rooms')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-policies" type="button" role="tab" onclick="setTab('policies')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: Rates & Seasonality -->
+    <main id="panel-rates" class="space-y-6">
+      <!-- ROH Rate Table -->
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line bg-accent text-white">
+          <span id="roh-badge" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+          <h2 id="roh-title" class="text-xl sm:text-2xl font-bold mt-1"></h2>
+          <p id="roh-sub" class="text-sm text-white/85 mt-1"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-roh-item" class="py-3.5 px-6 font-semibold"></th>
+                <th class="py-3.5 px-4 font-semibold text-right">Low Season</th>
+                <th class="py-3.5 px-4 font-semibold text-right">High Season</th>
+                <th class="py-3.5 px-6 font-semibold text-right">Peak Season</th>
+              </tr>
+            </thead>
+            <tbody id="roh-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FIT Rate Table -->
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line">
+          <h2 id="fit-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="fit-sub" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-fit-room" class="py-3.5 px-6 font-semibold"></th>
+                <th class="py-3.5 px-4 font-semibold text-right">Low Season</th>
+                <th class="py-3.5 px-4 font-semibold text-right">High Season</th>
+                <th class="py-3.5 px-6 font-semibold text-right">Peak Season</th>
+              </tr>
+            </thead>
+            <tbody id="fit-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2 Nights Package -->
+      <section class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <h2 id="pkg-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="pkg-sub" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="border border-line rounded-2xl p-5 bg-policy space-y-4">
+          <h3 id="pkg-room-name" class="font-bold text-ink text-base sm:text-lg"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="bg-card border border-line rounded-xl p-3">
+              <p class="text-xs text-muted">Low Season</p>
+              <p class="text-base font-bold text-ink tabular-nums mt-0.5">IDR 4,335,000</p>
+            </div>
+            <div class="bg-card border border-line rounded-xl p-3">
+              <p class="text-xs text-muted">High Season</p>
+              <p class="text-base font-bold text-ink tabular-nums mt-0.5">IDR 4,735,000</p>
+            </div>
+            <div class="bg-card border border-line rounded-xl p-3">
+              <p class="text-xs text-muted">Peak Season</p>
+              <p class="text-base font-bold text-accent tabular-nums mt-0.5">IDR 5,535,000</p>
+            </div>
+          </div>
+          <ul id="pkg-perks" class="text-xs sm:text-sm text-ink/90 space-y-1.5 list-disc pl-5"></ul>
+        </div>
+      </section>
+
+      <!-- Seasonality -->
+      <section class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 id="season-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+        <div id="season-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Tab 2: Rooms & Add-ons -->
+    <section id="panel-rooms" class="space-y-6 hidden">
+      <div class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line space-y-2">
+          <h2 id="spec-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="spec-warning" class="text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-spec-room" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-spec-units" class="py-3.5 px-4 font-semibold text-center"></th>
+                <th id="th-spec-bed" class="py-3.5 px-4 font-semibold"></th>
+                <th id="th-spec-size" class="py-3.5 px-4 font-semibold text-center"></th>
+                <th id="th-spec-cap" class="py-3.5 px-6 font-semibold text-center"></th>
+              </tr>
+            </thead>
+            <tbody id="spec-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="meals-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <div id="meals-list" class="divide-y divide-line/70 text-sm"></div>
+        </div>
+        <div class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="addons-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <div id="addons-list" class="divide-y divide-line/70 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Policies & Payment -->
+    <section id="panel-policies" class="space-y-6 hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="pol-stay-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="pol-stay-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="pol-cancel-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="pol-cancel-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="pol-bank-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <div id="pol-bank-body" class="space-y-2 text-sm"></div>
+        </article>
+
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="pol-perks-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="pol-perks-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+          <div class="pt-2">
+            <a href="https://drive.google.com/drive/folders/1BF2GBcFrQVxdgUB6w-g46n-dNpzJalJe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white text-xs sm:text-sm font-semibold hover:opacity-95 transition-opacity">
+              <span id="photos-btn-label"></span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      zh: {
+        docTitle: 'The Light Exclusive Villas & Spa — 合約資訊總覽',
+        badgeValidity: '2027/04/01 – 2028/03/31',
+        badgeTax: 'All Market · Nett 21% 稅費',
+        headerTitle: 'The Light Exclusive Villas & Spa — 合約資訊總覽',
+        auditTitle: '合約稽核與警示提醒',
+        auditList: [
+          '<strong>2027/12/31 禁止入住與退房</strong>（No check-in & check-out on 31st December），且當晚有強制跨年晚宴。',
+          '1 Bedroom Villa 床型文字出現異常標示 <code>23 King Size Bed, 1 Hollywood Twin, 1 Twin Bed</code>（疑似 OCR／誤植，請向物業確認）。',
+          '合約簽署欄位：<strong>Wayan Suwirya</strong>（Sales & Marketing Manager）、<strong>Nengah Suarda</strong>（GM Corporate），日期 <strong>24 December 2026</strong>。',
+        ],
+        kpis: [
+          { label: '合約效期', value: '2027/04/01 – 2028/03/31', sub: '對象：PT. GREAT BALI TOUR' },
+          { label: '總房量', value: '29 Villas', sub: '25× 1BR · 2× 2BR · 1× 3BR · 1× 4BR' },
+          { label: 'ROH 最低門檻', value: '最少 2 間', sub: 'Minimum 2 rooms per booking' },
+          { label: '稅費與佣金', value: 'Nett 21%', sub: '含稅與服務費 · 無佣金 (Non-commissionable)' },
+        ],
+        tabs: {
+          rates: '房價、套裝與季節',
+          rooms: '房型規格與餐飲加購',
+          policies: '政策、取消與匯款',
+        },
+        rohBadge: 'ROH 團體／配額價（最少 2 間）',
+        rohTitle: 'ROH Rate (Room of the House)',
+        rohSub: '含迎賓飲料、每日 2 瓶礦泉水、餐廳早餐、Wi-Fi、茶包咖啡設備。',
+        thRohItem: '項目',
+        rohRows: [
+          ['ROH Rate', 'IDR 1,350,000', 'IDR 1,650,000', 'IDR 1,950,000'],
+          ['Extra Bed', 'IDR 550,000', 'IDR 550,000', 'IDR 550,000'],
+        ],
+        fitTitle: 'FIT 散客合約價（每房每晚 IDR）',
+        fitSub: 'Nett 淨價，含 21% 政府稅與服務費，不可拆佣，適用 All Market。',
+        thFitRoom: '房型',
+        pkgTitle: '2 晚套裝（2 Nights Package at One Bedroom Villa）',
+        pkgSub: '含迎賓蛋糕、泳池下午茶、漂浮早餐、峇里島按摩與泳池畔套餐。',
+        pkgRoomName: 'One Bedroom Villa with Private Pool',
+        pkgPerks: [
+          '迎賓切片蛋糕與床鋪浪漫花飾',
+          '1× 私人泳池下午茶',
+          '1× 私人泳池漂浮早餐',
+          '1× 60 分鐘峇里島按摩',
+          '1× 泳池畔 3 道式浪漫晚餐（僅餐食）',
+        ],
+        seasonTitle: '季節區間（Seasonality）',
+        seasons: [
+          { name: 'Low Season', dates: ['1 Apr – 30 Jun 2027', '1 Sep – 19 Dec 2027', '6 Jan – 31 Mar 2028'] },
+          { name: 'High Season', dates: ['1 Jul – 31 Aug 2027', '最少入住 2 晚'] },
+          { name: 'Peak Season', dates: ['20 Dec 2027 – 5 Jan 2028', '最少入住 2 晚'] },
+        ],
+        specTitle: '房型政策、床型配置與容量',
+        specWarning: '稽核備註：1 Bedroom Villa 床型原文為「23 King Size Bed, 1 Hollywood Twin, 1 Twin Bed」，疑似 OCR 辨識或誤植，訂房前請以物業確認為準。',
+        thSpecRoom: '房型',
+        thSpecUnits: 'Villa 數',
+        thSpecBed: '床型配置（原文）',
+        thSpecSize: '面積',
+        thSpecCap: '最大容量',
+        specs: [
+          { room: 'One Bedroom Villa with Private Pool', units: 25, bed: '23 King Size Bed, 1 Hollywood Twin, 1 Twin Bed', size: '120 sqm', cap: '2 Adults' },
+          { room: 'Two Bedroom Villa with Private Pool', units: 2, bed: '2 King Size Bed, 2 Twin Bed', size: '180 sqm', cap: '4 Adults' },
+          { room: 'Three Bedroom Villa with Private Pool', units: 1, bed: '3 King Size Bed, 1 Twin Bed', size: '300 sqm', cap: '6 Adults' },
+          { room: 'Four Bedroom Villa with Private Pool', units: 1, bed: '3 King Size Bed, 1 Twin Bed', size: '350 sqm', cap: '8 Adults' },
+        ],
+        mealsTitle: '餐飲加購（Meals Rate · Nett）',
+        meals: [
+          ['American Breakfast', 'IDR 150,000 nett/pax'],
+          ['Lunch', 'IDR 175,000 nett/pax'],
+          ['Dinner', 'IDR 175,000 nett/pax'],
+          ['Half Board (Lunch or Dinner)', 'IDR 350,000 nett/pax'],
+          ['Full Board (Lunch + Dinner)', 'IDR 700,000 nett/pax'],
+        ],
+        addonsTitle: '附加服務（Additional Services · Nett）',
+        addons: [
+          ['Welcome Flower Decoration on Bed & Bathtub', 'IDR 400,000 nett'],
+          ['Romantic Candlelight Dinner + Pool Flower', 'IDR 1,650,000 nett/couple'],
+          ['Afternoon Tea', 'IDR 150,000 nett/pax'],
+          ['Floating Breakfast', 'IDR 150,000 nett/tray'],
+          ['Flower Decoration on the Pool', 'IDR 1,150,000 nett'],
+        ],
+        polStayTitle: '入住／退房、跨年晚宴與兒童政策',
+        polStayList: [
+          'Check-in：<strong>14:00</strong> ｜ Check-out：<strong>12:00</strong>（早入／延退視房況）。',
+          '延遲退房：至 18:00 收 <strong>50%</strong>；逾 18:00 收 <strong>100%</strong> 房價。',
+          '<strong>跨年強制晚宴（2027/12/31）</strong>：<strong>IDR 750,000 net/pax</strong>（4–11 歲 50%，未滿 4 歲免費）。',
+          '兒童政策：0–5 歲餐食免費；6–12 歲同床免房費（早餐 150k、午晚餐 50%）；13 歲以上視同成人需加床。',
+          'High / Peak 期間最少入住 2 晚；<strong>12/31 禁止入住與退房</strong>。',
+        ],
+        polCancelTitle: '取消與 No-Show 政策',
+        polCancelList: [
+          'Low & Shoulder：入住前 14 天內收 1 晚；7 天內收 2 晚。',
+          'High Season：入住前 21 天內收 1 晚；14 天內收 2 晚。',
+          'Peak Season：入住前 30 天內收 1 晚；21 天內收 2 晚。',
+          'No-Show / 當日取消：收取 <strong>100%</strong> 住宿費用。',
+        ],
+        polBankTitle: '匯款帳戶資訊（Bank Mandiri）',
+        polBankRows: [
+          ['Bank Name', 'BANK MANDIRI'],
+          ['Branch', 'Kantor Cabang Outlet Kerobokan'],
+          ['SWIFT Code', 'BMRIIDJA'],
+          ['Account Name', 'PT. Yubi Permata'],
+          ['Account No', '175 000 056 5274'],
+        ],
+        polPerksTitle: '蜜月／壽星禮遇與物業圖庫',
+        polPerksList: [
+          '蜜月禮遇：床鋪迎賓花飾與蜜月切片蛋糕。',
+          '生日／週年禮遇：祝賀牌、床鋪花飾與切片蛋糕。',
+          '簽署資訊：Wayan Suwirya / Nengah Suarda（24 Dec 2026）。',
+        ],
+        photosBtnLabel: '開啟 Property Photos 雲端資料夾',
+        footerNote: '依據 The Light Exclusive Villas & Spa Contract Rate Agreement (Apr 2027 – Mar 2028) 整理。',
+      },
+      id: {
+        docTitle: 'The Light Exclusive Villas & Spa — Ringkasan Kontrak',
+        badgeValidity: '2027/04/01 – 2028/03/31',
+        badgeTax: 'All Market · Nett Pajak 21%',
+        headerTitle: 'The Light Exclusive Villas & Spa — Ringkasan Kontrak',
+        auditTitle: 'Catatan Audit & Peringatan Kontrak',
+        auditList: [
+          '<strong>Tidak ada check-in & check-out pada 31 Desember 2027</strong>, disertai gala dinner wajib malam tahun baru.',
+          'Teks tempat tidur 1 Bedroom Villa tertulis <code>23 King Size Bed, 1 Hollywood Twin, 1 Twin Bed</code> (kemungkinan salah ketik/OCR, perlu konfirmasi).',
+          'Penandatangan: <strong>Wayan Suwirya</strong> (Sales & Marketing Manager), <strong>Nengah Suarda</strong> (GM Corporate), tanggal <strong>24 December 2026</strong>.',
+        ],
+        kpis: [
+          { label: 'Masa Berlaku', value: '2027/04/01 – 2028/03/31', sub: 'Kepada: PT. GREAT BALI TOUR' },
+          { label: 'Total Unit', value: '29 Villas', sub: '25× 1BR · 2× 2BR · 1× 3BR · 1× 4BR' },
+          { label: 'Minimum ROH', value: 'Min. 2 Kamar', sub: 'Minimum 2 rooms per booking' },
+          { label: 'Pajak & Komisi', value: 'Nett 21%', sub: 'Termasuk pajak & layanan · Non-komisi' },
+        ],
+        tabs: {
+          rates: 'Tarif, Paket & Musim',
+          rooms: 'Kamar & Layanan Tambahan',
+          policies: 'Kebijakan, Batal & Bank',
+        },
+        rohBadge: 'ROH Rate (Minimum 2 Kamar)',
+        rohTitle: 'ROH Rate (Room of the House)',
+        rohSub: 'Termasuk welcome drink, 2 air mineral/hari, sarapan di restoran, Wi-Fi, kopi & teh.',
+        thRohItem: 'Item',
+        rohRows: [
+          ['ROH Rate', 'IDR 1,350,000', 'IDR 1,650,000', 'IDR 1,950,000'],
+          ['Extra Bed', 'IDR 550,000', 'IDR 550,000', 'IDR 550,000'],
+        ],
+        fitTitle: 'Tarif FIT (IDR / Malam)',
+        fitSub: 'Harga nett termasuk 21% pajak & layanan pemerintah, non-komisi, All Market.',
+        thFitRoom: 'Tipe Kamar',
+        pkgTitle: 'Paket 2 Malam (2 Nights Package at One Bedroom Villa)',
+        pkgSub: 'Termasuk kue selamat datang, afternoon tea, floating breakfast, pijat Bali & makan malam tepi kolam.',
+        pkgRoomName: 'One Bedroom Villa with Private Pool',
+        pkgPerks: [
+          'Welcome slice cake & dekorasi bunga romantis di ranjang',
+          '1× afternoon tea di kolam pribadi',
+          '1× floating breakfast di kolam pribadi',
+          '1× pijat Bali 60 menit',
+          '1× makan malam romantis 3-course di pool deck (hanya makanan)',
+        ],
+        seasonTitle: 'Periode Musim (Seasonality)',
+        seasons: [
+          { name: 'Low Season', dates: ['1 Apr – 30 Jun 2027', '1 Sep – 19 Des 2027', '6 Jan – 31 Mar 2028'] },
+          { name: 'High Season', dates: ['1 Jul – 31 Agu 2027', 'Minimum menginap 2 malam'] },
+          { name: 'Peak Season', dates: ['20 Des 2027 – 5 Jan 2028', 'Minimum menginap 2 malam'] },
+        ],
+        specTitle: 'Kebijakan Kamar, Tempat Tidur & Kapasitas',
+        specWarning: 'Catatan Audit: Konfigurasi 1 Bedroom Villa tertulis "23 King Size Bed, 1 Hollywood Twin, 1 Twin Bed" (kemungkinan salah OCR/ketik; harap konfirmasi ke vila).',
+        thSpecRoom: 'Tipe Kamar',
+        thSpecUnits: 'Unit',
+        thSpecBed: 'Konfigurasi Tempat Tidur',
+        thSpecSize: 'Luas',
+        thSpecCap: 'Kapasitas Maks.',
+        specs: [
+          { room: 'One Bedroom Villa with Private Pool', units: 25, bed: '23 King Size Bed, 1 Hollywood Twin, 1 Twin Bed', size: '120 sqm', cap: '2 Adults' },
+          { room: 'Two Bedroom Villa with Private Pool', units: 2, bed: '2 King Size Bed, 2 Twin Bed', size: '180 sqm', cap: '4 Adults' },
+          { room: 'Three Bedroom Villa with Private Pool', units: 1, bed: '3 King Size Bed, 1 Twin Bed', size: '300 sqm', cap: '6 Adults' },
+          { room: 'Four Bedroom Villa with Private Pool', units: 1, bed: '3 King Size Bed, 1 Twin Bed', size: '350 sqm', cap: '8 Adults' },
+        ],
+        mealsTitle: 'Tarif Makan (Meals Rate · Nett)',
+        meals: [
+          ['American Breakfast', 'IDR 150,000 nett/pax'],
+          ['Lunch', 'IDR 175,000 nett/pax'],
+          ['Dinner', 'IDR 175,000 nett/pax'],
+          ['Half Board (Lunch or Dinner)', 'IDR 350,000 nett/pax'],
+          ['Full Board (Lunch + Dinner)', 'IDR 700,000 nett/pax'],
+        ],
+        addonsTitle: 'Layanan Tambahan (Additional Services · Nett)',
+        addons: [
+          ['Welcome Flower Decoration on Bed & Bathtub', 'IDR 400,000 nett'],
+          ['Romantic Candlelight Dinner + Pool Flower', 'IDR 1,650,000 nett/couple'],
+          ['Afternoon Tea', 'IDR 150,000 nett/pax'],
+          ['Floating Breakfast', 'IDR 150,000 nett/tray'],
+          ['Flower Decoration on the Pool', 'IDR 1,150,000 nett'],
+        ],
+        polStayTitle: 'Check-in/Out, Gala Dinner & Kebijakan Anak',
+        polStayList: [
+          'Check-in: <strong>14:00</strong> ｜ Check-out: <strong>12:00</strong> (tergantung ketersediaan).',
+          'Late check-out: s/d 18:00 <strong>50%</strong>; setelah 18:00 <strong>100%</strong> tarif kamar.',
+          '<strong>Compulsory NYE Dinner (31 Des 2027)</strong>: <strong>IDR 750,000 net/pax</strong> (4–11 thn 50%, <4 thn gratis).',
+          'Anak: 0–5 thn makan gratis; 6–12 thn berbagi ranjang gratis (sarapan 150k, makan 50%); 13+ dewasa + extra bed.',
+          'High & Peak min. 2 malam; <strong>tidak ada check-in & check-out pada 31 Des</strong>.',
+        ],
+        polCancelTitle: 'Kebijakan Pembatalan & No-Show',
+        polCancelList: [
+          'Low & Shoulder: ≤14 hari 1 malam; ≤7 hari 2 malam.',
+          'High Season: ≤21 hari 1 malam; ≤14 hari 2 malam.',
+          'Peak Season: ≤30 hari 1 malam; ≤21 hari 2 malam.',
+          'No-Show / Batal di hari H: dikenakan <strong>100%</strong> total menginap.',
+        ],
+        polBankTitle: 'Rekening Pembayaran (Bank Mandiri)',
+        polBankRows: [
+          ['Bank Name', 'BANK MANDIRI'],
+          ['Branch', 'Kantor Cabang Outlet Kerobokan'],
+          ['SWIFT Code', 'BMRIIDJA'],
+          ['Account Name', 'PT. Yubi Permata'],
+          ['Account No', '175 000 056 5274'],
+        ],
+        polPerksTitle: 'Benefit Honeymoon / Ulang Tahun & Foto',
+        polPerksList: [
+          'Honeymoon: dekorasi bunga di ranjang & slice cake saat tiba.',
+          'Birthday / Anniversary: ucapan, dekorasi bunga & slice cake.',
+          'Penandatangan: Wayan Suwirya / Nengah Suarda (24 Des 2026).',
+        ],
+        photosBtnLabel: 'Buka Folder Property Photos',
+        footerNote: 'Disusun berdasarkan The Light Exclusive Villas & Spa Contract Rate Agreement (Apr 2027 – Mar 2028).',
+      },
+    };
+
+    const fitRates = [
+      ['One Bedroom Villa with Private Pool', 'IDR 1,550,000', 'IDR 1,750,000', 'IDR 2,350,000'],
+      ['Two Bedroom Villa with Private Pool', 'IDR 2,950,000', 'IDR 3,450,000', 'IDR 4,450,000'],
+      ['Three Bedroom Villa with Private Pool', 'IDR 3,950,000', 'IDR 4,850,000', 'IDR 6,350,000'],
+      ['Four Bedroom Villa with Private Pool', 'IDR 4,650,000', 'IDR 5,650,000', 'IDR 8,150,000'],
+      ['Extra Bed', 'IDR 550,000', 'IDR 550,000', 'IDR 550,000'],
+    ];
+
+    let currentLang = 'zh';
+    let currentTab = 'rates';
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['rates', 'rooms', 'policies'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors duration-200'
+        : 'px-4 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors duration-200';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors duration-200'
+        : 'px-4 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors duration-200';
+
+      document.getElementById('badge-validity').textContent = t.badgeValidity;
+      document.getElementById('badge-tax').textContent = t.badgeTax;
+      document.getElementById('header-title').textContent = t.headerTitle;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-list').innerHTML = t.auditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-2 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-rates').textContent = t.tabs.rates;
+      document.getElementById('tab-rooms').textContent = t.tabs.rooms;
+      document.getElementById('tab-policies').textContent = t.tabs.policies;
+
+      document.getElementById('roh-badge').textContent = t.rohBadge;
+      document.getElementById('roh-title').textContent = t.rohTitle;
+      document.getElementById('roh-sub').textContent = t.rohSub;
+      document.getElementById('th-roh-item').textContent = t.thRohItem;
+      document.getElementById('roh-tbody').innerHTML = t.rohRows.map((r) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${r[0]}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${r[1]}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${r[2]}</td>
+          <td class="py-3.5 px-6 text-right font-semibold text-accent tabular-nums">${r[3]}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('fit-title').textContent = t.fitTitle;
+      document.getElementById('fit-sub').textContent = t.fitSub;
+      document.getElementById('th-fit-room').textContent = t.thFitRoom;
+      document.getElementById('fit-tbody').innerHTML = fitRates.map((r) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${r[0]}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${r[1]}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${r[2]}</td>
+          <td class="py-3.5 px-6 text-right font-semibold text-accent tabular-nums">${r[3]}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pkg-title').textContent = t.pkgTitle;
+      document.getElementById('pkg-sub').textContent = t.pkgSub;
+      document.getElementById('pkg-room-name').textContent = t.pkgRoomName;
+      document.getElementById('pkg-perks').innerHTML = t.pkgPerks.map((item) => `<li>${item}</li>`).join('');
+
+      document.getElementById('season-title').textContent = t.seasonTitle;
+      document.getElementById('season-grid').innerHTML = t.seasons.map((s) => `
+        <div class="border border-line rounded-xl p-4 bg-policy space-y-1.5">
+          <h3 class="font-bold text-accent text-sm">${s.name}</h3>
+          ${s.dates.map((d) => `<p class="text-sm text-ink">${d}</p>`).join('')}
+        </div>
+      `).join('');
+
+      document.getElementById('spec-title').textContent = t.specTitle;
+      document.getElementById('spec-warning').innerHTML = t.specWarning;
+      document.getElementById('th-spec-room').textContent = t.thSpecRoom;
+      document.getElementById('th-spec-units').textContent = t.thSpecUnits;
+      document.getElementById('th-spec-bed').textContent = t.thSpecBed;
+      document.getElementById('th-spec-size').textContent = t.thSpecSize;
+      document.getElementById('th-spec-cap').textContent = t.thSpecCap;
+      document.getElementById('spec-tbody').innerHTML = t.specs.map((s) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${s.room}</td>
+          <td class="py-3.5 px-4 text-center tabular-nums">${s.units}</td>
+          <td class="py-3.5 px-4 text-muted">${s.bed}</td>
+          <td class="py-3.5 px-4 text-center tabular-nums">${s.size}</td>
+          <td class="py-3.5 px-6 text-center text-muted">${s.cap}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('meals-title').textContent = t.mealsTitle;
+      document.getElementById('meals-list').innerHTML = t.meals.map(([k, v]) => `
+        <div class="flex justify-between py-2">
+          <span class="text-ink">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('addons-title').textContent = t.addonsTitle;
+      document.getElementById('addons-list').innerHTML = t.addons.map(([k, v]) => `
+        <div class="flex justify-between py-2">
+          <span class="text-ink">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('pol-stay-title').textContent = t.polStayTitle;
+      document.getElementById('pol-stay-list').innerHTML = t.polStayList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('pol-cancel-title').textContent = t.polCancelTitle;
+      document.getElementById('pol-cancel-list').innerHTML = t.polCancelList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('pol-bank-title').textContent = t.polBankTitle;
+      document.getElementById('pol-bank-body').innerHTML = t.polBankRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('pol-perks-title').textContent = t.polPerksTitle;
+      document.getElementById('pol-perks-list').innerHTML = t.polPerksList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('photos-btn-label').textContent = t.photosBtnLabel;
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
