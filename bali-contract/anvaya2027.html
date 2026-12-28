@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Anvaya Beach Resort - Bali — Tactical Offer Q1 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-2 z-30 bg-card/95 backdrop-blur border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">Tactical Offer Q1 2027</span>
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line tabular-nums">2026-12-23</span>
+            <span id="badge-partner" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line"></span>
+            <span id="badge-segment" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Jl. Kartika Plaza, Tuban – Kuta, Bali 80361 · Tel: +62 (361) 2090477 ·
+            <a href="mailto:sales@theanvayabali.com" class="underline decoration-line hover:text-accent">sales@theanvayabali.com</a> ·
+            <a href="https://www.theanvayabali.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">www.theanvayabali.com</a>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <div class="inline-flex rounded-xl bg-bg p-1 border border-line" role="group" aria-label="Language Switcher">
+            <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">中文</button>
+            <button id="btn-id" type="button" onclick="setLang('id')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">Indonesia</button>
+          </div>
+          <button type="button" onclick="window.print()" id="btn-print" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-line bg-policy text-ink hover:bg-accentSoft transition-colors"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Audit & Alert Banner -->
+    <section class="bg-amber-50 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <ul id="audit-list" class="text-xs sm:text-sm text-amber-900 space-y-1 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Summary Cards -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. Tabbed Navigation -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm no-print" role="tablist">
+      <button id="tab-rates" type="button" role="tab" onclick="setTab('rates')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-policies" type="button" role="tab" onclick="setTab('policies')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-terms" type="button" role="tab" onclick="setTab('terms')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: Rates & Benefits -->
+    <main id="panel-rates" class="space-y-6">
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="rates-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="rates-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accentSoft text-accent border border-line self-start tabular-nums">IDR / Night · BB · 21% Tax</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-room" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-normal" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-high" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-peak" class="py-3.5 px-6 font-semibold text-right"></th>
+              </tr>
+            </thead>
+            <tbody id="rates-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Season Periods -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="bg-policy border border-line rounded-2xl p-5 shadow-sm space-y-1">
+          <span class="text-xs font-semibold text-accent uppercase">Normal Season</span>
+          <p class="text-sm font-bold text-ink tabular-nums">03 Jan – 30 Jun 2027</p>
+          <p class="text-sm font-bold text-ink tabular-nums">01 Sep – 22 Dec 2027 · 06 Jan – 31 Mar 2028</p>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-5 shadow-sm space-y-1">
+          <span class="text-xs font-semibold text-accent uppercase">High Season</span>
+          <p class="text-sm font-bold text-ink tabular-nums">01 Jul – 31 Aug 2027</p>
+        </article>
+        <article class="bg-accent text-white rounded-2xl p-5 shadow-sm space-y-1">
+          <span class="text-xs font-semibold text-accentSoft uppercase">Peak Season</span>
+          <p class="text-sm font-bold tabular-nums">01–02 Jan 2027</p>
+          <p class="text-sm font-bold tabular-nums">23 Dec 2027 – 05 Jan 2028</p>
+        </article>
+      </section>
+
+      <!-- Programs & Breakfast Policy -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <span id="prog-triple-tag" class="text-xs font-semibold text-accent uppercase"></span>
+          <h3 id="prog-triple-title" class="text-base font-bold text-ink"></h3>
+          <p id="prog-triple-desc" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <span id="prog-tea-tag" class="text-xs font-semibold text-accent uppercase"></span>
+          <h3 id="prog-tea-title" class="text-base font-bold text-ink"></h3>
+          <p id="prog-tea-desc" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <span id="prog-bf-tag" class="text-xs font-semibold text-accent uppercase"></span>
+          <h3 id="prog-bf-title" class="text-base font-bold text-ink"></h3>
+          <ul id="prog-bf-list" class="text-sm text-muted space-y-1.5 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- Tab 2: Check-in, Children & Cancellation -->
+    <section id="panel-policies" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="ci-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="ci-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="ch-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="ch-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-line">
+            <h2 id="cancel-title" class="text-lg font-bold text-ink"></h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                  <th id="th-c-period" class="py-3 px-5 font-semibold"></th>
+                  <th id="th-c-notice" class="py-3 px-4 font-semibold"></th>
+                  <th id="th-c-charge" class="py-3 px-5 font-semibold"></th>
+                </tr>
+              </thead>
+              <tbody id="cancel-tbody" class="divide-y divide-line text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-line">
+            <h2 id="pay-title" class="text-lg font-bold text-ink"></h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                  <th id="th-p-period" class="py-3 px-5 font-semibold"></th>
+                  <th id="th-p-notice" class="py-3 px-5 font-semibold"></th>
+                </tr>
+              </thead>
+              <tbody id="pay-tbody" class="divide-y divide-line text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Tab 3: Terms, Contacts & Sign-off -->
+    <section id="panel-terms" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="tc-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ol id="tc-list" class="space-y-2 text-sm text-ink/90 list-decimal pl-5 leading-relaxed"></ol>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="risk-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="risk-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <h3 id="contact-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <div id="contact-rows" class="space-y-2 text-sm"></div>
+        </article>
+        <article class="bg-accent text-white rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <h3 id="sign-title" class="text-lg font-bold border-b border-white/20 pb-3"></h3>
+          <div id="sign-rows" class="space-y-2 text-sm text-white/90"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const ROOM_RATES = [
+      ['Deluxe', '1,900,000', '2,500,000', '2,700,000'],
+      ['Deluxe Pool Access', '2,050,000', '2,650,000', '2,850,000'],
+      ['Premiere', '2,200,000', '2,800,000', '3,000,000'],
+      ['Premiere Lagoon Access', '2,900,000', '3,500,000', '3,700,000'],
+      ['Family Premiere', '3,550,000', '4,150,000', '4,350,000'],
+      ['Deluxe Suite', '4,500,000', '5,100,000', '5,300,000'],
+      ['Premiere Suite', '4,800,000', '5,400,000', '5,600,000'],
+      ['The Anvaya Suite Balcony', '6,100,000', '6,700,000', '6,900,000'],
+      ['The Anvaya Suite Whirlpool', '6,650,000', '7,250,000', '7,450,000'],
+      ['Beach Front Private Suite', '6,900,000', '7,500,000', '7,700,000'],
+      ['The Anvaya Suite with Pool', '8,900,000', '9,500,000', '9,700,000'],
+      ['The Anvaya Residence', '10,000,000', '10,600,000', '10,800,000'],
+    ];
+
+    const I18N = {
+      zh: {
+        docTitle: 'The Anvaya Beach Resort - Bali — Tactical Offer Q1 2027',
+        badgePartner: 'PT. Great Bali Tour',
+        badgeSegment: 'FIT 專用 · <5 間',
+        headerTitle: 'The Anvaya Beach Resort - Bali — Tactical Offer Q1 2027',
+        btnPrint: '列印 / A4 匯出',
+        auditTitle: '合約稽核與重要限制提醒',
+        auditList: [
+          '<strong>簽回期限佔位符</strong>：PDF 簽署欄仍為 <code>[date14Days]</code>，請向飯店確認確切簽回截止日。',
+          '<strong>Premiere Suite 價差核對</strong>：PDF 表格列示 Normal <strong>4,800,000</strong>、High <strong>5,400,000</strong>、Peak <strong>5,600,000</strong>（與部分 OCR 摘要可能不同，報價前請以原表為準）。',
+          '<strong>僅限 FIT 散客</strong>：同住宿期間或同訂房代碼須低於 <strong>5 間</strong>，且須搭配套裝銷售（不可單訂）。',
+        ],
+        kpis: [
+          { label: '適用市場', value: 'CN / TW / HK', sub: 'China, Taiwan & Hong Kong' },
+          { label: '訂房期間', value: '01 Jan – 31 Mar 2027', sub: 'Booking Period · 限新訂房' },
+          { label: '住宿期間', value: '01 Jan 2027 – 31 Mar 2028', sub: 'Travelling Period · 視房況確認' },
+          { label: '客群與稅餐', value: 'FIT (<5 間) · 21% 含早', sub: '含 2 人早餐、稅費與服務費' },
+        ],
+        tabs: {
+          rates: '房價與禮遇',
+          policies: '入住、兒童與取消',
+          terms: '條款、聯絡與簽署',
+        },
+        ratesTitle: 'Q1 2027 戰術報價表（每房每晚 IDR · 含 2 人早餐與 21% 稅費）',
+        ratesSub: '合作夥伴：Great Bali Tour（Attn: Mr. Effendy Sakamoto）',
+        thRoom: '房型 (Room Type)',
+        thNormal: 'Normal Season',
+        thHigh: 'High Season',
+        thPeak: 'Peak Season',
+        progTripleTag: 'Triple Program',
+        progTripleTitle: '付 Deluxe 免費升等 Premiere',
+        progTripleDesc: '依 Deluxe 房價付費可免費升等至 Premiere Room，成人加床另計。',
+        progTeaTag: 'Special Benefit',
+        progTeaTitle: '連住 3 晚贈送下午茶',
+        progTeaDesc: '任一房型連續入住至少 3 晚，贈送 Sands Restaurant 雙人下午茶乙次。',
+        progBfTag: 'Breakfast Policy',
+        progBfTitle: '早餐餐廳分流',
+        progBfList: [
+          '<strong>Deluxe</strong>：Kunyit Restaurant 自助早餐。',
+          '<strong>Premiere 及以上</strong>：Sands Restaurant 自助早餐。',
+        ],
+        ciTitle: '入住／退房與第三人加床',
+        ciList: [
+          'Check-in：<strong>15:00</strong> 起 ｜ Check-out：<strong>11:00</strong>。',
+          '第三人加床（含早餐）：僅限 <strong>Premiere 及以上房型</strong>，<strong>IDR 850,000</strong> net/床/晚。',
+        ],
+        chTitle: '兒童政策（Children Policy）',
+        chList: [
+          '兒童早餐（6 – 未滿 12 歲，同床）：<strong>IDR 250,000</strong> net/童/天。',
+          '兒童加床（未滿 12 歲）：<strong>IDR 500,000</strong> net/床/晚。',
+        ],
+        cancelTitle: '取消與 No-Show 政策',
+        thCPeriod: '季節',
+        thCNotice: '提前通知',
+        thCCharge: '逾期取消／No-Show',
+        cancelRows: [
+          ['Normal Season', '7–14 天', '1 晚；<7 天、No-Show、提前退房、修改：100% 全額'],
+          ['High / Peak Season', '21–30 天', '1 晚；<21 天、No-Show、提前退房、修改：100% 全額'],
+        ],
+        payTitle: '付款期限（Payment Window）',
+        thPPeriod: '季節',
+        thPNotice: '最短提前天數與方式',
+        payRows: [
+          ['Normal Season', '抵達前 14 天（Bank draft 或 Payment gateway）'],
+          ['High / Peak Season', '抵達前 30 天（Bank draft 或 Payment gateway）'],
+        ],
+        tcTitle: '條款與細則（Terms & Conditions 1–9）',
+        tcList: [
+          '含 2 人每日早餐、21% 稅費與服務費。',
+          '以印尼盾（IDR）結算。',
+          '不得與其他優惠併用，須以套裝銷售（不可單訂）。',
+          '其餘條款（含取消政策）參照年度合約。',
+          '須書面確認始生效，僅限新訂房。',
+          '僅限 FIT（同住宿期間或訂房代碼低於 5 間）。',
+          '採需求確認制，視飯店房況。',
+          '飯店得隨時修改或撤回本優惠，免事前通知。',
+          '訂房信箱：reservations@admin.theanvayabali.com（CC: putuwidyawati@theanvayabali.com）。',
+        ],
+        riskTitle: '保密、停售與不可抗力',
+        riskList: [
+          '<strong>保密與禁轉售</strong>：嚴禁於 OTA、B2C 網站或比價引擎轉發、轉售或公開展示。',
+          '<strong>Stop Sale</strong>：市場變動或高需求時，飯店得調整費率或停止促銷。',
+          '<strong>Force Majeure</strong>：天災、政府限制、戰爭、疫情等不可抗力免除履約責任。',
+        ],
+        contactTitle: '聯絡與訂房窗口',
+        contactRows: [
+          ['業務信箱', 'sales@theanvayabali.com'],
+          ['訂房信箱', 'reservations@admin.theanvayabali.com'],
+          ['副本聯絡', 'putuwidyawati@theanvayabali.com'],
+          ['合作夥伴窗口', 'effendysakamoto.greatbali@gmail.com / +62817552058'],
+        ],
+        signTitle: '合約簽署資訊',
+        signRows: [
+          ['發函日期', 'December 23, 2026'],
+          ['Great Bali Tour', 'Effendy Sakamoto (General Manager)'],
+          ['The Anvaya Beach Resort', 'Putu Widyawati (Sales Manager)'],
+          ['簽回期限欄位', '[date14Days]（需確認）'],
+        ],
+        footerNote: '依據 The Anvaya Beach Resort Bali Tactical Offer Q1 2027 整理。',
+      },
+      id: {
+        docTitle: 'The Anvaya Beach Resort - Bali — Tactical Offer Q1 2027',
+        badgePartner: 'PT. Great Bali Tour',
+        badgeSegment: 'Khusus FIT · <5 Kamar',
+        headerTitle: 'The Anvaya Beach Resort - Bali — Tactical Offer Q1 2027',
+        btnPrint: 'Cetak / A4',
+        auditTitle: 'Catatan Audit & Peringatan Penawaran',
+        auditList: [
+          '<strong>Placeholder tanggal</strong>: kolom batas pengembalian masih tertulis <code>[date14Days]</code>; konfirmasi tanggal pasti ke resor.',
+          '<strong>Catatan tarif Premiere Suite</strong>: tabel PDF mencatat Normal <strong>4.800.000</strong>, High <strong>5.400.000</strong>, Peak <strong>5.600.000</strong>; gunakan tabel asli sebagai acuan.',
+          '<strong>Khusus FIT</strong>: di bawah 5 kamar untuk periode inap/kode yang sama dan wajib dipaketkan (bukan hotel-only).',
+        ],
+        kpis: [
+          { label: 'Pasar Berlaku', value: 'CN / TW / HK', sub: 'China, Taiwan & Hong Kong' },
+          { label: 'Periode Booking', value: '01 Jan – 31 Mar 2027', sub: 'Reservasi baru saja' },
+          { label: 'Periode Inap', value: '01 Jan 2027 – 31 Mar 2028', sub: 'Tergantung ketersediaan' },
+          { label: 'Segmen & Pajak', value: 'FIT (<5) · Pajak 21% + BB', sub: 'Termasuk sarapan 2 pax & servis' },
+        ],
+        tabs: {
+          rates: 'Tarif & Benefit',
+          policies: 'Check-in, Anak & Batal',
+          terms: 'Syarat, Kontak & TTD',
+        },
+        ratesTitle: 'Tabel Tactical Offer Q1 2027 (IDR / Kamar / Malam · BB & Pajak 21%)',
+        ratesSub: 'Mitra: Great Bali Tour (Attn: Mr. Effendy Sakamoto)',
+        thRoom: 'Tipe Kamar (Room Type)',
+        thNormal: 'Normal Season',
+        thHigh: 'High Season',
+        thPeak: 'Peak Season',
+        progTripleTag: 'Triple Program',
+        progTripleTitle: 'Bayar Deluxe, Gratis Upgrade Premiere',
+        progTripleDesc: 'Pembayaran tarif Deluxe mendapat upgrade ke Premiere Room; extra bed dewasa dikenakan biaya tambahan.',
+        progTeaTag: 'Special Benefit',
+        progTeaTitle: 'Gratis Afternoon Tea (Min. 3 Malam)',
+        progTeaDesc: 'Menginap min. 3 malam di kategori apa pun mendapat 1x Afternoon Tea di Sands Restaurant untuk 2 pax.',
+        progBfTag: 'Breakfast Policy',
+        progBfTitle: 'Lokasi Sarapan',
+        progBfList: [
+          '<strong>Deluxe</strong>: sarapan prasmanan di Kunyit Restaurant.',
+          '<strong>Premiere ke atas</strong>: sarapan prasmanan di Sands Restaurant.',
+        ],
+        ciTitle: 'Check-in / Check-out & Extra Bed Dewasa',
+        ciList: [
+          'Check-in: mulai <strong>15:00</strong> ｜ Check-out: <strong>11:00</strong>.',
+          'Extra bed dewasa (termasuk sarapan): mulai <strong>Premiere ke atas</strong>, <strong>IDR 850.000</strong> net/bed/malam.',
+        ],
+        chTitle: 'Kebijakan Anak (Children Policy)',
+        chList: [
+          'Sarapan anak (6 – <12 tahun, berbagi ranjang): <strong>IDR 250.000</strong> net/anak/hari.',
+          'Extra bed anak (<12 tahun): <strong>IDR 500.000</strong> net/bed/malam.',
+        ],
+        cancelTitle: 'Kebijakan Pembatalan & No-Show',
+        thCPeriod: 'Periode',
+        thCNotice: 'Pemberitahuan Min.',
+        thCCharge: 'Biaya Pembatalan / No-Show',
+        cancelRows: [
+          ['Normal Season', '7–14 hari', '1 malam; <7 hari, no-show, early departure, perubahan: 100%'],
+          ['High / Peak Season', '21–30 hari', '1 malam; <21 hari, no-show, early departure, perubahan: 100%'],
+        ],
+        payTitle: 'Ketentuan Pembayaran',
+        thPPeriod: 'Periode',
+        thPNotice: 'Batas Waktu & Metode',
+        payRows: [
+          ['Normal Season', '14 hari sebelum tiba (bank draft / payment gateway)'],
+          ['High / Peak Season', '30 hari sebelum tiba (bank draft / payment gateway)'],
+        ],
+        tcTitle: 'Syarat & Ketentuan (Terms & Conditions 1–9)',
+        tcList: [
+          'Termasuk sarapan harian 2 pax, pajak 21%, dan biaya layanan.',
+          'Pembayaran dalam Rupiah (IDR).',
+          'Tidak dapat digabung promo lain dan wajib dijual sebagai paket.',
+          'Ketentuan lain (termasuk pembatalan) mengacu ke kontrak tahunan.',
+          'Efektif setelah konfirmasi tertulis; hanya untuk booking baru.',
+          'Khusus FIT (<5 kamar dengan periode inap/kode booking sama).',
+          'Berdasarkan permintaan & ketersediaan hotel.',
+          'Resor berhak mengubah/menarik penawaran sewaktu-waktu tanpa pemberitahuan.',
+          'Email reservasi: reservations@admin.theanvayabali.com (CC: putuwidyawati@theanvayabali.com).',
+        ],
+        riskTitle: 'Kerahasiaan, Stop Sale & Force Majeure',
+        riskList: [
+          '<strong>Redistribusi</strong>: dilarang disebarluaskan, dijual ulang, atau ditampilkan di OTA, B2C, maupun meta search.',
+          '<strong>Stop Sale</strong>: resor dapat meninjau/menghentikan promo saat permintaan tinggi.',
+          '<strong>Force Majeure</strong>: bencana alam, pembatasan pemerintah, perang, pandemi membebaskan kewajiban.',
+        ],
+        contactTitle: 'Kontak & Reservasi',
+        contactRows: [
+          ['Email Sales', 'sales@theanvayabali.com'],
+          ['Email Reservasi', 'reservations@admin.theanvayabali.com'],
+          ['CC', 'putuwidyawati@theanvayabali.com'],
+          ['Mitra', 'effendysakamoto.greatbali@gmail.com / +62817552058'],
+        ],
+        signTitle: 'Penandatanganan',
+        signRows: [
+          ['Tanggal', 'December 23, 2026'],
+          ['Great Bali Tour', 'Effendy Sakamoto (General Manager)'],
+          ['The Anvaya Beach Resort', 'Putu Widyawati (Sales Manager)'],
+          ['Batas Kembali', '[date14Days] (perlu konfirmasi)'],
+        ],
+        footerNote: 'Disusun berdasarkan The Anvaya Beach Resort Bali Tactical Offer Q1 2027.',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'rates';
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['rates', 'policies', 'terms'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+
+      document.getElementById('badge-partner').textContent = t.badgePartner;
+      document.getElementById('badge-segment').textContent = t.badgeSegment;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('btn-print').textContent = t.btnPrint;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-list').innerHTML = t.auditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-1.5 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-rates').textContent = t.tabs.rates;
+      document.getElementById('tab-policies').textContent = t.tabs.policies;
+      document.getElementById('tab-terms').textContent = t.tabs.terms;
+
+      document.getElementById('rates-title').textContent = t.ratesTitle;
+      document.getElementById('rates-sub').textContent = t.ratesSub;
+      document.getElementById('th-room').textContent = t.thRoom;
+      document.getElementById('th-normal').textContent = t.thNormal;
+      document.getElementById('th-high').textContent = t.thHigh;
+      document.getElementById('th-peak').textContent = t.thPeak;
+      document.getElementById('rates-tbody').innerHTML = ROOM_RATES.map(([room, n, h, p]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${room}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${n}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${h}</td>
+          <td class="py-3.5 px-6 text-right font-semibold text-accent tabular-nums">${p}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('prog-triple-tag').textContent = t.progTripleTag;
+      document.getElementById('prog-triple-title').textContent = t.progTripleTitle;
+      document.getElementById('prog-triple-desc').textContent = t.progTripleDesc;
+      document.getElementById('prog-tea-tag').textContent = t.progTeaTag;
+      document.getElementById('prog-tea-title').textContent = t.progTeaTitle;
+      document.getElementById('prog-tea-desc').textContent = t.progTeaDesc;
+      document.getElementById('prog-bf-tag').textContent = t.progBfTag;
+      document.getElementById('prog-bf-title').textContent = t.progBfTitle;
+      document.getElementById('prog-bf-list').innerHTML = t.progBfList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('ci-title').textContent = t.ciTitle;
+      document.getElementById('ci-list').innerHTML = t.ciList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('ch-title').textContent = t.chTitle;
+      document.getElementById('ch-list').innerHTML = t.chList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('cancel-title').textContent = t.cancelTitle;
+      document.getElementById('th-c-period').textContent = t.thCPeriod;
+      document.getElementById('th-c-notice').textContent = t.thCNotice;
+      document.getElementById('th-c-charge').textContent = t.thCCharge;
+      document.getElementById('cancel-tbody').innerHTML = t.cancelRows.map(([p, n, c]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-5 font-semibold text-ink">${p}</td>
+          <td class="py-3.5 px-4 text-accent font-medium tabular-nums">${n}</td>
+          <td class="py-3.5 px-5 text-ink/90">${c}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pay-title').textContent = t.payTitle;
+      document.getElementById('th-p-period').textContent = t.thPPeriod;
+      document.getElementById('th-p-notice').textContent = t.thPNotice;
+      document.getElementById('pay-tbody').innerHTML = t.payRows.map(([p, n]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-5 font-semibold text-ink">${p}</td>
+          <td class="py-3.5 px-5 text-ink/90">${n}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tc-title').textContent = t.tcTitle;
+      document.getElementById('tc-list').innerHTML = t.tcList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('risk-title').textContent = t.riskTitle;
+      document.getElementById('risk-list').innerHTML = t.riskList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('contact-title').textContent = t.contactTitle;
+      document.getElementById('contact-rows').innerHTML = t.contactRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('sign-title').textContent = t.signTitle;
+      document.getElementById('sign-rows').innerHTML = t.signRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-white/15 last:border-b-0">
+          <span class="text-white/75">${k}</span>
+          <span class="font-semibold text-white tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
