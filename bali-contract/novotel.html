@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novotel Bali Benoa Campaign Rate — 合約資訊總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-2 z-30 bg-card/95 backdrop-blur border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">NBB-SPC-GBT27</span>
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line tabular-nums">2027/01/01–2027/10/31</span>
+            <span id="badge-market" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line"></span>
+            <span id="badge-rate-type" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Jl. Pratama, Tanjung Benoa, P.O. Box 39, Nusa Dua 80361, Bali · Tel: +62 (0) 361 772 239 ·
+            <a href="mailto:info@novotelbalibenoa.com" class="underline decoration-line hover:text-accent">info@novotelbalibenoa.com</a> ·
+            <a href="https://novotelbalibenoa.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">novotelbalibenoa.com</a>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <div class="inline-flex rounded-xl bg-bg p-1 border border-line" role="group" aria-label="Language Switcher">
+            <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">中文</button>
+            <button id="btn-id" type="button" onclick="setLang('id')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">Indonesia</button>
+          </div>
+          <button type="button" onclick="window.print()" id="btn-print" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-line bg-policy text-ink hover:bg-accentSoft transition-colors"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Audit & Alert Callout -->
+    <section class="bg-amber-50 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <ul id="audit-list" class="text-xs sm:text-sm text-amber-900 space-y-1 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Summary Grid -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. Tabbed Navigation -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm no-print" role="tablist">
+      <button id="tab-rates" type="button" role="tab" onclick="setTab('rates')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-payment" type="button" role="tab" onclick="setTab('payment')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-terms" type="button" role="tab" onclick="setTab('terms')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: Rates & Inclusions -->
+    <main id="panel-rates" class="space-y-6">
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="rate-table-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="rate-table-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accentSoft text-accent border border-line self-start">IDR Nett / Room / Night</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-room" class="py-3.5 px-6 font-semibold"></th>
+                <th class="py-3.5 px-4 font-semibold text-right tabular-nums">01.01.27 – 31.03.27</th>
+                <th class="py-3.5 px-6 font-semibold text-right tabular-nums">01.04.27 – 31.10.27</th>
+              </tr>
+            </thead>
+            <tbody id="rate-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Surcharges -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="bg-accent text-white rounded-2xl p-6 shadow-sm space-y-1.5">
+          <span id="sur-peak-tag" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+          <h3 class="text-xl font-bold tabular-nums">01–02 Jan 2027</h3>
+          <p class="text-2xl font-bold tabular-nums">IDR 650,000 <span id="sur-unit-1" class="text-xs font-normal text-white/80"></span></p>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 shadow-sm space-y-1.5">
+          <span id="sur-high-tag" class="text-xs font-semibold uppercase tracking-wider text-accent"></span>
+          <h3 class="text-xl font-bold text-ink tabular-nums">15 Jul – 31 Aug 2027</h3>
+          <p class="text-2xl font-bold text-accent tabular-nums">IDR 350,000 <span id="sur-unit-2" class="text-xs font-normal text-muted"></span></p>
+        </article>
+      </section>
+
+      <!-- Family Plan & Inclusions -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="family-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="family-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="inc-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="inc-list" class="space-y-2 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- Tab 2: Payment & Cancellation -->
+    <section id="panel-payment" class="space-y-6 hidden print-show-all">
+      <div class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line">
+          <h2 id="cancel-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="cancel-sub" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-season" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-notice" class="py-3.5 px-4 font-semibold"></th>
+                <th id="th-late" class="py-3.5 px-6 font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody id="cancel-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="bank-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <div id="bank-rows" class="space-y-2 text-sm"></div>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="prepay-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="prepay-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 3: Terms & Distribution -->
+    <section id="panel-terms" class="space-y-6 hidden print-show-all">
+      <article class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 id="tc-title" class="text-lg sm:text-xl font-bold text-ink border-b border-line pb-3"></h2>
+        <ol id="tc-list" class="space-y-2 text-sm text-ink/90 leading-relaxed list-decimal pl-5"></ol>
+      </article>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <h3 id="dist-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="dist-list" class="space-y-2 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <h3 id="fm-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="fm-list" class="space-y-2 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+      </div>
+
+      <article class="bg-policy border border-line rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-line pb-3">
+          <h3 id="sign-title" class="text-lg font-bold text-ink"></h3>
+          <span id="sign-note" class="text-xs font-semibold text-accent"></span>
+        </div>
+        <div id="sign-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm"></div>
+      </article>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      zh: {
+        docTitle: 'Novotel Bali Benoa Campaign Rate — 合約資訊總覽',
+        badgeMarket: 'CN / TW / HK 市場',
+        badgeRateType: 'Nett · 無佣金',
+        headerTitle: 'Novotel Bali Benoa — Campaign Rate 01.01.27 – 31.10.27',
+        btnPrint: '列印 / A4 匯出',
+        kpis: [
+          { label: '訂房期間', value: '01 Jan – 31 Mar 2027', sub: 'Booking Period · 限新訂房' },
+          { label: '住宿期間', value: '01 Jan – 31 Oct 2027', sub: 'Stay Period · 促銷代碼 NBB-SPC-GBT27' },
+          { label: 'FIT & GIT 上限', value: '最多 25 間', sub: '最少入住 2 晚 · MICE/Ad Hoc 另議' },
+          { label: 'Nyepi 禁入退', value: '08 Mar 2027', sub: '靜默日禁止 Check-in / Check-out' },
+        ],
+        tabs: {
+          rates: '房價與包含項目',
+          payment: '付款與取消',
+          terms: '條款與分銷',
+        },
+        auditTitle: '合約稽核與分銷提醒',
+        auditList: [
+          '<strong>簽回期限</strong>：須於發函日（2026-12-25）起 <strong>30 天內</strong>簽回，逾期視為無效。',
+          '<strong>通路限制</strong>：未經 Accor 書面核准，嚴禁透過網路、OTA 或單訂非套裝（Hotel-only）管道銷售。',
+          '<strong>原文錯字備註</strong>：合約第 4 頁出現 <code>ay not assign</code> 與 <code>to be constructed</code> 等拼字/語意瑕疵，正式簽署前可一併確認。',
+        ],
+        rateTableTitle: 'Normal Season 房價表（含 2 人早餐、10% 服務費與政府稅）',
+        rateTableSub: '合作對象：Great Bali Tour（Attn: Mr. Effendy Sakamoto）',
+        thRoom: '房型 (Room Type)',
+        rooms: [
+          ['Deluxe Garden View at Garden Wing', 'IDR 1,350,000', 'IDR 1,300,000'],
+          ['Deluxe Pool View at Garden Wing', 'IDR 1,500,000', 'IDR 1,550,000'],
+          ['Deluxe Pool Access at Garden Wing', 'IDR 1,700,000', 'IDR 1,750,000'],
+          ['Tropical Terrace at Beach Wing', 'IDR 2,550,000', 'IDR 2,500,000'],
+        ],
+        surPeakTag: 'Peak Season 特別加價',
+        surHighTag: 'High Season 特別加價',
+        surUnit: 'net / 房 / 晚',
+        familyTitle: '家庭方案與加床（Family Plan & Extra Bed）',
+        familyList: [
+          '加床（含早餐，至 2027/03/31）：<strong>IDR 490,000</strong> net/晚。',
+          '加床（含早餐，2027/04/01 起）：<strong>IDR 550,000</strong> net/晚。',
+          '嬰兒床（Baby Cot）：依需求提供，免費（視房況）。',
+        ],
+        incTitle: '包含項目（Inclusions）',
+        incList: [
+          '每日自助早餐（2 位）與每日 2 瓶礦泉水',
+          '茶包與咖啡沖泡設備、房內保險箱',
+          '全館免費 Wi-Fi、依時刻表免費接駁至 Bali Collection',
+          '3 座戶外泳池、健身中心、兒童俱樂部、撞球與桌球設施',
+          '每日渡假村活動（週日至週六，依公告表免費或付費）',
+        ],
+        cancelTitle: '取消政策（Cancellation Policy）',
+        cancelSub: '所有修改或取消皆須以 Email 通知飯店並獲確認。',
+        thSeason: '季節區間',
+        thNotice: '提前通知扣款',
+        thLate: '短期取消 / No-Show / 提前退房',
+        cancelRows: [
+          ['Peak Season (01.01.27 – 02.01.27)', '抵達前 45 天：收 1 晚房費', '0–21 天前、No-Show、提前退房：收全額'],
+          ['Normal Season (03.01.27–14.07.27, 01.09.27–31.10.27)', '抵達前 14 天：收 1 晚房費', '0–3 天前、No-Show、提前退房：收全額'],
+          ['High Season (15.07.27 – 31.08.27)', '抵達前 30 天：收 1 晚房費', '0–14 天前、No-Show、提前退房：收全額'],
+        ],
+        bankTitle: '匯款帳戶（Bank Mandiri Nusa Dua）',
+        bankRows: [
+          ['Bank / Branch', 'PT. Bank Mandiri (Persero) Tbk. · Nusa Dua'],
+          ['Account Name', 'PT. Wisma Benoa International'],
+          ['Account No.', '175-000-356-9851 (IDR)'],
+          ['SWIFT Code', 'BMRIIDJA'],
+        ],
+        prepayTitle: '預付期限與付款規則',
+        prepayList: [
+          '所有訂單須以 IDR 銀行轉帳全額預付，轉帳手續費由旅行社負擔。',
+          '<strong>Normal Season</strong>：抵達前 <strong>14 天</strong>付清。',
+          '<strong>High Season</strong>：抵達前 <strong>21 天</strong>付清。',
+          '<strong>Peak Season</strong>：抵達前 <strong>45 天</strong>付清。',
+          '未依限收到預付款將不予確認房源，且可能直接向旅客收款。',
+        ],
+        tcTitle: '一般條款（Terms & Conditions 1–10）',
+        tcList: [
+          '最少入住 2 晚。',
+          '報價為 IDR，含 10% 服務費與現行政府稅（含 GST），無佣金。',
+          '僅適用於促銷期間。',
+          '僅限新訂房（NEW BOOKING）。',
+          '2027 年 3 月 8 日 Nyepi 期間禁止 Check-in 與 Check-out。',
+          '訂房時須提供促銷代碼 NBB-SPC-GBT27。',
+          'Novotel Bali Benoa 保留提前 30 天書面通知修改或終止促銷之權利。',
+          '僅限 FIT 與 GIT（上限 25 間）；MICE 與 Ad Hoc 另行報價。',
+          '未經 Accor 事前書面核准，不得透過自有、關聯或子公司網路管道直售消費者。',
+          '所有訂房皆視當時房況與配額確認。',
+        ],
+        distTitle: '分銷與網路限制',
+        distList: [
+          '僅限打包、套裝或型錄休閒旅遊業務，限合法旅行社使用。',
+          '嚴禁於指定市場外銷售，亦不得提供予網路分銷／零售商。',
+          '不得以單訂飯店（Hotel-only / 非套裝）方式於線上通路販售。',
+        ],
+        fmTitle: '不可抗力條款（Force Majeure）',
+        fmList: [
+          '飯店與旅行社：因不可預見之不可抗力致延遲或無法履約，雙方免責；逾 30 天未達共識得書面終止。',
+          '飯店與旅客：旅行社僅為中介，不得代為認定不可抗力；飯店於必要時得安排替代住宿與接駁。',
+        ],
+        signTitle: '合約確認與簽署欄位',
+        signNote: '發函日：25 December 2026 · 印尼法律管轄',
+        signatories: [
+          ['Prepared by', 'Ade Wahyudiarta', 'Sales Manager'],
+          ['Acknowledge by', 'Ari Widiani', 'Asst. Director of Sales'],
+          ['Agreed & confirmed', 'Juliana Liew', 'General Manager'],
+          ['Tour Operator', 'Mr. Effendy Sakamoto', 'GM · Great Bali Tour'],
+        ],
+        footerNote: '依據 Novotel Bali Benoa Campaign Rate (01.01.27 – 31.10.27) 整理，實際以簽署正本為準。',
+      },
+      id: {
+        docTitle: 'Novotel Bali Benoa Campaign Rate — Ringkasan Kontrak',
+        badgeMarket: 'Pasar CN / TW / HK',
+        badgeRateType: 'Nett · Non-Komisi',
+        headerTitle: 'Novotel Bali Benoa — Campaign Rate 01.01.27 – 31.10.27',
+        btnPrint: 'Cetak / A4',
+        kpis: [
+          { label: 'Periode Booking', value: '01 Jan – 31 Mar 2027', sub: 'Booking Period · Reservasi baru' },
+          { label: 'Periode Menginap', value: '01 Jan – 31 Oct 2027', sub: 'Kode Kampanye: NBB-SPC-GBT27' },
+          { label: 'Batas FIT & GIT', value: 'Maks. 25 Kamar', sub: 'Min. 2 malam · MICE/Ad Hoc terpisah' },
+          { label: 'Blackout Nyepi', value: '08 Mar 2027', sub: 'Tidak ada check-in / check-out' },
+        ],
+        tabs: {
+          rates: 'Tarif & Fasilitas',
+          payment: 'Pembayaran & Pembatalan',
+          terms: 'Syarat & Distribusi',
+        },
+        auditTitle: 'Catatan Audit & Distribusi Kontrak',
+        auditList: [
+          '<strong>Batas tanda tangan</strong>: wajib dikembalikan dalam <strong>30 hari</strong> sejak tanggal terbit (25 Des 2026) atau dianggap batal.',
+          '<strong>Larangan online</strong>: tanpa izin tertulis Accor, dilarang dijual via internet, OTA, atau hotel-only non-paket.',
+          '<strong>Catatan redaksi</strong>: terdapat salah ketik pada draf (<code>ay not assign</code>, <code>to be constructed</code>) untuk dicek saat penandatanganan.',
+        ],
+        rateTableTitle: 'Tabel Tarif Normal Season (Termasuk Sarapan 2 Pax, 10% Layanan & Pajak)',
+        rateTableSub: 'Kepada: Great Bali Tour (Attn: Mr. Effendy Sakamoto)',
+        thRoom: 'Tipe Kamar (Room Type)',
+        rooms: [
+          ['Deluxe Garden View at Garden Wing', 'IDR 1,350,000', 'IDR 1,300,000'],
+          ['Deluxe Pool View at Garden Wing', 'IDR 1,500,000', 'IDR 1,550,000'],
+          ['Deluxe Pool Access at Garden Wing', 'IDR 1,700,000', 'IDR 1,750,000'],
+          ['Tropical Terrace at Beach Wing', 'IDR 2,550,000', 'IDR 2,500,000'],
+        ],
+        surPeakTag: 'Surcharge Peak Season',
+        surHighTag: 'Surcharge High Season',
+        surUnit: 'net / kamar / malam',
+        familyTitle: 'Family Plan & Extra Bed',
+        familyList: [
+          'Extra bed (termasuk sarapan, s/d 31 Mar 2027): <strong>IDR 490,000</strong> net/malam.',
+          'Extra bed (termasuk sarapan, mulai 01 Apr 2027): <strong>IDR 550,000</strong> net/malam.',
+          'Baby cot: sesuai permintaan, gratis (tergantung ketersediaan).',
+        ],
+        incTitle: 'Fasilitas Termasuk (Inclusions)',
+        incList: [
+          'Sarapan prasmanan harian untuk 2 orang & 2 botol air mineral/hari',
+          'Fasilitas pembuat kopi/teh & safety deposit box di kamar',
+          'Wi-Fi gratis seluruh area & shuttle ke Bali Collection sesuai jadwal',
+          'Akses 3 kolam renang luar ruang, fitness centre, kids club, biliar & tenis meja',
+          'Aktivitas resor harian (Minggu–Sabtu, gratis/berbayar sesuai papan jadwal)',
+        ],
+        cancelTitle: 'Kebijakan Pembatalan (Cancellation Policy)',
+        cancelSub: 'Semua perubahan atau pembatalan wajib melalui email dan diterima hotel.',
+        thSeason: 'Periode Musim',
+        thNotice: 'Batas Pemberitahuan',
+        thLate: 'Pembatalan Dekat / No-Show / Early Departure',
+        cancelRows: [
+          ['Peak Season (01.01.27 – 02.01.27)', '45 hari sebelum tiba: 1 malam', '0–21 hari, no-show, perpendekan inap: biaya penuh'],
+          ['Normal Season (03.01.27–14.07.27, 01.09.27–31.10.27)', '14 hari sebelum tiba: 1 malam', '0–3 hari, no-show, perpendekan inap: biaya penuh'],
+          ['High Season (15.07.27 – 31.08.27)', '30 hari sebelum tiba: 1 malam', '0–14 hari, no-show, perpendekan inap: biaya penuh'],
+        ],
+        bankTitle: 'Rekening Pembayaran (Bank Mandiri Nusa Dua)',
+        bankRows: [
+          ['Bank / Cabang', 'PT. Bank Mandiri (Persero) Tbk. · Nusa Dua'],
+          ['Nama Akun', 'PT. Wisma Benoa International'],
+          ['No. Rekening', '175-000-356-9851 (IDR)'],
+          ['SWIFT Code', 'BMRIIDJA'],
+        ],
+        prepayTitle: 'Ketentuan Pembayaran di Muka (Prepayment)',
+        prepayList: [
+          'Wajib prabayar penuh via transfer bank IDR; biaya transfer ditanggung tour operator.',
+          '<strong>Normal Season</strong>: lunas <strong>14 hari</strong> sebelum kedatangan.',
+          '<strong>High Season</strong>: lunas <strong>21 hari</strong> sebelum kedatangan.',
+          '<strong>Peak Season</strong>: lunas <strong>45 hari</strong> sebelum kedatangan.',
+          'Tanpa prabayar, kamar tidak terkonfirmasi dan hotel berhak menagih langsung ke tamu.',
+        ],
+        tcTitle: 'Syarat & Ketentuan (Terms & Conditions 1–10)',
+        tcList: [
+          'Minimum menginap 2 malam.',
+          'Tarif dalam IDR termasuk 10% layanan & pajak pemerintah (termasuk GST), non-komisi.',
+          'Berlaku hanya selama periode promosi.',
+          'Hanya untuk NEW BOOKING.',
+          'Tidak ada check-in & check-out saat Nyepi pada 8 Maret 2027.',
+          'Cantumkan kode kampanye NBB-SPC-GBT27 saat reservasi.',
+          'Novotel Bali Benoa berhak mengubah/menghentikan kampanye dengan pemberitahuan tertulis 30 hari.',
+          'Hanya untuk FIT & GIT (maks. 25 kamar); MICE & Ad Hoc berdasarkan permintaan.',
+          'Tidak boleh ditawarkan langsung ke konsumen via internet/afiliasi tanpa izin tertulis Accor.',
+          'Tergantung ketersediaan dan alokasi saat pemesanan.',
+        ],
+        distTitle: 'Distribusi & Pembatasan Internet',
+        distList: [
+          'Hanya untuk paket/brosur leisure bagi tour operator resmi.',
+          'Dilarang ditawarkan di luar pasar yang ditentukan atau ke pihak distributor online.',
+          'Tidak berlaku untuk penjualan hotel-only (non-paket) di kanal konsumen daring.',
+        ],
+        fmTitle: 'Keadaan Kahar (Force Majeure)',
+        fmList: [
+          'Hotel & operator: bebas tanggung jawab atas hambatan force majeure; >30 hari tanpa solusi dapat diakhiri tertulis.',
+          'Hotel & tamu: operator hanya perantara; penentuan force majeure & relokasi ada pada kebijakan hotel.',
+        ],
+        signTitle: 'Persetujuan & Penandatanganan',
+        signNote: 'Tanggal terbit: 25 Desember 2026 · Hukum Indonesia',
+        signatories: [
+          ['Prepared by', 'Ade Wahyudiarta', 'Sales Manager'],
+          ['Acknowledge by', 'Ari Widiani', 'Asst. Director of Sales'],
+          ['Agreed & confirmed', 'Juliana Liew', 'General Manager'],
+          ['Tour Operator', 'Mr. Effendy Sakamoto', 'GM · Great Bali Tour'],
+        ],
+        footerNote: 'Disusun berdasarkan Novotel Bali Benoa Campaign Rate (01.01.27 – 31.10.27).',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'rates';
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['rates', 'payment', 'terms'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+
+      document.getElementById('badge-market').textContent = t.badgeMarket;
+      document.getElementById('badge-rate-type').textContent = t.badgeRateType;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('btn-print').textContent = t.btnPrint;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-list').innerHTML = t.auditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-1.5 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-rates').textContent = t.tabs.rates;
+      document.getElementById('tab-payment').textContent = t.tabs.payment;
+      document.getElementById('tab-terms').textContent = t.tabs.terms;
+
+      document.getElementById('rate-table-title').textContent = t.rateTableTitle;
+      document.getElementById('rate-table-sub').textContent = t.rateTableSub;
+      document.getElementById('th-room').textContent = t.thRoom;
+      document.getElementById('rate-tbody').innerHTML = t.rooms.map(([room, p1, p2]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${room}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-ink tabular-nums">${p1}</td>
+          <td class="py-3.5 px-6 text-right font-semibold text-accent tabular-nums">${p2}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('sur-peak-tag').textContent = t.surPeakTag;
+      document.getElementById('sur-high-tag').textContent = t.surHighTag;
+      document.getElementById('sur-unit-1').textContent = t.surUnit;
+      document.getElementById('sur-unit-2').textContent = t.surUnit;
+
+      document.getElementById('family-title').textContent = t.familyTitle;
+      document.getElementById('family-list').innerHTML = t.familyList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('inc-title').textContent = t.incTitle;
+      document.getElementById('inc-list').innerHTML = t.incList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('cancel-title').textContent = t.cancelTitle;
+      document.getElementById('cancel-sub').textContent = t.cancelSub;
+      document.getElementById('th-season').textContent = t.thSeason;
+      document.getElementById('th-notice').textContent = t.thNotice;
+      document.getElementById('th-late').textContent = t.thLate;
+      document.getElementById('cancel-tbody').innerHTML = t.cancelRows.map(([s, n, l]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${s}</td>
+          <td class="py-3.5 px-4 text-accent font-medium tabular-nums">${n}</td>
+          <td class="py-3.5 px-6 text-ink/90">${l}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bank-title').textContent = t.bankTitle;
+      document.getElementById('bank-rows').innerHTML = t.bankRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('prepay-title').textContent = t.prepayTitle;
+      document.getElementById('prepay-list').innerHTML = t.prepayList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('tc-title').textContent = t.tcTitle;
+      document.getElementById('tc-list').innerHTML = t.tcList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('dist-title').textContent = t.distTitle;
+      document.getElementById('dist-list').innerHTML = t.distList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('fm-title').textContent = t.fmTitle;
+      document.getElementById('fm-list').innerHTML = t.fmList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('sign-title').textContent = t.signTitle;
+      document.getElementById('sign-note').textContent = t.signNote;
+      document.getElementById('sign-grid').innerHTML = t.signatories.map(([role, name, title]) => `
+        <div class="bg-card border border-line rounded-xl p-4 space-y-1">
+          <p class="text-xs text-muted">${role}</p>
+          <p class="font-bold text-ink">${name}</p>
+          <p class="text-xs text-muted">${title}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
