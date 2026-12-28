@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIBE Bali Legian — Contract Rate 26–27</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-2 z-30 bg-card/95 backdrop-blur border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">ACCOR TRIBE</span>
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line tabular-nums">Validity 2026–2027</span>
+            <span id="badge-fit" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line"></span>
+            <span id="badge-noncomm" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p id="header-meta" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <div class="inline-flex rounded-xl bg-bg p-1 border border-line" role="group" aria-label="Language Switcher">
+            <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">中文</button>
+            <button id="btn-id" type="button" onclick="setLang('id')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">Indonesia</button>
+          </div>
+          <button type="button" onclick="window.print()" id="btn-print" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-line bg-policy text-ink hover:bg-accentSoft transition-colors"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Audit Warning Callout -->
+    <section class="bg-amber-50/90 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <ul id="audit-list" class="text-xs sm:text-sm text-amber-900 space-y-1 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Summary Cards -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. Tabbed Navigation -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm no-print" role="tablist">
+      <button id="tab-rates" type="button" role="tab" onclick="setTab('rates')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-policies" type="button" role="tab" onclick="setTab('policies')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-terms" type="button" role="tab" onclick="setTab('terms')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: Rates & Meals -->
+    <main id="panel-rates" class="space-y-6">
+      <!-- Room-Type Filter Bar -->
+      <section class="bg-card border border-line rounded-2xl p-4 sm:p-5 shadow-sm no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Room Type Filter">
+          <button type="button" data-room="All" onclick="setRoomFilter('All')" class="room-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors"></button>
+          <button type="button" data-room="Tribe Extra Balcony" onclick="setRoomFilter('Tribe Extra Balcony')" class="room-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors"></button>
+          <button type="button" data-room="Tribe Extra Pool View" onclick="setRoomFilter('Tribe Extra Pool View')" class="room-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors"></button>
+          <button type="button" data-room="TRIBE Max" onclick="setRoomFilter('TRIBE Max')" class="room-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors"></button>
+        </div>
+        <span id="rate-row-count" class="text-xs text-muted font-medium tabular-nums"></span>
+      </section>
+
+      <!-- Seasonal Contract Rate Table -->
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="rates-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="rates-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accentSoft text-accent border border-line self-start tabular-nums">IDR / Room / Night</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[880px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-room" class="py-3.5 px-5 font-semibold"></th>
+                <th id="th-from" class="py-3.5 px-3 font-semibold"></th>
+                <th id="th-until" class="py-3.5 px-3 font-semibold"></th>
+                <th id="th-single" class="py-3.5 px-3 font-semibold text-right"></th>
+                <th id="th-double" class="py-3.5 px-3 font-semibold text-right"></th>
+                <th id="th-triple" class="py-3.5 px-3 font-semibold text-right"></th>
+                <th id="th-meal" class="py-3.5 px-3 font-semibold text-center"></th>
+                <th id="th-allot" class="py-3.5 px-5 font-semibold text-center"></th>
+              </tr>
+            </thead>
+            <tbody id="rates-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Meals & NY Compulsory Dinner -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="lg:col-span-2 bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-line">
+            <h3 id="meal-table-title" class="text-lg font-bold text-ink"></h3>
+            <p id="meal-table-sub" class="text-xs sm:text-sm text-muted mt-1"></p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="bg-policy border-b border-line text-xs uppercase tracking-wider text-muted">
+                  <th id="th-m-type" class="py-3 px-5 font-semibold"></th>
+                  <th id="th-m-adult" class="py-3 px-4 font-semibold text-right"></th>
+                  <th id="th-m-child" class="py-3 px-5 font-semibold text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="meal-tbody" class="divide-y divide-line text-sm"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="bg-accent text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span id="ny-tag" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+            <h3 id="ny-title" class="text-xl font-bold"></h3>
+            <p id="ny-desc" class="text-sm text-white/85 leading-relaxed"></p>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-xl p-4 space-y-2 text-sm tabular-nums">
+            <div class="flex justify-between">
+              <span class="text-white/80">Date (OCR)</span>
+              <span class="font-semibold">31-Dec-26</span>
+            </div>
+            <div class="flex justify-between">
+              <span id="ny-adult-lbl" class="text-white/80"></span>
+              <span class="font-bold">IDR 350,000</span>
+            </div>
+            <div class="flex justify-between">
+              <span id="ny-child-lbl" class="text-white/80"></span>
+              <span class="font-bold">IDR 350,000</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Tab 2: Policies & Cancellation -->
+    <section id="panel-policies" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="ci-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="ci-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="close-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="close-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="child-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="child-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="credit-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="credit-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line">
+          <h2 id="cancel-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="cancel-sub" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-c-period" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-c-50" class="py-3.5 px-4 font-semibold"></th>
+                <th id="th-c-100" class="py-3.5 px-6 font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody id="cancel-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Tab 3: Terms, Bank & Contacts -->
+    <section id="panel-terms" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="bank-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <div id="bank-rows" class="space-y-2 text-sm"></div>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="dist-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="dist-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="brochure-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="brochure-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="fm-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="fm-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <h3 id="contact-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <div id="contact-rows" class="space-y-2 text-sm"></div>
+        </article>
+        <article class="bg-accent text-white rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <h3 id="sign-title" class="text-lg font-bold border-b border-white/20 pb-3"></h3>
+          <div id="sign-rows" class="space-y-2 text-sm text-white/90"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const CONTRACT_RATES = [
+      // Tribe Extra Balcony
+      { room: 'Tribe Extra Balcony', from: 'Immediately', until: '22-Dec-26', single: '990,000', double: '990,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Balcony', from: '23-Dec-26', until: '4-Jan-27', single: '1,190,000', double: '1,190,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Balcony', from: '5-Jan-27', until: '28-Feb-27', single: '990,000', double: '990,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Balcony', from: '1-Mar-27', until: '31-Mar-27', single: '990,000', double: '990,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Balcony', from: '1-Apr-27', until: '31-May-27', single: '990,000', double: '990,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Balcony', from: '1-Jun-27', until: '30-Jun-27', single: '990,000', double: '990,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Balcony', from: '1-Jul-27', until: '31-Aug-27', single: '1,240,000', double: '1,240,000', triple: '350,000', meal: 'BR', allot: 'On request / TBD', flagMeal: true },
+      { room: 'Tribe Extra Balcony', from: '1-Sep-27', until: '31-Oct-27', single: '990,000', double: '990,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+
+      // Tribe Extra Pool View
+      { room: 'Tribe Extra Pool View', from: 'Immediately', until: '22-Dec-26', single: '1,150,000', double: '1,150,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '23-Dec-26', until: '4-Jan-27', single: '1,350,000', double: '1,350,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '5-Jan-27', until: '28-Feb-27', single: '1,150,000', double: '1,150,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '1-Mar-27', until: '31-Mar-27', single: '1,150,000', double: '1,150,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '1-Apr-27', until: '31-May-27', single: '1,150,000', double: '1,150,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '1-Jun-27', until: '30-Jun-27', single: '1,150,000', double: '1,150,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '1-Jul-27', until: '31-Aug-27', single: '1,400,000', double: '1,400,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'Tribe Extra Pool View', from: '1-Sep-27', until: '31-Oct-27', single: '1,150,000', double: '1,150,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+
+      // TRIBE Max
+      { room: 'TRIBE Max', from: 'Immediately', until: '22-Dec-26', single: '1,450,000', double: '1,450,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '23-Dec-26', until: '4-Jan-27', single: '1,650,000', double: '1,650,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '5-Jan-27', until: '28-Feb-27', single: '1,450,000', double: '1,450,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '1-Mar-27', until: '31-Mar-27', single: '1,450,000', double: '1,450,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '1-Apr-27', until: '31-May-27', single: '1,450,000', double: '1,450,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '1-Jun-27', until: '30-Jun-27', single: '1,450,000', double: '1,450,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '1-Jul-27', until: '31-Aug-27', single: '1,700,000', double: '1,700,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+      { room: 'TRIBE Max', from: '1-Sep-27', until: '31-Oct-27', single: '1,450,000', double: '1,450,000', triple: '350,000', meal: 'BB', allot: 'On request / TBD' },
+    ];
+
+    const I18N = {
+      zh: {
+        docTitle: 'TRIBE Bali Legian — Contract Rate 26–27',
+        badgeFit: 'FIT 1–7 Rooms',
+        badgeNoncomm: 'Non-Commissionable',
+        headerTitle: 'TRIBE Bali Legian — Contract Rate 26–27',
+        headerMeta: 'Jl. Padma Utara, PO Box 1004, Legian, Bali · 合作夥伴：PT. Great Bali Tour · 簽核日：22 December 2026',
+        btnPrint: '列印 / A4 匯出',
+        auditTitle: '合約稽核提醒（請向飯店二次確認）',
+        auditList: [
+          '<strong>餐標差異</strong>：<code>1-Jul-27 to 31-Aug-27</code> 的 Tribe Extra Balcony 餐標顯示為 <code>BR</code>，其餘列皆為 <code>BB</code>（Bed & Breakfast）。',
+          '<strong>OCR 雜訊</strong>：原檔部分日期與金額有底線或句點誤植（如 <code>1-SeD-27</code>、<code>31-Auo-27</code>、<code>350.000</code>），本表已正規化為標準日期與千分位。',
+          '<strong>跨年晚宴日期</strong>：New Year Compulsory Dinner 表格列示 <code>31-Dec-26</code> 為 <code>350,000</code>，與 2027 跨年檔期不同，請核對實際適用年度。',
+          '<strong>兒童免費年齡</strong>：本合約為<strong>未滿 12 歲</strong>同床免費（Campaign Offer 促銷版為未滿 10 歲）。',
+        ],
+        kpis: [
+          { label: 'Validity / 效期', value: 'Until 31 Oct 2027', sub: '即日起至 2027-10-31 · 簽核 22 Dec 2026' },
+          { label: 'Market & Segment', value: 'All Market / FIT 1–7', sub: '團體（系列／Ad Hoc／MICE）另案報價' },
+          { label: 'Tax & Rate Basis', value: 'Incl. Tax & Service', sub: 'Nett Non-Comm · 每 6 個月可檢討匯率' },
+          { label: 'Credit & Bank', value: '30-Day Credit', sub: 'Permata Bank · 0702797098 (IDR)' },
+        ],
+        tabs: {
+          rates: '房價與餐食',
+          policies: '政策與取消',
+          terms: '條款、匯款與聯絡',
+        },
+        roomFilterLabels: {
+          All: '全部房型 (24)',
+          'Tribe Extra Balcony': 'Tribe Extra Balcony',
+          'Tribe Extra Pool View': 'Tribe Extra Pool View',
+          'TRIBE Max': 'TRIBE Max',
+        },
+        rateRowCount: (shown, total) => `顯示 ${shown} / ${total} 筆時段`,
+        ratesTitle: '年度合約房價表（Single / Double / Triple Supplement）',
+        ratesSub: '所有費率為 IDR、含稅與服務費、不可拆佣；Allotment／Cut-Off 原檔未填列者標示為 On request / TBD。',
+        thRoom: '房型',
+        thFrom: 'From',
+        thUntil: 'Until',
+        thSingle: 'Single',
+        thDouble: 'Double',
+        thTriple: 'Triple Supp.',
+        thMeal: 'Meal Plan',
+        thAllot: 'Allotment / Cut-Off',
+        mealTableTitle: '餐飲加購費率（Meal Rate · IDR）',
+        mealTableSub: '有效期間：Immediately – 31-Oct-27（早餐含於房價，兒童加購另計）。',
+        thMType: '餐別',
+        thMAdult: '成人 (Adult)',
+        thMChild: '兒童 (Child)',
+        mealRows: [
+          ['Breakfast (Buffet)', 'Included', '75,000'],
+          ['Lunch', '280,000', '200,000'],
+          ['Dinner', '350,000', '200,000'],
+        ],
+        nyTag: 'Compulsory Dinner',
+        nyTitle: 'New Year Compulsory Dinner',
+        nyDesc: '原檔表格列示跨年強制晚宴費率，實際適用 2026 或 2027 年底請以書面確認。',
+        nyAdultLbl: '成人 (Adult)',
+        nyChildLbl: '兒童 (Child)',
+        ciTitle: '入住／退房與延遲退房收費',
+        ciList: [
+          'Check-in：<strong>14:00</strong>（全時段）；保證提前入住須前晚保留，收 <strong>100%</strong> 1 晚合約價（含早餐）。',
+          'Check-out：<strong>12:00</strong>；保證延遲至 18:00 收 <strong>50%</strong>，逾 18:00 收 <strong>100%</strong> 1 晚合約價。',
+        ],
+        closeTitle: 'Close-out 與特殊限制',
+        closeList: [
+          '高住房率時，飯店有權發布 Black-out Dates。',
+          'Peak Season 最少連續入住 <strong>3 晚</strong>。',
+          '所有訂房須含 <strong>1× NY Compulsory Dinner</strong>。',
+          '<strong>2027/12/31 禁止退房</strong>；<strong>Nyepi 靜默日禁止入住與退房</strong>。',
+          'Family Room 僅採需求確認。',
+        ],
+        childTitle: '兒童政策（Children Policy）',
+        childList: [
+          '<strong>1 位未滿 12 歲兒童</strong>與父母同床免費入住。',
+          '兒童早餐加購：<strong>IDR 75,000 nett</strong> / 童 / 天。',
+        ],
+        creditTitle: '付款與信用帳期（Payment & Credit）',
+        creditList: [
+          '未核准信用帳期者須全額付款；核准信用之旅行社於發票後 <strong>30 天內</strong>全額結清。',
+          '飯店保留撤回信用額度之權利。',
+        ],
+        cancelTitle: '階梯式取消與 No-Show 政策',
+        cancelSub: '縮短入住天數之修改比照取消條件；No-Show 收取全段住宿 100% 費用。',
+        thCPeriod: '期間',
+        thC50: '50% 扣款門檻',
+        thC100: '100% 扣款門檻',
+        cancelRows: [
+          ['All other periods (Normal)', '抵達前 72 小時內', '抵達前 24 小時內'],
+          ['High Season (01 Jul – 31 Aug 2027)', '抵達前 14 天內', '抵達前 7 天內'],
+          ['Peak Season (23 Dec 2026 – 04 Jan 2027)', '抵達前 21 天內', '抵達前 14 天內'],
+        ],
+        bankTitle: '匯款帳戶資訊（Permata Bank）',
+        bankRows: [
+          ['Bank Name', 'Permata Bank'],
+          ['Account Name', 'PT Bali Sarana Sejahtera'],
+          ['Account Number', '0702797098 (IDR)'],
+          ['SWIFT Code', 'BBBAIDJA'],
+        ],
+        distTitle: '分銷與網路限制',
+        distList: [
+          '僅限搭配套裝、打包或型錄休閒旅遊，限合法 Tour Operator。',
+          '未經 Accor 事前書面核准，嚴禁網路直售、OTA 轉售或 Hotel-only 線上銷售。',
+          '配額須納入批發計畫並每季檢討；匯率波動每 6 個月得檢討費率。',
+        ],
+        brochureTitle: '型錄與照片核准',
+        brochureList: [
+          '所有提及飯店之型錄文案與照片須事先取得飯店核准。',
+          '印刷前須送交校稿簽核，並提供型錄副本或網頁連結。',
+        ],
+        fmTitle: '不可抗力條款（Force Majeure）',
+        fmList: [
+          '因不可預見之不可抗力致延遲或無法履約，雙方免責並各自負擔費用。',
+          '若持續超過 <strong>30 天</strong>且協商未果，任一方得以書面通知終止合約。',
+        ],
+        contactTitle: '聯絡與訂房窗口',
+        contactRows: [
+          ['Sales / Asst. Sales Mgr', 'Dwi Lestari · dwi.LESTARI@accor.com'],
+          ['Reservation Contact', 'Longny Marcello · Longny.MARCELLO@accor.com'],
+          ['Telephone', '+62 361-767688'],
+          ['Partner (Great Bali Tour)', 'Effendy Sakamoto · effendysakamoto.greatbali@gmail.com'],
+        ],
+        signTitle: '簽署資訊（Signatures）',
+        signRows: [
+          ['TRIBE Bali Legian', 'Dwi Lestari (Asst. Sales Manager)'],
+          ['Partner', 'Effendy Sakamoto (GM, PT. Great Bali Tour)'],
+          ['Date', '22-Dec-26'],
+          ['Timestamp', '12/22/2026 5:22 PM'],
+        ],
+        footerNote: '依據 TRIBE Bali Legian Contract Rate 26–27 (PT. Great Bali Tour) 整理。',
+      },
+      id: {
+        docTitle: 'TRIBE Bali Legian — Contract Rate 26–27',
+        badgeFit: 'FIT 1–7 Kamar',
+        badgeNoncomm: 'Non-Commissionable',
+        headerTitle: 'TRIBE Bali Legian — Contract Rate 26–27',
+        headerMeta: 'Jl. Padma Utara, PO Box 1004, Legian, Bali · Mitra: PT. Great Bali Tour · Tanggal: 22 Desember 2026',
+        btnPrint: 'Cetak / A4',
+        auditTitle: 'Catatan Audit Kontrak (Perlu Verifikasi Hotel)',
+        auditList: [
+          '<strong>Kode makan</strong>: periode <code>1-Jul-27 s/d 31-Aug-27</code> untuk Tribe Extra Balcony tertulis <code>BR</code>, sedangkan baris lain <code>BB</code>.',
+          '<strong>Artefak OCR</strong>: tanggal/angka pada sumber memiliki garis bawah atau titik (mis. <code>1-SeD-27</code>, <code>31-Auo-27</code>, <code>350.000</code>) dan dinormalisasi di sini.',
+          '<strong>Gala Dinner Tahun Baru</strong>: tabel mencantumkan <code>31-Dec-26</code> sebesar <code>350,000</code>; pastikan kesesuaian tahun kalender.',
+          '<strong>Batas usia anak</strong>: kontrak ini menggratiskan anak <strong>di bawah 12 tahun</strong> (penawaran kampanye di bawah 10 tahun).',
+        ],
+        kpis: [
+          { label: 'Masa Berlaku', value: 's/d 31 Okt 2027', sub: 'Segera s/d 31-Oct-27 · TTD 22 Des 2026' },
+          { label: 'Pasar & Segmen', value: 'All Market / FIT 1–7', sub: 'Grup (series/ad hoc/MICE) terpisah' },
+          { label: 'Pajak & Basis Tarif', value: 'Termasuk Pajak & Servis', sub: 'Nett Non-Comm · Review tiap 6 bulan' },
+          { label: 'Kredit & Bank', value: 'Kredit 30 Hari', sub: 'Permata Bank · 0702797098 (IDR)' },
+        ],
+        tabs: {
+          rates: 'Tarif & Makanan',
+          policies: 'Kebijakan & Batal',
+          terms: 'Ketentuan, Bank & Kontak',
+        },
+        roomFilterLabels: {
+          All: 'Semua Kamar (24)',
+          'Tribe Extra Balcony': 'Tribe Extra Balcony',
+          'Tribe Extra Pool View': 'Tribe Extra Pool View',
+          'TRIBE Max': 'TRIBE Max',
+        },
+        rateRowCount: (shown, total) => `Menampilkan ${shown} / ${total} periode`,
+        ratesTitle: 'Tabel Tarif Kontrak Tahunan (Single / Double / Triple Supplement)',
+        ratesSub: 'Dalam IDR termasuk pajak & servis, non-komisi; alokasi/cut-off kosong ditandai On request / TBD.',
+        thRoom: 'Tipe Kamar',
+        thFrom: 'Dari',
+        thUntil: 'Sampai',
+        thSingle: 'Single',
+        thDouble: 'Double',
+        thTriple: 'Triple Supp.',
+        thMeal: 'Meal Plan',
+        thAllot: 'Alokasi / Cut-Off',
+        mealTableTitle: 'Tarif Makanan Tambahan (Meal Rate · IDR)',
+        mealTableSub: 'Berlaku: Immediately – 31-Oct-27 (sarapan termasuk tarif kamar).',
+        thMType: 'Jenis',
+        thMAdult: 'Dewasa',
+        thMChild: 'Anak',
+        mealRows: [
+          ['Breakfast (Buffet)', 'Included', '75,000'],
+          ['Lunch', '280,000', '200,000'],
+          ['Dinner', '350,000', '200,000'],
+        ],
+        nyTag: 'Compulsory Dinner',
+        nyTitle: 'New Year Compulsory Dinner',
+        nyDesc: 'Tertera pada dokumen sumber; konfirmasikan keberlakuan untuk akhir tahun 2026 atau 2027.',
+        nyAdultLbl: 'Dewasa (Adult)',
+        nyChildLbl: 'Anak (Child)',
+        ciTitle: 'Check-in / Check-out & Biaya Tambahan',
+        ciList: [
+          'Check-in: <strong>14:00</strong>; early check-in terjamin memblokir malam sebelumnya (<strong>100%</strong> tarif kontrak).',
+          'Check-out: <strong>12:00</strong>; late check-out s/d 18:00 <strong>50%</strong>, setelah 18:00 <strong>100%</strong> tarif kontrak.',
+        ],
+        closeTitle: 'Close-out & Pembatasan',
+        closeList: [
+          'Hotel berhak mengirim black-out dates saat okupansi tinggi.',
+          'Peak Season minimum menginap <strong>3 malam</strong>.',
+          'Semua pemesanan wajib menyertakan <strong>1× NY Compulsory Dinner</strong>.',
+          '<strong>Tidak ada check-out 31 Des</strong>; <strong>tidak ada CI/CO saat Nyepi</strong>.',
+          'Family room berdasarkan permintaan.',
+        ],
+        childTitle: 'Kebijakan Anak (Children Policy)',
+        childList: [
+          'Gratis menginap untuk <strong>1 anak di bawah 12 tahun</strong> berbagi ranjang orang tua.',
+          'Tambahan sarapan anak: <strong>IDR 75,000 nett</strong> / anak / hari.',
+        ],
+        creditTitle: 'Pembayaran & Kredit 30 Hari',
+        creditList: [
+          'Wajib bayar penuh kecuali ada persetujuan kredit; faktur dilunasi dalam <strong>30 hari</strong>.',
+          'Hotel berhak menarik fasilitas kredit sesuai kondisi.',
+        ],
+        cancelTitle: 'Kebijakan Pembatalan & No-Show Bertingkat',
+        cancelSub: 'Perubahan yang memperpendek masa inap mengikuti syarat pembatalan; no-show 100%.',
+        thCPeriod: 'Periode',
+        thC50: 'Denda 50%',
+        thC100: 'Denda 100%',
+        cancelRows: [
+          ['Periode lainnya (Normal)', 'Dalam 72 jam sebelum tiba', 'Dalam 24 jam sebelum tiba'],
+          ['High Season (01 Jul – 31 Agu 2027)', 'Dalam 14 hari sebelum tiba', 'Dalam 7 hari sebelum tiba'],
+          ['Peak Season (23 Des 2026 – 04 Jan 2027)', 'Dalam 21 hari sebelum tiba', 'Dalam 14 hari sebelum tiba'],
+        ],
+        bankTitle: 'Rekening Bank (Permata Bank)',
+        bankRows: [
+          ['Bank Name', 'Permata Bank'],
+          ['Account Name', 'PT Bali Sarana Sejahtera'],
+          ['Account Number', '0702797098 (IDR)'],
+          ['SWIFT Code', 'BBBAIDJA'],
+        ],
+        distTitle: 'Distribusi & Pembatasan Internet',
+        distList: [
+          'Khusus paket/brosur leisure bagi tour operator resmi.',
+          'Dilarang dijual langsung ke konsumen via internet, OTA, atau hotel-only online tanpa izin Accor.',
+          'Alokasi ditinjau triwulanan; tarif dapat ditinjau tiap 6 bulan karena fluktuasi kurs.',
+        ],
+        brochureTitle: 'Persetujuan Brosur & Foto',
+        brochureList: [
+          'Materi teks dan foto hotel wajib disetujui terlebih dahulu.',
+          'Kirimkan draf sebelum cetak serta salinan brosur/tautan web.',
+        ],
+        fmTitle: 'Keadaan Kahar (Force Majeure)',
+        fmList: [
+          'Para pihak bebas tanggung jawab atas hambatan force majeure & menanggung biaya masing-masing.',
+          'Jika berlangsung lebih dari <strong>30 hari</strong> tanpa solusi, kontrak dapat diakhiri tertulis.',
+        ],
+        contactTitle: 'Kontak & Reservasi',
+        contactRows: [
+          ['Sales / Asst. Sales Mgr', 'Dwi Lestari · dwi.LESTARI@accor.com'],
+          ['Reservation Contact', 'Longny Marcello · Longny.MARCELLO@accor.com'],
+          ['Telepon', '+62 361-767688'],
+          ['Mitra (Great Bali Tour)', 'Effendy Sakamoto · effendysakamoto.greatbali@gmail.com'],
+        ],
+        signTitle: 'Penandatanganan (Signatures)',
+        signRows: [
+          ['TRIBE Bali Legian', 'Dwi Lestari (Asst. Sales Manager)'],
+          ['Mitra', 'Effendy Sakamoto (GM, PT. Great Bali Tour)'],
+          ['Tanggal', '22-Dec-26'],
+          ['Waktu', '12/22/2026 5:22 PM'],
+        ],
+        footerNote: 'Disusun berdasarkan TRIBE Bali Legian Contract Rate 26–27 (PT. Great Bali Tour).',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'rates';
+    let currentRoomFilter = 'All';
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['rates', 'policies', 'terms'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setRoomFilter(room) {
+      currentRoomFilter = room;
+      renderRates();
+    }
+
+    function renderRates() {
+      const t = I18N[currentLang];
+      document.querySelectorAll('.room-filter-btn').forEach((btn) => {
+        const r = btn.getAttribute('data-room');
+        btn.textContent = t.roomFilterLabels[r] || r;
+        btn.className = r === currentRoomFilter
+          ? 'room-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-accent text-white shadow-sm transition-colors'
+          : 'room-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-policy text-ink border border-line hover:bg-accentSoft transition-colors';
+      });
+
+      const filtered = currentRoomFilter === 'All'
+        ? CONTRACT_RATES
+        : CONTRACT_RATES.filter((row) => row.room === currentRoomFilter);
+
+      document.getElementById('rate-row-count').textContent = t.rateRowCount(filtered.length, CONTRACT_RATES.length);
+
+      document.getElementById('rates-tbody').innerHTML = filtered.map((r) => {
+        const mealBadge = r.flagMeal
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300" title="OCR discrepancy vs BB">${r.meal}!</span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-accentSoft text-accent">${r.meal}</span>`;
+        return `
+          <tr class="hover:bg-accentSoft/40 transition-colors">
+            <td class="py-3 px-5 font-semibold text-ink whitespace-nowrap">${r.room}</td>
+            <td class="py-3 px-3 text-muted whitespace-nowrap tabular-nums">${r.from}</td>
+            <td class="py-3 px-3 text-muted whitespace-nowrap tabular-nums">${r.until}</td>
+            <td class="py-3 px-3 text-right tabular-nums">${r.single}</td>
+            <td class="py-3 px-3 text-right tabular-nums">${r.double}</td>
+            <td class="py-3 px-3 text-right font-medium text-accent tabular-nums">${r.triple}</td>
+            <td class="py-3 px-3 text-center">${mealBadge}</td>
+            <td class="py-3 px-5 text-center text-xs text-muted whitespace-nowrap">${r.allot}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+
+      document.getElementById('badge-fit').textContent = t.badgeFit;
+      document.getElementById('badge-noncomm').textContent = t.badgeNoncomm;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('header-meta').textContent = t.headerMeta;
+      document.getElementById('btn-print').textContent = t.btnPrint;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-list').innerHTML = t.auditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-1.5 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-rates').textContent = t.tabs.rates;
+      document.getElementById('tab-policies').textContent = t.tabs.policies;
+      document.getElementById('tab-terms').textContent = t.tabs.terms;
+
+      document.getElementById('rates-title').textContent = t.ratesTitle;
+      document.getElementById('rates-sub').textContent = t.ratesSub;
+      document.getElementById('th-room').textContent = t.thRoom;
+      document.getElementById('th-from').textContent = t.thFrom;
+      document.getElementById('th-until').textContent = t.thUntil;
+      document.getElementById('th-single').textContent = t.thSingle;
+      document.getElementById('th-double').textContent = t.thDouble;
+      document.getElementById('th-triple').textContent = t.thTriple;
+      document.getElementById('th-meal').textContent = t.thMeal;
+      document.getElementById('th-allot').textContent = t.thAllot;
+
+      renderRates();
+
+      document.getElementById('meal-table-title').textContent = t.mealTableTitle;
+      document.getElementById('meal-table-sub').textContent = t.mealTableSub;
+      document.getElementById('th-m-type').textContent = t.thMType;
+      document.getElementById('th-m-adult').textContent = t.thMAdult;
+      document.getElementById('th-m-child').textContent = t.thMChild;
+      document.getElementById('meal-tbody').innerHTML = t.mealRows.map(([type, adult, child]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3 px-5 font-semibold text-ink">${type}</td>
+          <td class="py-3 px-4 text-right tabular-nums">${adult}</td>
+          <td class="py-3 px-5 text-right font-medium text-accent tabular-nums">${child}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('ny-tag').textContent = t.nyTag;
+      document.getElementById('ny-title').textContent = t.nyTitle;
+      document.getElementById('ny-desc').textContent = t.nyDesc;
+      document.getElementById('ny-adult-lbl').textContent = t.nyAdultLbl;
+      document.getElementById('ny-child-lbl').textContent = t.nyChildLbl;
+
+      document.getElementById('ci-title').textContent = t.ciTitle;
+      document.getElementById('ci-list').innerHTML = t.ciList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('close-title').textContent = t.closeTitle;
+      document.getElementById('close-list').innerHTML = t.closeList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('child-title').textContent = t.childTitle;
+      document.getElementById('child-list').innerHTML = t.childList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('credit-title').textContent = t.creditTitle;
+      document.getElementById('credit-list').innerHTML = t.creditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('cancel-title').textContent = t.cancelTitle;
+      document.getElementById('cancel-sub').textContent = t.cancelSub;
+      document.getElementById('th-c-period').textContent = t.thCPeriod;
+      document.getElementById('th-c-50').textContent = t.thC50;
+      document.getElementById('th-c-100').textContent = t.thC100;
+      document.getElementById('cancel-tbody').innerHTML = t.cancelRows.map(([p, c50, c100]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${p}</td>
+          <td class="py-3.5 px-4 text-accent font-medium">${c50}</td>
+          <td class="py-3.5 px-6 text-ink/90">${c100}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bank-title').textContent = t.bankTitle;
+      document.getElementById('bank-rows').innerHTML = t.bankRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('dist-title').textContent = t.distTitle;
+      document.getElementById('dist-list').innerHTML = t.distList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('brochure-title').textContent = t.brochureTitle;
+      document.getElementById('brochure-list').innerHTML = t.brochureList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('fm-title').textContent = t.fmTitle;
+      document.getElementById('fm-list').innerHTML = t.fmList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('contact-title').textContent = t.contactTitle;
+      document.getElementById('contact-rows').innerHTML = t.contactRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('sign-title').textContent = t.signTitle;
+      document.getElementById('sign-rows').innerHTML = t.signRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-white/15 last:border-b-0">
+          <span class="text-white/75">${k}</span>
+          <span class="font-semibold text-white tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
