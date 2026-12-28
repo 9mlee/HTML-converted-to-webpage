@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinama Villa — 付款與鎖房政策公告</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-6 px-4 sm:py-10 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. 頁首區塊 -->
+    <header class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">Kinama Villa</span>
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line tabular-nums">2026-12-28</span>
+            <span id="badge-policy" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p id="header-contact" class="text-sm text-muted leading-relaxed"></p>
+        </div>
+
+        <!-- 語言切換按鈕 -->
+        <div class="inline-flex rounded-xl bg-bg p-1 border border-line self-start shrink-0" role="group" aria-label="Language Switcher">
+          <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200">
+            中文
+          </button>
+          <button id="btn-id" type="button" onclick="setLang('id')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200">
+            Indonesia
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 稽核與提醒卡片（缺漏價表與匯款帳號提醒） -->
+    <section class="bg-amber-50 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <p id="audit-desc" class="text-xs sm:text-sm text-amber-900 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI 指標卡片 -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. 分頁導覽 -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm" role="tablist">
+      <button id="tab-payment" type="button" role="tab" onclick="setTab('payment')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-risk" type="button" role="tab" onclick="setTab('risk')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-checklist" type="button" role="tab" onclick="setTab('checklist')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: 付款與鎖房政策 -->
+    <main id="panel-payment" class="space-y-6">
+      <!-- Option 1 & Option 2 卡片 -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <span id="opt1-badge" class="inline-block px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-semibold border border-line"></span>
+          <h2 id="opt1-title" class="text-xl font-bold text-ink"></h2>
+          <p id="opt1-desc" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-3">
+          <span id="opt2-badge" class="inline-block px-3 py-1 rounded-full bg-accent text-white text-xs font-semibold"></span>
+          <h2 id="opt2-title" class="text-xl font-bold text-ink"></h2>
+          <p id="opt2-desc" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+      </section>
+
+      <!-- 政策條款對照表 -->
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line">
+          <h2 id="table-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="table-sub" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-sec" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-rule" class="py-3.5 px-4 font-semibold"></th>
+                <th id="th-impact" class="py-3.5 px-6 font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody id="policy-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: 風險與釋放規則 -->
+    <section id="panel-risk" class="space-y-6 hidden">
+      <div class="bg-accent text-white rounded-2xl p-6 sm:p-8 shadow-sm space-y-2">
+        <span id="risk-banner-tag" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+        <h2 id="risk-banner-title" class="text-xl sm:text-2xl font-bold"></h2>
+        <p id="risk-banner-desc" class="text-sm text-white/90 leading-relaxed"></p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="risk-cards"></div>
+    </section>
+
+    <!-- Tab 3: 內部作業檢核 -->
+    <section id="panel-checklist" class="space-y-6 hidden">
+      <div class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-line pb-4">
+          <div>
+            <h2 id="chk-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="chk-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span id="chk-progress" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-accentSoft text-accent border border-line tabular-nums self-start"></span>
+        </div>
+        <div id="chk-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      zh: {
+        docTitle: 'Kinama Villa — 付款與鎖房政策公告',
+        badgePolicy: '付款與鎖房政策 / Kebijakan Pembayaran',
+        headerTitle: 'Kinama Villa — 官方付款與鎖房政策公告',
+        headerContact: 'GM: Mr. Ivan Tan · Email: <a href="mailto:reservation@kinamabali.com" class="underline decoration-line hover:text-accent">reservation@kinamabali.com</a> · Web: <a href="https://kinamabali.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">kinamabali.com</a>',
+        auditTitle: '財務與訂房稽核提醒（缺漏資訊）',
+        auditDesc: '本官方公告<strong>未附房價表（Rate Sheet）與匯款銀行帳號</strong>。在安排 50% DP 或 H-30 全額付款前，請財務與訂房窗口務必向 Kinama Villa 確認最新合約報價、稅費口徑與官方收款帳戶。',
+        kpis: [
+          { label: '政策類型', value: '訂房與付款公告', sub: '28 December 2026 官方管理政策' },
+          { label: '選項 1', value: '50% 訂金 (DP)', sub: '最低 50% 訂金鎖定已確認房源' },
+          { label: '選項 2', value: 'H-30 全額付清', sub: '入住前 ≥30 天確認可直付全額' },
+          { label: '風險警示', value: '未付款可釋放房源', sub: '不保證原房況，重訂依最新價格' },
+        ],
+        tabs: {
+          payment: '付款與鎖房政策',
+          risk: '風險與釋放規則',
+          checklist: '內部作業檢核',
+        },
+        opt1Badge: 'Option 1 · 標準鎖房',
+        opt1Title: '50% 訂金（Down Payment）',
+        opt1Desc: '所有已確認的 Villa 訂房，皆須支付至少 50% 訂金以完成房源鎖定與保障。',
+        opt2Badge: 'Option 2 · 提前全額',
+        opt2Title: 'H-30 全額付清（Full Payment）',
+        opt2Desc: '若訂房於入住日前至少 30 天（H-30）確認，旅行社夥伴亦可選擇直接全額付清，取代 50% 訂金。',
+        tableTitle: '官方公告四項核心條款對照',
+        tableSub: '依據 Kinama Villa Official Notice（2026-12-28）整理。',
+        thSec: '章節',
+        thRule: '政策重點',
+        thImpact: '對旅行社與訂房的影響',
+        rows: [
+          ['1. Payment Requirement', '50% DP 或 H-30 全額付清', '未完成任一付款選項者，視為未完成鎖房程序。'],
+          ['2. Room Blocking & Status', '未收款維持未鎖定狀態', '已確認但未付款的 Villa 仍維持開放銷售（Open for Sale）。'],
+          ['3. Right to Release', '管理層有權釋放未鎖房訂單', '可轉售予其他旅行社或第三方，且無保留原配額義務。'],
+          ['4. Availability After Release', '釋放後不保證原房況', '重新訂房須依當時最新房況與適用房價重新確認。'],
+        ],
+        riskTag: '管理風險提示',
+        riskTitle: '未付款之確認單不等同於保證留房',
+        riskDesc: '僅收到 Booking Confirmation 並不等於鎖定房源。為避免旺季或熱門 Villa 被釋放，請建立付款期限提醒。',
+        riskCards: [
+          { title: '2. 房況狀態', body: '未收到 50% DP 或全額款項前，訂單維持 Unsecured，房源持續對外銷售。' },
+          { title: '3. 釋放權限', body: 'Kinama Villa 有權直接釋放未付款 Villa 給其他旅行社或第三方，不負保留責任。' },
+          { title: '4. 重訂條件', body: '一旦因逾期未付遭釋放，不再保證原房況；後續重訂依最新房況與價格計算。' },
+        ],
+        chkTitle: '內部作業檢核清單（訂房 & 財務）',
+        chkSub: '點擊項目可標記完成進度，方便交接與對帳。',
+        chkProgress: (done, total) => `已完成 ${done} / ${total}`,
+        checklist: [
+          '向 Kinama Villa 索取並核對最新房價表（Rate Sheet）與稅費／取消條款。',
+          '向官方確認匯款銀行帳號、戶名、幣別與水單回傳信箱。',
+          '確認訂單距入住是否 ≥30 天（H-30），決定採 50% DP 或全額付清。',
+          '付款後保留水單並向 reservation@kinamabali.com 確認房源已轉為 Secured。',
+        ],
+        footerNote: '依據 OFFICIAL NOTICE KINAMA VILLA (28 Dec 2026) 整理；實際付款請以官方書面確認為準。',
+      },
+      id: {
+        docTitle: 'Kinama Villa — Pemberitahuan Kebijakan Pembayaran',
+        badgePolicy: 'Kebijakan Pembayaran / 付款與鎖房政策',
+        headerTitle: 'Kinama Villa — Pemberitahuan Resmi Pembayaran & Kunci Kamar',
+        headerContact: 'GM: Mr. Ivan Tan · Email: <a href="mailto:reservation@kinamabali.com" class="underline decoration-line hover:text-accent">reservation@kinamabali.com</a> · Web: <a href="https://kinamabali.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">kinamabali.com</a>',
+        auditTitle: 'Catatan Audit Keuangan & Reservasi (Data Belum Tercantum)',
+        auditDesc: 'Pemberitahuan resmi ini <strong>tidak mencantumkan daftar harga kamar (Rate Sheet) maupun nomor rekening bank</strong>. Sebelum transfer DP 50% atau pelunasan H-30, tim keuangan & reservasi wajib memverifikasi tarif dan rekening resmi ke Kinama Villa.',
+        kpis: [
+          { label: 'Jenis Kebijakan', value: 'Pemberitahuan Pembayaran', sub: 'Kebijakan manajemen 28 Desember 2026' },
+          { label: 'Opsi 1', value: 'DP 50% (Down Payment)', sub: 'Minimal 50% untuk mengamankan reservasi' },
+          { label: 'Opsi 2', value: 'Pelunasan H-30', sub: 'Konfirmasi ≥30 hari sebelum check-in' },
+          { label: 'Risiko Utama', value: 'Pelepasan Kamar', sub: 'Tanpa jaminan unit; rebooking ikut tarif baru' },
+        ],
+        tabs: {
+          payment: 'Pembayaran & Kunci Kamar',
+          risk: 'Risiko & Pelepasan',
+          checklist: 'Checklist Operasional',
+        },
+        opt1Badge: 'Option 1 · Pengamanan Standar',
+        opt1Title: '50% Down Payment (DP)',
+        opt1Desc: 'Semua reservasi vila yang telah dikonfirmasi wajib diamankan minimal dengan DP 50% untuk menjamin ketersediaan.',
+        opt2Badge: 'Option 2 · Pelunasan Awal',
+        opt2Title: 'Full Payment (H-30)',
+        opt2Desc: 'Untuk reservasi yang dikonfirmasi minimal 30 hari (H-30) sebelum check-in, agen dapat memilih pelunasan penuh langsung.',
+        tableTitle: 'Ringkasan 4 Poin Kebijakan Resmi',
+        tableSub: 'Disusun berdasarkan Kinama Villa Official Notice (28 Desember 2026).',
+        thSec: 'Bagian',
+        thRule: 'Ketentuan Utama',
+        thImpact: 'Dampak bagi Agen & Reservasi',
+        rows: [
+          ['1. Payment Requirement', 'DP 50% atau Full Payment H-30', 'Tanpa salah satu opsi pembayaran, reservasi belum terjamin.'],
+          ['2. Room Blocking & Status', 'Status tetap unsecured', 'Unit vila yang belum dibayar tetap terbuka untuk dijual (open for sale).'],
+          ['3. Right to Release', 'Hak manajemen melepas unit', 'Dapat dijual ke agen/pihak ketiga lain tanpa kewajiban mempertahankan alokasi.'],
+          ['4. Availability After Release', 'Tidak ada jaminan ketersediaan', 'Permintaan ulang mengikuti ketersediaan dan tarif terbaru saat rebooking.'],
+        ],
+        riskTag: 'Peringatan Risiko Manajemen',
+        riskTitle: 'Konfirmasi Tanpa Pembayaran Bukan Jaminan Alokasi',
+        riskDesc: 'Booking confirmation saja tidak mengunci kamar. Pastikan tenggat pembayaran dipantau agar alokasi tidak dilepas.',
+        riskCards: [
+          { title: '2. Status Pemblokiran', body: 'Sebelum DP 50% atau pelunasan diterima, reservasi tetap unsecured dan terbuka untuk dijual.' },
+          { title: '3. Hak Pelepasan', body: 'Manajemen Kinama Villa berhak melepas unit yang belum dibayar ke agen atau pihak ketiga lain.' },
+          { title: '4. Ketersediaan Ulang', body: 'Setelah dilepas akibat belum bayar, ketersediaan lama tidak dijamin; rebooking ikut tarif terkini.' },
+        ],
+        chkTitle: 'Checklist Operasional Internal (Reservasi & Keuangan)',
+        chkSub: 'Klik item untuk menandai status verifikasi sebelum pembayaran.',
+        chkProgress: (done, total) => `Selesai ${done} / ${total}`,
+        checklist: [
+          'Minta & verifikasi Rate Sheet terbaru, pajak, serta kebijakan pembatalan ke Kinama Villa.',
+          'Konfirmasi nomor rekening, nama penerima, mata uang, dan email bukti transfer resmi.',
+          'Cek apakah konfirmasi ≥30 hari (H-30) sebelum check-in untuk memilih DP 50% atau Full Payment.',
+          'Kirim bukti bayar ke reservation@kinamabali.com dan pastikan status menjadi Secured.',
+        ],
+        footerNote: 'Disusun berdasarkan OFFICIAL NOTICE KINAMA VILLA (28 Des 2026); ikuti konfirmasi tertulis resmi.',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'payment';
+    const checkedState = [false, false, false, false];
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['payment', 'risk', 'checklist'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function toggleCheck(idx) {
+      checkedState[idx] = !checkedState[idx];
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const t = i18n[currentLang];
+      const doneCount = checkedState.filter(Boolean).length;
+      document.getElementById('chk-title').textContent = t.chkTitle;
+      document.getElementById('chk-sub').textContent = t.chkSub;
+      document.getElementById('chk-progress').textContent = t.chkProgress(doneCount, t.checklist.length);
+
+      document.getElementById('chk-list').innerHTML = t.checklist.map((text, idx) => {
+        const checked = checkedState[idx];
+        return `
+          <button type="button" onclick="toggleCheck(${idx})" class="w-full text-left flex items-start gap-3.5 p-4 rounded-xl border ${checked ? 'bg-accentSoft/70 border-accent/40' : 'bg-policy border-line hover:bg-accentSoft/30'} transition-colors">
+            <span class="w-5 h-5 mt-0.5 rounded-md border flex items-center justify-center shrink-0 ${checked ? 'bg-accent border-accent text-white' : 'bg-card border-line text-transparent'}">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            <span class="text-sm ${checked ? 'line-through text-muted' : 'text-ink'} leading-relaxed">${text}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors duration-200'
+        : 'px-4 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors duration-200';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors duration-200'
+        : 'px-4 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors duration-200';
+
+      document.getElementById('badge-policy').textContent = t.badgePolicy;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('header-contact').innerHTML = t.headerContact;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-desc').innerHTML = t.auditDesc;
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-2 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-payment').textContent = t.tabs.payment;
+      document.getElementById('tab-risk').textContent = t.tabs.risk;
+      document.getElementById('tab-checklist').textContent = t.tabs.checklist;
+
+      document.getElementById('opt1-badge').textContent = t.opt1Badge;
+      document.getElementById('opt1-title').textContent = t.opt1Title;
+      document.getElementById('opt1-desc').textContent = t.opt1Desc;
+      document.getElementById('opt2-badge').textContent = t.opt2Badge;
+      document.getElementById('opt2-title').textContent = t.opt2Title;
+      document.getElementById('opt2-desc').textContent = t.opt2Desc;
+
+      document.getElementById('table-title').textContent = t.tableTitle;
+      document.getElementById('table-sub').textContent = t.tableSub;
+      document.getElementById('th-sec').textContent = t.thSec;
+      document.getElementById('th-rule').textContent = t.thRule;
+      document.getElementById('th-impact').textContent = t.thImpact;
+      document.getElementById('policy-tbody').innerHTML = t.rows.map((r) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-4 px-6 font-semibold text-ink whitespace-nowrap">${r[0]}</td>
+          <td class="py-4 px-4 text-accent font-medium">${r[1]}</td>
+          <td class="py-4 px-6 text-ink/90">${r[2]}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('risk-banner-tag').textContent = t.riskTag;
+      document.getElementById('risk-banner-title').textContent = t.riskTitle;
+      document.getElementById('risk-banner-desc').textContent = t.riskDesc;
+      document.getElementById('risk-cards').innerHTML = t.riskCards.map((c) => `
+        <article class="bg-policy border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <h3 class="font-bold text-ink text-base">${c.title}</h3>
+          <p class="text-sm text-muted leading-relaxed">${c.body}</p>
+        </article>
+      `).join('');
+
+      renderChecklist();
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
