@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF01 Roosterfish Beach Club — Contract Rate 2027 (Internal B2B)</title>
+  <style>
+    :root {
+      --bg: #f3f6f7;
+      --card: #ffffff;
+      --ink: #1d282e;
+      --muted: #55656e;
+      --line: #d6e0e5;
+      --accent: #1e5f74;
+      --accent-soft: #e6f2f6;
+      --warn-bg: #fff8eb;
+      --warn-line: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag.conf { background: #fee2e2; color: #991b1b; }
+    h1 { margin: 0; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      background: #f8fbfc;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 6px; }
+    h2 {
+      font-size: 18px;
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .num { text-align: right; white-space: nowrap; }
+    .policy-box {
+      background: #f8fbfc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .policy-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="tags">
+          <span class="tag">RF01–RF06</span>
+          <span class="tag">2027/01/02 – 2027/12/30</span>
+          <span class="tag">Renaissance Bali Uluwatu</span>
+          <span class="tag conf" id="tagConf">內部／B2B 機密</span>
+        </div>
+        <h1 id="pageTitle">Roosterfish Beach Club — 2027 合約價目與低消總覽</h1>
+        <div class="meta" id="pageMeta"></div>
+      </div>
+      <div class="controls">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langId" onclick="setLang('id')">Indonesia</button>
+      </div>
+    </div>
+
+    <div class="banner" id="warnBanner"></div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="filters" id="filterBar"></div>
+    <div id="content"></div>
+    <div class="note" id="footerNote"></div>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+    let currentSec = 'ALL';
+
+    const DATA = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        tagConf: '內部／B2B 機密',
+        title: 'Roosterfish Beach Club — 2027 合約價目與低消總覽',
+        meta: 'Jl. Pantai Balangan I No. 1, Ungasan, Bali · Sales: Laura Fernandez (laura.m.fernandez@marriott.com) · 皆為 IDR NET',
+        banner: '⚠️ 合約與預訂提醒：所有預訂與付款須透過旅行社辦理（單筆上限 20 人，團體另洽 Sales）；合約須於 2026/12/28 起 7 日內簽回生效。',
+        kpis: [
+          ['合約效期', '2027/01/02 – 2027/12/30'],
+          ['人數上限', '最多 20 人 / 筆'],
+          ['訂位與取消', '提前 48h · 24h 內取消 100%'],
+          ['稅制', 'IDR NET（含稅與服務費）']
+        ],
+        filters: [
+          ['ALL', '全部顯示'],
+          ['FB', '下午茶與午餐套票'],
+          ['MIN', '設施低消'],
+          ['TERMS', '訂位與匯款帳戶']
+        ],
+        hFb: 'A. 下午茶與午餐套票（RF01–RF03）',
+        fbHeads: ['代碼 / 方案', '合約價 (IDR NET)', '包含內容與主餐選項'],
+        fbRows: [
+          ['RF01 · Afternoon Tea by the Sea', '275,000 / 人', '最少 2 人；迎賓飲、6 款點心、咖啡／茶／果汁、泳池與毛巾、戶外躺椅（視供應）'],
+          ['RF02 · Light Lunch Package', '275,000 / 人', '主餐 3 選 1（Salami Pizza／Nasi Goreng Kampong／Fish Katsu Wraps）；含迎賓飲、咖啡／茶／果汁、泳池與毛巾、戶外躺椅'],
+          ['RF03 · Lunch Package — 1 Course', '375,000 / 人', '含迎賓飲、咖啡／茶／果汁、泳池與毛巾、戶外躺椅（視供應）'],
+          ['RF03 · Lunch Package — 2 Courses', '425,000 / 人', '含迎賓飲、咖啡／茶／果汁、泳池與毛巾、戶外躺椅（視供應）'],
+          ['RF03 · Lunch Package — 3 Courses', '475,000 / 人', '含迎賓飲、咖啡／茶／果汁、泳池與毛巾、戶外躺椅（視供應）']
+        ],
+        hMin: 'B. 設施最低消費（Minimum Spend，RF04–RF06）',
+        minHeads: ['代碼 / 設施', '低消 (IDR NET)', '人數限制'],
+        minRows: [
+          ['RF04 · Sun Lounger / Chair', '500,000', '每人'],
+          ['RF05 · Day Bed', '1,500,000', '每床（最多 4 人）'],
+          ['RF06 · Cabana', '2,500,000', '每亭（最多 4 人）']
+        ],
+        hTerms: 'C. 訂位窗口、取消與匯款帳戶',
+        terms: [
+          '訂位方式：須提前 48 小時寄信至 info@roosterfishbeachclub.com 或 WhatsApp +62 811-3940-3588。',
+          '取消與變更：抵達前 24 小時內取消收取 100% 取消費；若遇飯店舉辦特別活動，飯店保留調整預訂日期之權利。',
+          '匯款帳戶：PT Bank Central Asia Tbk（BCA KCP By Pass Mumbul）· 帳號 77-21200-101 · 戶名：Alam Bali International, PT · SWIFT: CENAIDJA。'
+        ],
+        footer: '來源檔案：GREAT BALI TOUR - Roosterfish Beach Club Contract Rate 2027.pdf（2026/12/28）。'
+      },
+      id: {
+        htmlLang: 'id',
+        tagConf: 'Rahasia Internal / B2B',
+        title: 'Roosterfish Beach Club — Daftar Tarif Kontrak 2027',
+        meta: 'Jl. Pantai Balangan I No. 1, Ungasan, Bali · Sales: Laura Fernandez (laura.m.fernandez@marriott.com) · IDR NET',
+        banner: '⚠️ Catatan: Semua pemesanan & pembayaran wajib melalui travel agent (maks. 20 pax; grup hubungi Sales). Kontrak wajib ditandatangani & dikembalikan dalam 7 hari.',
+        kpis: [
+          ['Masa Berlaku', '02 Jan – 30 Des 2027'],
+          ['Batas Pax', 'Maks. 20 pax / booking'],
+          ['Reservasi & Batal', 'Min. 48 jam · <24 jam 100%'],
+          ['Pajak', 'IDR NET']
+        ],
+        filters: [
+          ['ALL', 'Semua'],
+          ['FB', 'Afternoon Tea & Lunch'],
+          ['MIN', 'Minimum Spend'],
+          ['TERMS', 'Reservasi & Rekening']
+        ],
+        hFb: 'A. Paket Afternoon Tea & Lunch (RF01–RF03)',
+        fbHeads: ['Kode / Paket', 'Tarif (IDR NET)', 'Inklusi & Pilihan Menu'],
+        fbRows: [
+          ['RF01 · Afternoon Tea by the Sea', '275,000 / pax', 'Min. 2 pax; welcome drink, 6 snack, kopi/teh/jus, kolam & handuk, sun lounger (sesuai ketersediaan)'],
+          ['RF02 · Light Lunch Package', '275,000 / pax', 'Pilih 1 menu (Salami Pizza / Nasi Goreng Kampong / Fish Katsu Wraps); welcome drink, kopi/teh/jus, kolam & handuk, sun lounger'],
+          ['RF03 · Lunch Package — 1 Course', '375,000 / pax', 'Welcome drink, kopi/teh/jus, kolam & handuk, sun lounger'],
+          ['RF03 · Lunch Package — 2 Courses', '425,000 / pax', 'Welcome drink, kopi/teh/jus, kolam & handuk, sun lounger'],
+          ['RF03 · Lunch Package — 3 Courses', '475,000 / pax', 'Welcome drink, kopi/teh/jus, kolam & handuk, sun lounger']
+        ],
+        hMin: 'B. Minimum Spend (RF04–RF06)',
+        minHeads: ['Kode / Fasilitas', 'Min. Spend (IDR NET)', 'Kapasitas'],
+        minRows: [
+          ['RF04 · Sun Lounger / Chair', '500,000', 'Per orang'],
+          ['RF05 · Day Bed', '1,500,000', 'Per bed (maks. 4 pax)'],
+          ['RF06 · Cabana', '2,500,000', 'Per cabana (maks. 4 pax)']
+        ],
+        hTerms: 'C. Reservasi, Pembatalan & Rekening',
+        terms: [
+          'Reservasi: min. 48 jam sebelumnya ke info@roosterfishbeachclub.com atau WhatsApp +62 811-3940-3588.',
+          'Pembatalan: 100% dalam 24 jam sebelum kedatangan; jika ada special event, hotel berhak mengganti tanggal booking.',
+          'Rekening: BCA KCP By Pass Mumbul · 77-21200-101 · a/n Alam Bali International, PT · SWIFT: CENAIDJA.'
+        ],
+        footer: 'Sumber: GREAT BALI TOUR - Roosterfish Beach Club Contract Rate 2027.pdf (28 Des 2026).'
+      }
+    };
+
+    function renderTable(title, heads, rows, numCols = []) {
+      return `
+        <h2>${title}</h2>
+        <table>
+          <thead><tr>${heads.map((h, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    function render() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.getElementById('tagConf').textContent = d.tagConf;
+      document.getElementById('pageTitle').textContent = d.title;
+      document.getElementById('pageMeta').textContent = d.meta;
+      document.getElementById('warnBanner').textContent = d.banner;
+      document.getElementById('footerNote').textContent = d.footer;
+
+      document.getElementById('kpiGrid').innerHTML = d.kpis.map(([l, v]) =>
+        `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`
+      ).join('');
+
+      document.getElementById('filterBar').innerHTML = d.filters.map(([k, label]) =>
+        `<button class="${currentSec === k ? 'active' : ''}" onclick="setSec('${k}')">${label}</button>`
+      ).join('');
+
+      let html = '';
+      if (currentSec === 'ALL' || currentSec === 'FB') html += renderTable(d.hFb, d.fbHeads, d.fbRows, [1]);
+      if (currentSec === 'ALL' || currentSec === 'MIN') html += renderTable(d.hMin, d.minHeads, d.minRows, [1]);
+      if (currentSec === 'ALL' || currentSec === 'TERMS') {
+        html += `<h2>${d.hTerms}</h2><div class="policy-box"><ul>${d.terms.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      }
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function setLang(l) {
+      currentLang = l;
+      document.getElementById('langZh').classList.toggle('active', l === 'zh');
+      document.getElementById('langId').classList.toggle('active', l === 'id');
+      render();
+    }
+    function setSec(s) { currentSec = s; render(); }
+    render();
+  </script>
+</body>
+</html>
