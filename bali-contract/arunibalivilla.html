@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aruni Bali Jimbaran Boutique Villa — 合約資訊總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-6 px-4 sm:py-10 sm:px-6 lg:px-8">
+  <!-- 主容器 -->
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. 頁首區塊 (Header) -->
+    <header class="bg-card border border-line rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-3">
+          <!-- 標籤列 -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">019/ABV/TA/XI/2026</span>
+            <span id="badge-validity" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line"></span>
+            <span id="badge-tax" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <!-- 主標題 -->
+          <h1 id="header-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <!-- 副標地址與聯絡資訊 -->
+          <p class="text-sm text-muted leading-relaxed">
+            Jl. Karang Mas Sejahtera No.88, Jimbaran 80361, Bali, Indonesia · Tel: +62 361 708888 ·
+            <a href="mailto:official@arunibali.com" class="underline decoration-line hover:text-accent">official@arunibali.com</a> ·
+            <a href="https://www.arunibali.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">www.arunibali.com</a>
+          </p>
+        </div>
+
+        <!-- 語言切換按鈕組 -->
+        <div class="inline-flex rounded-xl bg-bg p-1 border border-line self-start shrink-0" role="group" aria-label="Language Switcher">
+          <button
+            id="btn-zh"
+            type="button"
+            onclick="setLang('zh')"
+            class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200"
+          >
+            中文
+          </button>
+          <button
+            id="btn-id"
+            type="button"
+            onclick="setLang('id')"
+            class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200"
+          >
+            Indonesia
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 關鍵指標卡片 (KPI Grid) -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- 由 JS 動態渲染 -->
+    </section>
+
+    <!-- 3. 房型與價格表 (Contract Rate Table) -->
+    <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+      <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="rate-section-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="rate-section-subtitle" class="text-sm text-muted mt-1"></p>
+        </div>
+        <span id="rate-currency-badge" class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-semibold border border-line">
+          IDR / Nett
+        </span>
+      </div>
+
+      <!-- RWD 橫向捲動表格 -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+              <th id="th-room" class="py-3.5 px-6 font-semibold"></th>
+              <th id="th-unit" class="py-3.5 px-3 font-semibold text-center"></th>
+              <th id="th-plan" class="py-3.5 px-4 font-semibold"></th>
+              <th id="th-normal" class="py-3.5 px-4 font-semibold text-right"></th>
+              <th id="th-peak" class="py-3.5 px-4 font-semibold text-right"></th>
+              <th id="th-ls10" class="py-3.5 px-4 font-semibold text-right"></th>
+              <th id="th-ls30" class="py-3.5 px-6 font-semibold text-right"></th>
+            </tr>
+          </thead>
+          <tbody id="rate-tbody" class="divide-y divide-line text-sm">
+            <!-- 由 JS 動態渲染 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 團體 / ROH 價格醒目區塊 -->
+    <section class="bg-accent text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accentSoft">
+            <span class="w-2 h-2 rounded-full bg-accentSoft"></span>
+            <span id="roh-badge"></span>
+          </div>
+          <h2 id="roh-title" class="text-xl sm:text-2xl font-bold"></h2>
+          <p id="roh-desc" class="text-sm sm:text-base text-white/90 leading-relaxed"></p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-left md:text-right shrink-0">
+          <p id="roh-price-label" class="text-xs text-white/80 font-medium"></p>
+          <p class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">Rp 1.300.000</p>
+          <p id="roh-price-note" class="text-xs text-white/80 mt-1"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 政策與條款卡片 -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 重要費用與兒童政策 -->
+      <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="flex items-center gap-3 border-b border-line pb-3">
+          <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 id="policy-fees-title" class="text-lg font-bold text-ink"></h3>
+        </div>
+        <ul id="policy-fees-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+      </article>
+
+      <!-- 付款與取消政策 -->
+      <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="flex items-center gap-3 border-b border-line pb-3">
+          <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 id="policy-cancel-title" class="text-lg font-bold text-ink"></h3>
+        </div>
+        <ul id="policy-cancel-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+      </article>
+
+      <!-- 匯款帳戶與簽署資訊 -->
+      <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="flex items-center gap-3 border-b border-line pb-3">
+          <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+            </svg>
+          </div>
+          <h3 id="policy-bank-title" class="text-lg font-bold text-ink"></h3>
+        </div>
+        <div id="policy-bank-body" class="space-y-2 text-sm text-ink/90 leading-relaxed"></div>
+      </article>
+
+      <!-- 入住/退房與聯絡窗口 -->
+      <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+        <div class="flex items-center gap-3 border-b border-line pb-3">
+          <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 id="policy-contact-title" class="text-lg font-bold text-ink"></h3>
+        </div>
+        <ul id="policy-contact-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+      </article>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      zh: {
+        docTitle: 'Aruni Bali Jimbaran Boutique Villa — 合約資訊總覽',
+        badgeValidity: '有效至 2027/11/30',
+        badgeTax: 'Nett 含稅 21%',
+        headerTitle: 'Aruni Bali Jimbaran Boutique Villa — 合約資訊總覽',
+        kpis: [
+          {
+            label: '合約對象',
+            value: 'GREAT BALI TOUR',
+            sub: 'Mrs. Nadya / 08214234327',
+          },
+          {
+            label: '有效期間',
+            value: '至 2027-11-30',
+            sub: '簽回生效 · 住宿期間至 2028-01-31',
+          },
+          {
+            label: '稅費與性質',
+            value: 'Nett 無佣金',
+            sub: '含 21% 政府稅與服務費（保密條款）',
+          },
+          {
+            label: '付款與取消',
+            value: '入住前 14 天付清',
+            sub: '≤14 天取消／No-show 收 100%',
+          },
+        ],
+        rateSectionTitle: '房型與價格表（Contract Rate for All Market）',
+        rateSectionSubtitle: '所有價格皆為每房每晚 IDR 淨價（含早餐與 21% 稅及服務費），平日無最低入住晚數限制。',
+        thRoom: '房型 (Room Type)',
+        thUnit: '總間數',
+        thPlan: '方案與上限',
+        thNormal: 'Normal 平日',
+        thPeak: 'Peak 加價 (12/24–1/5)',
+        thLs10: '長住 10–30天 (85折)',
+        thLs30: '長住 >30天 (75折)',
+        planLabel: (max) => `含早 (Max ${max}A)`,
+        unitSuffix: ' 間',
+        rohBadge: '團體 / 特別專案價',
+        rohTitle: 'ROH 房價（Room of the House Rate）',
+        rohDesc: '每晚最少訂購 8 間；尖峰季（Peak Season）及 2027 年 7–8 月不適用；房型由 Aruni Bali 依房況全權分配。',
+        rohPriceLabel: '每房每晚含早（Nett）',
+        rohPriceNote: 'Room Breakfast · Min. 8 rooms/night',
+        policyFeesTitle: '重要費用與兒童政策',
+        policyFeesList: [
+          '無加床服務（No Extra Bed），以確保住宿舒適度。',
+          '加購成人早餐：<strong>Rp 150.000</strong> /net/pax。',
+          '加購兒童早餐：<strong>Rp 100.000</strong> /net/pax。',
+          '兒童政策：嬰兒 0–4 歲免費；兒童 5–11 歲；成人 12 歲以上。',
+        ],
+        policyCancelTitle: '付款與取消政策',
+        policyCancelList: [
+          '所有已確認訂房須於<strong>入住前 14 天</strong>全額付清，除非雙方另有書面約定。',
+          '若逾期未付款，訂房將自動視為取消，飯店有權釋放房源且不另行通知。',
+          '入住前超過 14 天取消：<strong>免費取消</strong>。',
+          '入住前 14 天內取消／No-show：收取 <strong>100% 費用</strong>；提前退房不退還未使用晚數之費用。',
+        ],
+        policyBankTitle: '匯款帳戶與簽署資訊',
+        policyBankBody: [
+          { label: '銀行名稱', value: 'Bank BCA Cabang Dago' },
+          { label: '銀行帳號', value: '777-361-5588' },
+          { label: '帳戶戶名', value: 'A/N PT Bermutu Abadi Sejahtera' },
+          { label: '簽發日期', value: '5 December 2026' },
+          { label: '簽署人', value: 'Guruh Pamungkas Sugiharto' },
+        ],
+        policyContactTitle: '入住／退房與聯絡窗口',
+        policyContactList: [
+          'Check-in：<strong>14:00 後</strong> ｜ Check-out：<strong>12:00 前</strong>。',
+          '延遲退房：13:00–18:00 收取房價 <strong>50%</strong>；18:00 後收取 <strong>100%</strong>。',
+          '訂房窗口：Email <a href="mailto:official@arunibali.com" class="underline decoration-line hover:text-accent">official@arunibali.com</a> · 電話 +62 361 708888 · Live Chat +62 811 2022 8999。',
+          'GM 洽詢：+62 81222273367 / <a href="mailto:gm@arunibali.com" class="underline decoration-line hover:text-accent">gm@arunibali.com</a>。',
+        ],
+        footerNote: '本頁面內容依合約編號 019/ABV/TA/XI/2026 整理，所有價格皆為保密 Nett 淨價。',
+      },
+      id: {
+        docTitle: 'Aruni Bali Jimbaran Boutique Villa — Ringkasan Kontrak',
+        badgeValidity: 'Berlaku s/d 30/11/2027',
+        badgeTax: 'Nett Termasuk Pajak 21%',
+        headerTitle: 'Aruni Bali Jimbaran Boutique Villa — Ringkasan Kontrak',
+        kpis: [
+          {
+            label: 'Mitra Kontrak',
+            value: 'GREAT BALI TOUR',
+            sub: 'Mrs. Nadya / 08214234327',
+          },
+          {
+            label: 'Masa Berlaku',
+            value: 's/d 2027-11-30',
+            sub: 'Berlaku saat ditandatangani · Menginap s/d 2028-01-31',
+          },
+          {
+            label: 'Pajak & Jenis Harga',
+            value: 'Nett Non-Komisi',
+            sub: 'Termasuk 21% pajak & layanan (rahasia)',
+          },
+          {
+            label: 'Pembayaran & Batal',
+            value: 'Lunas H-14',
+            sub: 'Batal ≤14 hari / No-show denda 100%',
+          },
+        ],
+        rateSectionTitle: 'Daftar Tipe Kamar & Harga (Contract Rate for All Market)',
+        rateSectionSubtitle: 'Semua harga dalam IDR nett per kamar per malam (termasuk sarapan & 21% pajak dan layanan). Tanpa minimum menginap untuk tarif normal.',
+        thRoom: 'Tipe Kamar (Room Type)',
+        thUnit: 'Total Unit',
+        thPlan: 'Paket & Maks.',
+        thNormal: 'Normal',
+        thPeak: 'Surcharge Peak (24 Des–5 Jan)',
+        thLs10: 'Long Stay 10–30 hr (Disc 15%)',
+        thLs30: 'Long Stay >30 hr (Disc 25%)',
+        planLabel: (max) => `Termasuk Sarapan (Maks. ${max}D)`,
+        unitSuffix: ' unit',
+        rohBadge: 'Tarif Grup / Khusus',
+        rohTitle: 'ROH Rate (Room of the House)',
+        rohDesc: 'Berlaku untuk minimum pemesanan 8 kamar per malam; tidak berlaku saat Peak Season serta Juli & Agustus 2027; alokasi vila ditentukan sepenuhnya oleh Aruni Bali sesuai ketersediaan.',
+        rohPriceLabel: 'Per kamar / malam (Nett)',
+        rohPriceNote: 'Room Breakfast · Min. 8 kamar/malam',
+        policyFeesTitle: 'Biaya Tambahan & Kebijakan Anak',
+        policyFeesList: [
+          'Tidak tersedia Extra Bed (<em>No Extra Bed</em>) demi kenyamanan tamu.',
+          'Tambahan sarapan dewasa: <strong>Rp 150.000</strong> /net/pax.',
+          'Tambahan sarapan anak: <strong>Rp 100.000</strong> /net/pax.',
+          'Kebijakan anak: Bayi 0–4 tahun gratis; Anak 5–11 tahun; Dewasa 12 tahun ke atas.',
+        ],
+        policyCancelTitle: 'Kebijakan Pembayaran & Pembatalan',
+        policyCancelList: [
+          'Semua reservasi yang dikonfirmasi wajib dilunasi paling lambat <strong>14 hari sebelum kedatangan</strong>, kecuali disepakati lain secara tertulis.',
+          'Jika pembayaran tidak diterima tepat waktu, reservasi otomatis dibatalkan dan properti berhak melepas kamar tanpa pemberitahuan lebih lanjut.',
+          'Pembatalan lebih dari 14 hari sebelum check-in: <strong>Gratis pembatalan</strong>.',
+          'Pembatalan ≤14 hari sebelum check-in / No-show: dikenakan biaya <strong>100%</strong>; check-out lebih awal tidak mendapatkan refund.',
+        ],
+        policyBankTitle: 'Rekening Pembayaran & Penandatangan',
+        policyBankBody: [
+          { label: 'Nama Bank', value: 'Bank BCA Cabang Dago' },
+          { label: 'Nomor Rekening', value: '777-361-5588' },
+          { label: 'Atas Nama', value: 'A/N PT Bermutu Abadi Sejahtera' },
+          { label: 'Tanggal Terbit', value: '5 December 2026' },
+          { label: 'Penandatangan', value: 'Guruh Pamungkas Sugiharto' },
+        ],
+        policyContactTitle: 'Check-in / Check-out & Kontak Reservasi',
+        policyContactList: [
+          'Check-in: <strong>Setelah 14:00</strong> ｜ Check-out: <strong>Sebelum 12:00</strong>.',
+          'Late check-out: 13:00–18:00 dikenakan <strong>50%</strong> harga kamar; setelah 18:00 dikenakan <strong>100%</strong>.',
+          'Reservasi: Email <a href="mailto:official@arunibali.com" class="underline decoration-line hover:text-accent">official@arunibali.com</a> · Tel +62 361 708888 · Live Chat +62 811 2022 8999.',
+          'Kontak GM: +62 81222273367 / <a href="mailto:gm@arunibali.com" class="underline decoration-line hover:text-accent">gm@arunibali.com</a>.',
+        ],
+        footerNote: 'Ringkasan ini disusun berdasarkan kontrak nomor 019/ABV/TA/XI/2026. Seluruh harga bersifat rahasia (Nett).',
+      },
+    };
+
+    const rooms = [
+      {
+        name: '1 BEDROOM VILLA PRIVATE POOL Type A',
+        units: 3,
+        maxAdults: 2,
+        normal: 'Rp 3.000.000',
+        peak: 'Rp 2.000.000',
+        ls10: 'Rp 2.550.000',
+        ls30: 'Rp 2.250.000',
+      },
+      {
+        name: '1 BEDROOM VILLA PRIVATE POOL Type B',
+        units: 1,
+        maxAdults: 2,
+        normal: 'Rp 3.000.000',
+        peak: 'Rp 2.000.000',
+        ls10: 'Rp 2.550.000',
+        ls30: 'Rp 2.250.000',
+      },
+      {
+        name: '2 BEDROOM VILLA PRIVATE POOL',
+        units: 1,
+        maxAdults: 4,
+        normal: 'Rp 4.000.000',
+        peak: 'Rp 2.500.000',
+        ls10: 'Rp 3.400.000',
+        ls30: 'Rp 3.000.000',
+      },
+      {
+        name: '3 BEDROOM VILLA PRIVATE POOL',
+        units: 3,
+        maxAdults: 6,
+        normal: 'Rp 5.500.000',
+        peak: 'Rp 3.000.000',
+        ls10: 'Rp 4.675.000',
+        ls30: 'Rp 4.125.000',
+      },
+      {
+        name: '4 BEDROOM VILLA PRIVATE POOL',
+        units: 2,
+        maxAdults: 8,
+        normal: 'Rp 6.500.000',
+        peak: 'Rp 3.500.000',
+        ls10: 'Rp 5.525.000',
+        ls30: 'Rp 4.875.000',
+      },
+    ];
+
+    function setLang(lang) {
+      const t = i18n[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      // 切換按鈕樣式
+      const btnZh = document.getElementById('btn-zh');
+      const btnId = document.getElementById('btn-id');
+      if (lang === 'zh') {
+        btnZh.className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors duration-200';
+        btnId.className = 'px-4 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors duration-200';
+      } else {
+        btnId.className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors duration-200';
+        btnZh.className = 'px-4 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors duration-200';
+      }
+
+      // Header
+      document.getElementById('badge-validity').textContent = t.badgeValidity;
+      document.getElementById('badge-tax').textContent = t.badgeTax;
+      document.getElementById('header-title').textContent = t.headerTitle;
+
+      // KPI Grid
+      document.getElementById('kpi-grid').innerHTML = t.kpis
+        .map(
+          (k) => `
+          <div class="bg-card border border-line rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+            <p class="text-lg font-bold text-ink mt-2">${k.value}</p>
+            <p class="text-xs text-muted mt-1 leading-relaxed">${k.sub}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      // Rate Table Headers
+      document.getElementById('rate-section-title').textContent = t.rateSectionTitle;
+      document.getElementById('rate-section-subtitle').textContent = t.rateSectionSubtitle;
+      document.getElementById('th-room').textContent = t.thRoom;
+      document.getElementById('th-unit').textContent = t.thUnit;
+      document.getElementById('th-plan').textContent = t.thPlan;
+      document.getElementById('th-normal').textContent = t.thNormal;
+      document.getElementById('th-peak').textContent = t.thPeak;
+      document.getElementById('th-ls10').textContent = t.thLs10;
+      document.getElementById('th-ls30').textContent = t.thLs30;
+
+      // Rate Table Body
+      document.getElementById('rate-tbody').innerHTML = rooms
+        .map(
+          (r) => `
+          <tr class="hover:bg-accentSoft/40 transition-colors">
+            <td class="py-4 px-6 font-semibold text-ink">${r.name}</td>
+            <td class="py-4 px-3 text-center text-muted tabular-nums">${r.units}${t.unitSuffix}</td>
+            <td class="py-4 px-4 text-muted">${t.planLabel(r.maxAdults)}</td>
+            <td class="py-4 px-4 text-right font-semibold text-ink tabular-nums">${r.normal}</td>
+            <td class="py-4 px-4 text-right font-semibold text-accent tabular-nums">${r.peak}</td>
+            <td class="py-4 px-4 text-right text-ink/90 tabular-nums">${r.ls10}</td>
+            <td class="py-4 px-6 text-right text-ink/90 tabular-nums">${r.ls30}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      // ROH Block
+      document.getElementById('roh-badge').textContent = t.rohBadge;
+      document.getElementById('roh-title').textContent = t.rohTitle;
+      document.getElementById('roh-desc').textContent = t.rohDesc;
+      document.getElementById('roh-price-label').textContent = t.rohPriceLabel;
+      document.getElementById('roh-price-note').textContent = t.rohPriceNote;
+
+      // Policies
+      document.getElementById('policy-fees-title').textContent = t.policyFeesTitle;
+      document.getElementById('policy-fees-list').innerHTML = t.policyFeesList.map((item) => `<li>${item}</li>`).join('');
+
+      document.getElementById('policy-cancel-title').textContent = t.policyCancelTitle;
+      document.getElementById('policy-cancel-list').innerHTML = t.policyCancelList.map((item) => `<li>${item}</li>`).join('');
+
+      document.getElementById('policy-bank-title').textContent = t.policyBankTitle;
+      document.getElementById('policy-bank-body').innerHTML = t.policyBankBody
+        .map(
+          (row) => `
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+            <span class="text-muted">${row.label}</span>
+            <span class="font-semibold text-ink tabular-nums">${row.value}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('policy-contact-title').textContent = t.policyContactTitle;
+      document.getElementById('policy-contact-list').innerHTML = t.policyContactList.map((item) => `<li>${item}</li>`).join('');
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    // 預設載入繁體中文
+    setLang('zh');
+  </script>
+</body>
+</html>
