@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iNi Vie Hospitality Epic Sale — 合約資訊總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-2 z-30 bg-card/95 backdrop-blur border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">iNi Vie Hospitality</span>
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">Epic Sale</span>
+            <span id="badge-count" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Jl. Persada II No.888, Kerobokan, Badung, Bali 80361 · Central Sales: +62 811-3986-889 ·
+            <a href="mailto:reservation@inivie.com" class="underline decoration-line hover:text-accent">reservation@inivie.com</a> ·
+            <a href="https://www.inivie.com" target="_blank" rel="noopener noreferrer" class="underline decoration-line hover:text-accent">www.inivie.com</a>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <div class="inline-flex rounded-xl bg-bg p-1 border border-line" role="group" aria-label="Language Switcher">
+            <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">中文</button>
+            <button id="btn-id" type="button" onclick="setLang('id')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">Indonesia</button>
+          </div>
+          <button type="button" onclick="window.print()" id="btn-print" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-line bg-policy text-ink hover:bg-accentSoft transition-colors"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. KPI Summary Cards -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 3. Tabbed Navigation -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm no-print" role="tablist">
+      <button id="tab-properties" type="button" role="tab" onclick="setTab('properties')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-seasons" type="button" role="tab" onclick="setTab('seasons')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-children" type="button" role="tab" onclick="setTab('children')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-confidentiality" type="button" role="tab" onclick="setTab('confidentiality')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: Properties & Rates -->
+    <main id="panel-properties" class="space-y-5">
+      <!-- Filter & Search Bar -->
+      <section class="bg-card border border-line rounded-2xl p-4 sm:p-5 shadow-sm no-print space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="md:col-span-2">
+            <label id="lbl-search" for="search-input" class="block text-xs font-semibold text-muted mb-1"></label>
+            <input id="search-input" type="text" oninput="renderProperties()" class="w-full px-3.5 py-2 rounded-xl border border-line bg-policy text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label id="lbl-area" for="area-select" class="block text-xs font-semibold text-muted mb-1"></label>
+            <select id="area-select" onchange="renderProperties()" class="w-full px-3 py-2 rounded-xl border border-line bg-policy text-sm text-ink focus:outline-none focus:border-accent"></select>
+          </div>
+          <div>
+            <label id="lbl-meal" for="meal-select" class="block text-xs font-semibold text-muted mb-1"></label>
+            <select id="meal-select" onchange="renderProperties()" class="w-full px-3 py-2 rounded-xl border border-line bg-policy text-sm text-ink focus:outline-none focus:border-accent"></select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <span id="filter-count" class="font-medium"></span>
+          <button type="button" onclick="resetFilters()" id="btn-reset" class="underline hover:text-accent font-semibold"></button>
+        </div>
+      </section>
+
+      <!-- Top 10 Stay Benefits Banner -->
+      <section class="bg-policy border border-line rounded-2xl p-5 shadow-sm">
+        <h2 id="top10-benefit-title" class="text-sm font-bold text-accent mb-2"></h2>
+        <ul id="top10-benefit-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-ink/90 list-disc pl-5"></ul>
+      </section>
+
+      <!-- Properties Grid -->
+      <section id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+    </main>
+
+    <!-- Tab 2: Seasons, Surcharges & Policies -->
+    <section id="panel-seasons" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <span class="text-xs font-semibold text-accent uppercase">Peak Season 2026–2027</span>
+          <h3 class="text-lg font-bold text-ink tabular-nums">23 Dec 2026 – 5 Jan 2027</h3>
+          <p id="surcharge-peak" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <span class="text-xs font-semibold text-accent uppercase">High Season 2027</span>
+          <h3 class="text-lg font-bold text-ink tabular-nums">7 Mar – 14 Mar 2027</h3>
+          <p id="surcharge-high" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <span class="text-xs font-semibold text-accent uppercase">Nyepi Day (Silence Day)</span>
+          <h3 class="text-lg font-bold text-ink tabular-nums">8 March 2027</h3>
+          <p id="surcharge-nyepi" class="text-sm text-muted leading-relaxed"></p>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-3">
+          <h3 id="pol-time-title" class="text-lg font-bold text-ink border-b border-line pb-2.5"></h3>
+          <ul id="pol-time-list" class="space-y-2 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-3">
+          <h3 id="pol-pay-title" class="text-lg font-bold text-ink border-b border-line pb-2.5"></h3>
+          <ul id="pol-pay-list" class="space-y-2 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 3: Children & Restrictions -->
+    <section id="panel-children" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="children-cards"></div>
+      <article class="bg-amber-50 border border-amber-300 rounded-2xl p-6 shadow-sm space-y-2">
+        <h3 id="restrict-title" class="text-base font-bold text-amber-950"></h3>
+        <p id="restrict-desc" class="text-sm text-amber-900 leading-relaxed"></p>
+      </article>
+    </section>
+
+    <!-- Tab 4: Confidentiality & Sign-off -->
+    <section id="panel-confidentiality" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-3">
+          <h3 id="conf-title" class="text-lg font-bold text-ink border-b border-line pb-2.5"></h3>
+          <ul id="conf-list" class="space-y-2 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 shadow-sm space-y-4">
+          <h3 id="sign-title" class="text-lg font-bold text-ink border-b border-line pb-2.5"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-card border border-line rounded-xl p-4 space-y-1">
+              <p class="text-xs text-muted">iNi Vie Hospitality</p>
+              <p class="font-bold text-ink">Ida Merina</p>
+              <p class="text-xs text-muted">Director of Revenue</p>
+            </div>
+            <div class="bg-card border border-line rounded-xl p-4 space-y-1">
+              <p id="sign-partner-label" class="text-xs text-muted"></p>
+              <p class="font-bold text-ink">PT. GREAT BALI TOUR</p>
+              <p id="sign-partner-note" class="text-xs text-muted"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const PROPERTIES = [
+      { no: 1, name: 'Teratai Villa Canggu', area: 'Top 10', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@terataicanggu.com', photo: 'https://bit.ly/TerataiCangguVilla', note: '', rooms: [
+        ['One Bedroom Villa with Private Pool and Bathtub', 10, 'IDR 1,600,000'],
+        ['Grand One Bedroom Villa with Private Pool and Bathtub', 1, 'IDR 1,800,000'],
+        ['Two Bedroom Villa with Private Pool and Bathtub', 1, 'IDR 2,100,000'],
+        ['Grand Two Bedroom Villa with Private Pool and Bathtub', 1, 'IDR 2,300,000'],
+      ]},
+      { no: 2, name: 'Astera Seminyak', area: 'Top 10', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@asteraseminyak.com', photo: 'https://bit.ly/AsteraSeminyakVilla', note: '', rooms: [
+        ['Royal One Bedroom Villa with Private Pool', 12, 'IDR 1,700,000'],
+      ]},
+      { no: 3, name: 'Aleva Villa', area: 'Top 10', subArea: 'Bali', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@alevavilla.com', photo: 'https://bit.ly/AlevaVilla', note: '', rooms: [
+        ['Royal One Bedroom Villa with Private Pool and Bathtub', 8, 'IDR 1,550,000'],
+      ]},
+      { no: 4, name: 'Ayona Villa', area: 'Top 10', subArea: 'Bali', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@ayonavilla.com', photo: 'https://bit.ly/AyonaVilla', note: '', rooms: [
+        ['One Bedroom Villa with Private Pool and Bathtub', 1, 'IDR 1,750,000'],
+        ['Grand One Bedroom Villa with Private Pool and Bathtub', 5, 'IDR 1,900,000'],
+      ]},
+      { no: 5, name: 'Atap Resort Canggu', area: 'Top 10', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@atapresort.com', photo: 'https://bit.ly/AtapResortCanggu', note: '', rooms: [
+        ['Suite Room', 2, 'IDR 1,000,000'],
+        ['One Bedroom Villa with Private Pool', 6, 'IDR 1,400,000'],
+        ['Grand One Bedroom Villa with Private Pool and Jacuzzi', 2, 'IDR 1,600,000'],
+      ]},
+      { no: 6, name: 'The Arden Villa Uluwatu', area: 'Top 10', subArea: 'Uluwatu', stars: '★★★★★', meal: 'Room Breakfast', email: 'ardenvilla@inivie.com', photo: 'https://bit.ly/TheArdenVilla', note: 'near_construction', rooms: [
+        ['Suite Room - Near Construction', 6, 'IDR 1,000,000'],
+        ['One Bedroom Villa with Private Pool', 6, 'IDR 1,700,000'],
+      ]},
+      { no: 7, name: 'Hideout Bali', area: 'Top 10', subArea: 'Bali', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@hideoutbali.com', photo: 'https://bit.ly/Hideoutbali', note: '', rooms: [
+        ['Hay House / Lightroom / Zen', 3, 'IDR 1,550,000 – 1,800,000'],
+        ['Bamboo Home / Hideout Bali / Falcon', 3, 'IDR 2,200,000 – 2,350,000'],
+        ['Beehive / Horizon / Cocoon', 3, 'IDR 2,950,000 – 3,300,000'],
+        ['Tantra / Reflection / Element / Flow / Leaf', 5, 'IDR 4,350,000 – 5,650,000'],
+      ]},
+      { no: 8, name: 'Maar Resort Ubud', area: 'Top 10', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'maarresort@inivie.com', photo: 'https://bit.ly/MaarResortUbud_', note: '', rooms: [
+        ['One Bedroom Villa with Jacuzzi (without pool)', 2, 'IDR 1,700,000'],
+        ['Grand One Bedroom Villa Private Pool', 6, 'IDR 1,900,000'],
+        ['Ubud Suite', 1, 'IDR 2,200,000'],
+        ['Two Bedroom Villa with Private Pool', 1, 'IDR 3,250,000'],
+      ]},
+      { no: 9, name: 'Suara Alam Ubud', area: 'Top 10', subArea: 'Ubud', stars: '★★★★', meal: 'Room Breakfast', email: 'info@suaraalamubud.com', photo: 'https://bit.ly/SuaraAlamUbud', note: 'adults_only', rooms: [
+        ['Paddies Room', 7, 'IDR 1,000,000'],
+        ['Grand Suite Room with Bathtub - Near Construction', 2, 'IDR 1,200,000'],
+        ['Jungle Room with Bathtub', 1, 'IDR 1,500,000'],
+        ['Jungle Room Bathtub with Plunge Pool', 1, 'IDR 2,000,000'],
+      ]},
+      { no: 10, name: 'Aeera Villa', area: 'Top 10', subArea: 'Bali', stars: '★★★★', meal: 'Room Breakfast', email: 'info@aeeravilla.com', photo: 'https://bit.ly/AeeraVilla', note: '', rooms: [
+        ['Suite Room', 6, 'IDR 650,000'],
+        ['Royal Smart One Bedroom Villa with Private Pool and Bathtub', 4, 'IDR 1,200,000'],
+      ]},
+      { no: 11, name: 'Equipoise Resort Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'Equipoiseresort@inivie.com', photo: 'https://bit.ly/EquipoiseResortUbud', note: 'no_under_12', rooms: [
+        ['1BR / Ricefield Villa (Imm–30 Apr 2027)', 18, 'IDR 4,800,000 – 5,500,000'],
+        ['1BR / Ricefield Villa (1 May–30 Jun 2027)', 18, 'IDR 7,850,000 – 8,900,000'],
+        ['Presidential Villa (1 May–30 Jun 2027)', 1, 'IDR 13,300,000'],
+      ]},
+      { no: 12, name: 'Aksari Resort Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@aksariubud.com', photo: 'https://bit.ly/Aksari_Resort_Ubud', note: '', rooms: [
+        ['Suite Forest View', 22, 'IDR 1,950,000'],
+        ['Grand 1BR / River Side / River View Villa', 9, 'IDR 4,500,000 – 5,100,000'],
+        ['Grand Two Bedroom River View Villa', 1, 'IDR 6,100,000'],
+      ]},
+      { no: 13, name: 'Dedary Resort Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★', meal: 'Room Breakfast', email: 'info@dedaryresort.com', photo: 'https://bit.ly/DedaryResortUbud', note: '', rooms: [
+        ['Grand 1BR Bathtub / Jacuzzi', 9, 'IDR 1,650,000 – 1,950,000'],
+        ['One Bedroom Forest View Villa', 2, 'IDR 2,200,000'],
+        ['Two Bedroom Villa / Forest View Villa', 5, 'IDR 2,600,000 – 2,900,000'],
+      ]},
+      { no: 14, name: 'Kaamala Resort Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@kaamalaresort.com', photo: 'https://bit.ly/KaamalaResortUbud', note: '', rooms: [
+        ['Suite Forest / Ricefield / Valley / Lagoon', 32, 'IDR 1,800,000 – 2,000,000'],
+        ['1BR / Ricefield Pool Villa', 14, 'IDR 2,800,000 – 3,200,000'],
+        ['Grand / Presidential 2BR Ricefield Villa', 3, 'IDR 5,500,000'],
+      ]},
+      { no: 15, name: 'Asvara Villa Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@asvaravilla.com', photo: 'https://bit.ly/AsvaraVillaUbud', note: 'asvara_name', rooms: [
+        ['Grand 1BR / Ricefield Jacuzzi Villa', 26, 'IDR 1,800,000 – 2,150,000'],
+        ['Royal Two Bedroom Villa with Jacuzzi', 1, 'IDR 3,400,000'],
+      ]},
+      { no: 16, name: 'Asvara Luxury Resort Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@asvararesort.com', photo: 'https://bit.ly/AsvaraResortUbud', note: '', rooms: [
+        ['One Bedroom Villa with Private Pool and Jacuzzi', 17, 'IDR 2,000,000'],
+        ['Two Bedroom Villa with Private Pool and Jacuzzi', 1, 'IDR 3,600,000'],
+      ]},
+      { no: 17, name: 'Amarea Resort Ubud', area: 'Ubud', subArea: 'Ubud', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@amareaubud.com', photo: 'https://bit.ly/AmareaUbud', note: '', rooms: [
+        ['Ubud Room / Suite / Cottage / Pool Room', 13, 'IDR 1,000,000 – 1,800,000'],
+        ['Smart / Grand 1BR Villa', 9, 'IDR 2,200,000 – 2,400,000'],
+        ['Grand Two Bedroom Loft / Villa', 2, 'IDR 2,900,000 – 3,500,000'],
+      ]},
+      { no: 18, name: 'Sini Vie Resort Seminyak', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@sinivievilla.com', photo: 'https://bit.ly/SiniVieResortt', note: '', rooms: [
+        ['Smart / Grand Smart Suite Room', 18, 'IDR 1,200,000'],
+        ['Grand Smart / Royal Smart 1BR Jacuzzi Villa', 32, 'IDR 2,000,000 – 2,600,000'],
+      ]},
+      { no: 19, name: 'Monolocale Resort Seminyak', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@monolocalebali.com', photo: 'https://bit.ly/MonolocaleResort', note: '', rooms: [
+        ['Seminyak Suite', 6, 'IDR 1,100,000'],
+        ['One Bedroom / Royal One Bedroom Villa', 17, 'IDR 1,700,000 – 2,000,000'],
+      ]},
+      { no: 20, name: 'Aksari Seminyak', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@aksariseminyak.com', photo: 'https://bit.ly/AksariSeminyakVilla', note: '', rooms: [
+        ['Royal Smart One Bedroom Villa with Private Pool and Jacuzzi', 14, 'IDR 1,700,000'],
+      ]},
+      { no: 21, name: 'Sana Vie Villa', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@sanavievilla.com', photo: 'https://bit.ly/SanaVieVilla', note: '', rooms: [
+        ['Grand Smart One Bedroom Villa', 7, 'IDR 2,200,000'],
+        ['Two Bedroom Villa with Private Pool and Bathtub', 2, 'IDR 3,500,000'],
+      ]},
+      { no: 22, name: 'Ajowa Resort Seminyak', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'ajowaresort@inivie.com', photo: 'https://bit.ly/AjowaResortPhoto', note: 'adults_only', rooms: [
+        ['Grand One Bedroom Villa Private Pool', 9, 'IDR 2,000,000'],
+        ['Grand Two Bedroom Villa with Private Pool', 1, 'IDR 3,000,000'],
+      ]},
+      { no: 23, name: 'Cyrus Villa', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@cyrusvilla.com', photo: 'https://bit.ly/CyrusVilla', note: 'adults_only', rooms: [
+        ['One Bedroom / Grand 1BR Villa with Bathtub', 10, 'IDR 2,400,000 – 2,600,000'],
+      ]},
+      { no: 24, name: 'Leedon Villa Seminyak', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'leedonvilla@inivie.com', photo: 'https://bit.ly/LeedonVillaPhoto', note: '', rooms: [
+        ['One Bedroom / Grand 1BR Villa', 10, 'IDR 1,800,000 – 2,000,000'],
+        ['Two / Three Bedroom Villa with Bathtub', 6, 'IDR 1,900,000 – 2,100,000'],
+      ]},
+      { no: 25, name: 'Eight Palms Villa', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@eightpalmsvilla.com', photo: 'https://bit.ly/EightPalmsVilla', note: '', rooms: [
+        ['Royal Three Bedroom Villa with Jacuzzi', 1, 'IDR 2,300,000'],
+        ['Royal Three Bedroom Waterslide Villa', 1, 'IDR 2,600,000'],
+      ]},
+      { no: 26, name: 'La Vie Villa', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★', meal: 'Room Breakfast', email: 'info@lavievilla.com', photo: 'https://bit.ly/LaVieVilla_', note: '', rooms: [
+        ['Royal / Grand One Bedroom Villa with Bathtub', 10, 'IDR 1,550,000 – 1,700,000'],
+      ]},
+      { no: 27, name: 'Seminyak Sanctuary', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★', meal: 'Room Breakfast', email: 'info@seminyaksanctuary.com', photo: 'https://bit.ly/Seminyaksanctuary', note: '', rooms: [
+        ['Grand One Bedroom Villa with Private Pool and Bathtub', 9, 'IDR 1,650,000'],
+      ]},
+      { no: 28, name: 'Ini Vie Villa', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★', meal: 'Room Breakfast', email: 'info@inivievilla.com', photo: 'https://bit.ly/IniVieVilla', note: '', rooms: [
+        ['Royal One Bedroom Villa with Jacuzzi', 8, 'IDR 1,350,000'],
+        ['Royal Two Bedroom Villa with Jacuzzi', 2, 'IDR 2,000,000'],
+      ]},
+      { no: 29, name: 'Palmea Villa Seminyak', area: 'Seminyak', subArea: 'Seminyak', stars: '★★★★', meal: 'Room Breakfast', email: 'palmeavilla@inivie.com', photo: 'https://bit.ly/PalmeaVilla', note: '', rooms: [
+        ['One Bedroom Villa with Private Pool', 4, 'IDR 1,900,000'],
+      ]},
+      { no: 30, name: 'Astera Resort Canggu', area: 'Canggu', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@asteracanggu.com', photo: 'https://bit.ly/AsteraCanggu', note: '', rooms: [
+        ['Loft Suite Room', 3, 'IDR 1,150,000'],
+        ['Smart / Smart Loft / Smart Royal 1BR Villa', 19, 'IDR 1,500,000 – 1,900,000'],
+      ]},
+      { no: 31, name: 'Ayona Canggu', area: 'Canggu', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@ayonavillacanggu.com', photo: 'https://bit.ly/AyonaCanggu', note: '', rooms: [
+        ['1BR / Deluxe / Grand / Sky Forest View Villa', 11, 'IDR 1,450,000 – 1,900,000'],
+      ]},
+      { no: 32, name: 'La Mewali Resort Canggu', area: 'Canggu', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Breakfast', email: 'lamewaliresort@inivie.com', photo: 'https://bit.ly/LaMewaliPhoto', note: '', rooms: [
+        ['Suite / Grand Suite Pool View & Lagoon', 33, 'IDR 1,800,000 – 2,500,000'],
+        ['One Bedroom Plunge Pool with Lagoon Access', 8, 'IDR 3,500,000'],
+      ]},
+      { no: 33, name: 'Canggu Cabana Resort', area: 'Canggu', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@canggucabana.com', photo: 'https://bit.ly/CangguCabana', note: 'cabana_adults', rooms: [
+        ['Suite Garden / Suite / Plunge Pool', 7, 'IDR 1,150,000 – 1,450,000'],
+        ['Cabana / Grand Cabana Rooftop Seaview', 10, 'IDR 1,800,000 – 2,000,000'],
+        ['Two Bedroom Loft', 1, 'IDR 2,400,000'],
+      ]},
+      { no: 34, name: 'Sanora Villa Sanur', area: 'Sanur', subArea: 'Sanur', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@sanorasanur.com', photo: 'https://bit.ly/SanoraVillaSanur', note: '', rooms: [
+        ['One Bedroom Villa with Private Pool', 2, 'IDR 1,750,000'],
+        ['Two Bedroom Villa with Private Pool and Bathtub', 6, 'IDR 2,550,000'],
+      ]},
+      { no: 35, name: 'Seascape Resort Sanur', area: 'Sanur', subArea: 'Sanur', stars: '★★★★★', meal: 'Room Breakfast', email: 'info@seascapesanur.com', photo: 'https://bit.ly/SeaescapeSanur', note: 'seascape_sanur', rooms: [
+        ['Suite / Grand Suite Room', 8, 'IDR 1,350,000 – 1,600,000'],
+        ['One Bedroom / Grand 1BR Villa', 8, 'IDR 2,500,000 – 2,800,000'],
+      ]},
+      { no: 36, name: 'Seascape Resort Uluwatu', area: 'Jimbaran & Uluwatu', subArea: 'Uluwatu', stars: '★★★★★', meal: 'Room Breakfast', email: 'seascapeuluwatu@inivie.com', photo: 'https://bit.ly/SeascapeResortUluwatu', note: 'adults_only', rooms: [
+        ['Suite / Grand / Deluxe Suite Room', 10, 'IDR 1,600,000 – 2,150,000'],
+        ['Cabana / Grand Cabana Infinity Pool', 9, 'IDR 2,900,000 – 3,050,000'],
+        ['Two Bedroom Ocean View Villa', 3, 'IDR 6,500,000'],
+      ]},
+      { no: 37, name: 'The Jimbaran Villa', area: 'Jimbaran & Uluwatu', subArea: 'Jimbaran', stars: '★★★★', meal: 'Room Breakfast', email: 'info@thejimbaranvilla.com', photo: 'https://bit.ly/TheJimbaranVilla', note: '', rooms: [
+        ['One Bedroom Villa with Private Pool and Bathtub', 6, 'IDR 1,300,000'],
+      ]},
+      { no: 38, name: 'Roomates Surf Camp Canggu', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★', meal: 'Room Breakfast', email: 'info@roomatescanggu.com', photo: 'https://bit.ly/RoomatesCanggu', note: 'bunk_surcharge', rooms: [
+        ['Bunk Bed Female / Mix Dormitory', 75, 'IDR 150,000'],
+        ['Canggu Double / Twin Room', 10, 'IDR 650,000'],
+      ]},
+      { no: 39, name: 'La Mira Villa', area: 'Solo / Family Villa', subArea: 'Seminyak', stars: '★★★★', meal: 'Room Breakfast', email: 'info@lamiravilla.com', photo: 'https://bit.ly/LaMiraVilla', note: '', rooms: [
+        ['Royal 1BR / 2BR / 3BR Waterslide Villa', 4, 'IDR 1,100,000 – 2,100,000'],
+      ]},
+      { no: 40, name: 'Kolila Villa Seminyak', area: 'Solo / Family Villa', subArea: 'Seminyak', stars: '★★★★', meal: 'Room Breakfast', email: 'info@kolilavilla.com', photo: 'https://bit.ly/KolilaVilla', note: '', rooms: [
+        ['Two / Three Bedroom Villa with Bathtub', 1, 'IDR 1,850,000 – 2,400,000'],
+      ]},
+      { no: 41, name: 'Nara Villa Canggu', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★★★', meal: 'Room Only', email: 'info@naracanggu.com', photo: 'https://bit.ly/NaraVillaCanggu', note: '', rooms: [
+        ['Three / Four / Five Bedroom Pool Villa', 1, 'IDR 2,000,000 – 3,100,000'],
+      ]},
+      { no: 42, name: 'Kanadea Villa', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★★', meal: 'Room Only', email: 'info@kanadeavilla.com', photo: 'https://bit.ly/KanadeaVilla', note: '', rooms: [
+        ['Two / Three Bedroom Villa with Private Pool', 1, 'IDR 1,300,000 – 1,600,000'],
+      ]},
+      { no: 43, name: 'Earth Villa', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★★', meal: 'Room Only', email: 'info@earthvillacanggu.com', photo: 'https://bit.ly/EarthVilla', note: '', rooms: [
+        ['One / Two Bedroom Villa (with/without Bathtub)', 2, 'IDR 1,250,000 – 1,800,000'],
+      ]},
+      { no: 44, name: 'The Vinava Villa', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★★', meal: 'Room Only', email: 'thevinavavilla@staysolo.com', photo: 'https://bit.ly/TheVinavaVilla', note: '', rooms: [
+        ['Three Bedroom Villa with Private Pool', 4, 'IDR 2,200,000'],
+      ]},
+      { no: 45, name: 'Manca Villa', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★★', meal: 'Room Only', email: 'info@mancavilla.com', photo: 'https://bit.ly/MancaVilla', note: 'manca_room_only', rooms: [
+        ['Royal One Bedroom Villa with Private Pool and Bathtub', 3, 'IDR 1,100,000'],
+      ]},
+      { no: 46, name: 'Canggu Reserve Villa', area: 'Solo / Family Villa', subArea: 'Canggu', stars: '★★★★', meal: 'Room Only', email: 'canggureserve@inivie.com', photo: 'https://bit.ly/CangguReserve', note: 'canggu_reserve_date', rooms: [
+        ['Deluxe / Superior 1BR Villa', 2, 'IDR 1,100,000'],
+        ['Deluxe / Superior / Royal / Grand 2BR Villa', 4, 'IDR 1,500,000'],
+        ['Three Bedroom Villa', 1, 'IDR 1,900,000'],
+      ]},
+      { no: 47, name: 'Cabana Kedungu', area: 'Solo / Family Villa', subArea: 'Tabanan', stars: '★★★★', meal: 'Room Only', email: 'info@cabanakedungu.com', photo: 'https://bit.ly/CabanaKedungu', note: '', rooms: [
+        ['Four / Five Bedroom Private Pool Villa', 1, 'IDR 2,100,000 – 2,600,000'],
+      ]},
+    ];
+
+    const I18N = {
+      zh: {
+        docTitle: 'iNi Vie Hospitality Epic Sale — 合約資訊總覽',
+        badgeCount: '47 物業',
+        headerTitle: 'iNi Vie Hospitality Epic Sale — 合約資訊總覽',
+        btnPrint: '列印 / A4 匯出',
+        kpis: [
+          { label: '訂房期間', value: '即日起 – 2027/2/28', sub: 'Booking Window · 限新訂房' },
+          { label: '住宿期間', value: '即日起 – 2027/6/30', sub: 'Stay Period · 視房況確認' },
+          { label: '物業數量', value: '47 物業', sub: 'Top 10 · Ubud · Seminyak · Canggu · Solo' },
+          { label: '市場與保密', value: '全市場除韓國', sub: '禁 Agoda / Booking / Expedia 轉售' },
+        ],
+        tabs: {
+          properties: '物業與房價總覽',
+          seasons: '季節加價與政策',
+          children: '兒童與限制條款',
+          confidentiality: '保密與簽核',
+        },
+        lblSearch: '關鍵字搜尋（物業名稱、房型、Email）',
+        lblArea: '區域篩選',
+        lblMeal: '餐食方案',
+        btnReset: '重設篩選',
+        filterCount: (shown, total) => `顯示 ${shown} / ${total} 間物業`,
+        areas: {
+          All: '全部區域',
+          'Top 10': 'Top 10 精選',
+          Ubud: '烏布 Ubud',
+          Seminyak: '水明漾 Seminyak',
+          Canggu: '長谷 Canggu',
+          Sanur: '沙努爾 Sanur',
+          'Jimbaran & Uluwatu': '金巴蘭 & 烏魯瓦圖',
+          'Solo / Family Villa': 'Solo / 家庭別墅',
+        },
+        meals: {
+          All: '全部餐食',
+          'Room Breakfast': '含早 Room Breakfast',
+          'Room Only': '不含早 Room Only',
+        },
+        notes: {
+          near_construction: '鄰近施工區（Near Construction）',
+          adults_only: '僅限成人入住（Adults Only）',
+          no_under_12: '禁 12 歲以下入住',
+          asvara_name: 'Asvara Villa 房型名稱已更新',
+          cabana_adults: 'Garden / Cabana 房型僅限成人',
+          seascape_sanur: '12 歲以下禁入（渡假村限制）',
+          bunk_surcharge: '上下舖加價 IDR 100,000 net/晚',
+          manca_room_only: '已改為 Room Only（歸入 Solo）',
+          canggu_reserve_date: '價格適用於 2026/12/23 起入住',
+        },
+        top10BenefitTitle: 'Top 10 推薦物業住宿禮遇（Benefit Stay）',
+        top10BenefitList: [
+          '免費入場與迎賓調酒：Tropical Temptation Beach Club & The Jungle Club Bali Ubud',
+          '免費一次玫瑰花瓣床飾（特殊字樣）與一次漂浮早餐托盤',
+          '免費迎賓蛋糕或當季水果',
+          '註：不可與其他促銷或禮遇併用',
+        ],
+        photoLink: '相簿',
+        unitsLabel: '間',
+        surchargePeak: 'Room (非私人泳池)：IDR 600,000 net/晚；Villa (私人泳池)：IDR 800,000 net/晚。',
+        surchargeHigh: 'Room (非私人泳池)：IDR 225,000 net/晚；Villa (私人泳池)：IDR 350,000 net/晚。',
+        surchargeNyepi: '峇里島靜默日全島禁止任何活動、入住與退房。',
+        polTimeTitle: '入住／退房時間',
+        polTimeList: [
+          'Check-in：<strong>15:00</strong> ｜ Check-out：<strong>11:00</strong>（Equipoise Resort Ubud 為 12:00）。',
+          '延遲退房：至 18:00 收 <strong>50%</strong>；逾 18:00 收 <strong>100%</strong>（皆視房況）。',
+        ],
+        polPayTitle: '付款與取消期限（依合約費率連動）',
+        polPayList: [
+          'Low Season：<strong>H-21</strong> 前付款／取消全額計費。',
+          'High Season：<strong>H-30</strong> 前付款／取消全額計費。',
+          'Peak Season：<strong>H-45</strong> 前付款／取消全額計費。',
+          '付款方式：銀行轉帳、信用卡、Payment Link。',
+        ],
+        childrenCards: [
+          { title: '一般物業兒童政策', body: '未滿 12 歲同床免房費（不含早）；12 歲起須加床並依合約計費；每房最多 1 位兒童。' },
+          { title: 'Equipoise Resort Ubud', body: '強制規定未滿 12 歲不得入住；12 歲以上同床免房費（不含早），加床另計。' },
+          { title: 'Canggu Cabana / Ajowa / Suara Alam / Cyrus', body: 'Canggu Cabana 之 Suite Garden / Cabana 限成人；Ajowa、Suara Alam、Cyrus 全面禁兒童且無加床。' },
+          { title: 'Seascape Uluwatu & Sanur', body: 'Uluwatu Cabana 限成人且無加床；Sanur 限制 12 歲以下入住，無加床。' },
+        ],
+        restrictTitle: '物業限制提醒（Seascape Sanur / Seascape Uluwatu / Canggu Cabana）',
+        restrictDesc: '禁止 12 歲以下兒童、寵物、無人機與榴槤；因場地概念與動線，可能不適合高齡者或行動不便旅客。',
+        confTitle: '保密、OTA 禁售與智慧財產權',
+        confList: [
+          '費率嚴格保密，直接向旅行社請款，不向旅客揭露。',
+          '未經 iNi Vie 書面同意，嚴禁提供 FIT 費率予 Agoda、Booking.com、Expedia 等 B2C／B2B 管道轉售。',
+          '違反條款將導致合約立即終止。',
+          '未經書面同意不得擅用品牌商標、Logo 或將照片用於其他集團外物業。',
+        ],
+        signTitle: '簽核欄位（Signed Agreement）',
+        signPartnerLabel: '合作旅行社',
+        signPartnerNote: '依條款視為自動同意並遵守費率與政策',
+        footerNote: '依據 iNi Vie Hospitality Epic Sale (19 pages) 整理，實際房況與配額以 Central Sales 確認為準。',
+      },
+      id: {
+        docTitle: 'iNi Vie Hospitality Epic Sale — Ringkasan Kontrak',
+        badgeCount: '47 Properti',
+        headerTitle: 'iNi Vie Hospitality Epic Sale — Ringkasan Kontrak',
+        btnPrint: 'Cetak / A4',
+        kpis: [
+          { label: 'Periode Booking', value: 'Segera – 28 Feb 2027', sub: 'Booking Window · Reservasi baru' },
+          { label: 'Periode Menginap', value: 'Segera – 30 Jun 2027', sub: 'Stay Period · Sesuai ketersediaan' },
+          { label: 'Jumlah Properti', value: '47 Properti', sub: 'Top 10 · Ubud · Seminyak · Canggu · Solo' },
+          { label: 'Pasar & Kerahasiaan', value: 'Semua Pasar Kec. Korea', sub: 'Dilarang jual ulang di OTA' },
+        ],
+        tabs: {
+          properties: 'Properti & Tarif',
+          seasons: 'Musim, Surcharge & Kebijakan',
+          children: 'Anak & Pembatasan',
+          confidentiality: 'Kerahasiaan & Tanda Tangan',
+        },
+        lblSearch: 'Cari (Nama properti, tipe kamar, email)',
+        lblArea: 'Area',
+        lblMeal: 'Paket Makan',
+        btnReset: 'Reset Filter',
+        filterCount: (shown, total) => `Menampilkan ${shown} / ${total} properti`,
+        areas: {
+          All: 'Semua Area',
+          'Top 10': 'Top 10 Rekomendasi',
+          Ubud: 'Ubud',
+          Seminyak: 'Seminyak',
+          Canggu: 'Canggu',
+          Sanur: 'Sanur',
+          'Jimbaran & Uluwatu': 'Jimbaran & Uluwatu',
+          'Solo / Family Villa': 'Solo / Family Villa',
+        },
+        meals: {
+          All: 'Semua Paket',
+          'Room Breakfast': 'Room Breakfast',
+          'Room Only': 'Room Only',
+        },
+        notes: {
+          near_construction: 'Dekat area konstruksi',
+          adults_only: 'Khusus dewasa (Adults Only)',
+          no_under_12: 'Dilarang anak <12 tahun',
+          asvara_name: 'Perubahan nama tipe kamar Asvara',
+          cabana_adults: 'Garden/Cabana khusus dewasa',
+          seascape_sanur: 'Anak <12 thn tidak diizinkan',
+          bunk_surcharge: 'Surcharge bunk IDR 100.000 net/malam',
+          manca_room_only: 'Berubah jadi Room Only (Solo)',
+          canggu_reserve_date: 'Berlaku mulai menginap 23 Des 2026',
+        },
+        top10BenefitTitle: 'Benefit Menginap Properti Top 10',
+        top10BenefitList: [
+          'Tiket masuk & signature cocktail: Tropical Temptation Beach Club & The Jungle Club Bali Ubud',
+          '1x dekorasi bunga mawar di ranjang & 1x floating tray breakfast',
+          'Welcome cake atau buah musiman gratis',
+          'Catatan: Tidak dapat digabung dengan promo/benefit lain',
+        ],
+        photoLink: 'Foto',
+        unitsLabel: 'unit',
+        surchargePeak: 'Room: IDR 600.000 net/malam; Villa: IDR 800.000 net/malam.',
+        surchargeHigh: 'Room: IDR 225.000 net/malam; Villa: IDR 350.000 net/malam.',
+        surchargeNyepi: 'Tidak ada aktivitas, check-in, maupun check-out di seluruh Bali.',
+        polTimeTitle: 'Check-in & Check-out',
+        polTimeList: [
+          'Check-in: <strong>15:00</strong> ｜ Check-out: <strong>11:00</strong> (Equipoise Resort Ubud 12:00).',
+          'Late check-out: s/d 18:00 <strong>50%</strong>; setelah 18:00 <strong>100%</strong> (sesuai ketersediaan).',
+        ],
+        polPayTitle: 'Pembayaran & Pembatalan (Mengacu Kontrak)',
+        polPayList: [
+          'Low Season: pembayaran/pembatalan penuh <strong>H-21</strong>.',
+          'High Season: pembayaran/pembatalan penuh <strong>H-30</strong>.',
+          'Peak Season: pembayaran/pembatalan penuh <strong>H-45</strong>.',
+          'Metode: transfer bank, kartu kredit, payment link.',
+        ],
+        childrenCards: [
+          { title: 'Kebijakan Anak Standar', body: 'Anak <12 thn gratis berbagi ranjang (tanpa sarapan); ≥12 thn wajib extra bed; maks. 1 anak.' },
+          { title: 'Equipoise Resort Ubud', body: 'Wajib: anak <12 thn dilarang menginap; ≥12 thn gratis berbagi ranjang (tanpa sarapan).' },
+          { title: 'Canggu Cabana / Ajowa / Suara Alam / Cyrus', body: 'Cabana Garden/Rooftop khusus dewasa; Ajowa, Suara Alam & Cyrus khusus dewasa tanpa extra bed.' },
+          { title: 'Seascape Uluwatu & Sanur', body: 'Uluwatu Cabana khusus dewasa tanpa extra bed; Sanur membatasi anak <12 thn & tanpa extra bed.' },
+        ],
+        restrictTitle: 'Pembatasan Resor (Seascape Sanur / Uluwatu / Canggu Cabana)',
+        restrictDesc: 'Anak di bawah 12 tahun, hewan peliharaan, drone, dan durian dilarang; kurang sesuai untuk lansia atau tamu dengan keterbatasan gerak.',
+        confTitle: 'Kerahasiaan, Larangan OTA & HKI',
+        confList: [
+          'Tarif bersifat rahasia dan ditagihkan langsung ke agen, tidak dibuka ke tamu.',
+          'Dilarang meneruskan tarif FIT ke Agoda, Booking.com, Expedia (B2C/B2B) tanpa izin tertulis.',
+          'Pelanggaran berakibat penghentian perjanjian secara langsung.',
+          'Dilarang menggunakan merek, logo, atau foto untuk properti di luar iNi Vie tanpa izin.',
+        ],
+        signTitle: 'Penandatanganan (Signed Agreement)',
+        signPartnerLabel: 'Mitra Agen',
+        signPartnerNote: 'Otomatis menyetujui tarif, kebijakan & rincian kontrak',
+        footerNote: 'Disusun dari iNi Vie Hospitality Epic Sale (19 halaman); ketersediaan mengikuti Central Sales.',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'properties';
+
+    function populateSelects() {
+      const t = I18N[currentLang];
+      const areaSel = document.getElementById('area-select');
+      const mealSel = document.getElementById('meal-select');
+      const prevArea = areaSel.value || 'All';
+      const prevMeal = mealSel.value || 'All';
+
+      areaSel.innerHTML = Object.entries(t.areas).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      mealSel.innerHTML = Object.entries(t.meals).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      areaSel.value = prevArea;
+      mealSel.value = prevMeal;
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('area-select').value = 'All';
+      document.getElementById('meal-select').value = 'All';
+      renderProperties();
+    }
+
+    function renderProperties() {
+      const t = I18N[currentLang];
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const area = document.getElementById('area-select').value;
+      const meal = document.getElementById('meal-select').value;
+
+      const filtered = PROPERTIES.filter((p) => {
+        if (area !== 'All' && p.area !== area) return false;
+        if (meal !== 'All' && p.meal !== meal) return false;
+        if (q) {
+          const hay = `${p.no} ${p.name} ${p.subArea} ${p.email} ${p.rooms.map((r) => r[0]).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('filter-count').textContent = t.filterCount(filtered.length, PROPERTIES.length);
+
+      document.getElementById('properties-grid').innerHTML = filtered.map((p) => {
+        const noteBadge = p.note
+          ? `<span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">${t.notes[p.note] || p.note}</span>`
+          : '';
+        const mealPill = p.meal === 'Room Only'
+          ? 'bg-stone-200/80 text-stone-800'
+          : 'bg-accentSoft text-accent';
+
+        return `
+          <article class="bg-card border border-line rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-muted tabular-nums">#${String(p.no).padStart(2, '0')} · ${p.subArea} · ${p.stars}</span>
+                  <h3 class="text-base font-bold text-ink leading-snug">${p.name}</h3>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${mealPill}">${p.meal}</span>
+              </div>
+              ${noteBadge}
+              <div class="divide-y divide-line/60 border-t border-line/60 text-xs">
+                ${p.rooms.map(([rName, qty, rate]) => `
+                  <div class="py-2 flex items-start justify-between gap-2">
+                    <span class="text-ink/90 leading-snug">${rName} <span class="text-muted">(${qty} ${t.unitsLabel})</span></span>
+                    <span class="font-semibold text-accent tabular-nums whitespace-nowrap">${rate}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="pt-2 border-t border-line/60 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <a href="mailto:${p.email}" class="truncate hover:text-accent underline decoration-line">${p.email}</a>
+              <a href="${p.photo}" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:underline shrink-0">${t.photoLink} →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['properties', 'seasons', 'children', 'confidentiality'].forEach((k) => {
+        const panel = document.getElementById(`panel-${k}`);
+        const btn = document.getElementById(`tab-${k}`);
+        if (k === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+
+      document.getElementById('badge-count').textContent = t.badgeCount;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('btn-print').textContent = t.btnPrint;
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-1.5 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-properties').textContent = t.tabs.properties;
+      document.getElementById('tab-seasons').textContent = t.tabs.seasons;
+      document.getElementById('tab-children').textContent = t.tabs.children;
+      document.getElementById('tab-confidentiality').textContent = t.tabs.confidentiality;
+
+      document.getElementById('lbl-search').textContent = t.lblSearch;
+      document.getElementById('lbl-area').textContent = t.lblArea;
+      document.getElementById('lbl-meal').textContent = t.lblMeal;
+      document.getElementById('btn-reset').textContent = t.btnReset;
+
+      document.getElementById('top10-benefit-title').textContent = t.top10BenefitTitle;
+      document.getElementById('top10-benefit-list').innerHTML = t.top10BenefitList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('surcharge-peak').textContent = t.surchargePeak;
+      document.getElementById('surcharge-high').textContent = t.surchargeHigh;
+      document.getElementById('surcharge-nyepi').textContent = t.surchargeNyepi;
+
+      document.getElementById('pol-time-title').textContent = t.polTimeTitle;
+      document.getElementById('pol-time-list').innerHTML = t.polTimeList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('pol-pay-title').textContent = t.polPayTitle;
+      document.getElementById('pol-pay-list').innerHTML = t.polPayList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('children-cards').innerHTML = t.childrenCards.map((c) => `
+        <article class="bg-card border border-line rounded-2xl p-6 shadow-sm space-y-2">
+          <h3 class="text-base font-bold text-ink">${c.title}</h3>
+          <p class="text-sm text-muted leading-relaxed">${c.body}</p>
+        </article>
+      `).join('');
+      document.getElementById('restrict-title').textContent = t.restrictTitle;
+      document.getElementById('restrict-desc').textContent = t.restrictDesc;
+
+      document.getElementById('conf-title').textContent = t.confTitle;
+      document.getElementById('conf-list').innerHTML = t.confList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('sign-title').textContent = t.signTitle;
+      document.getElementById('sign-partner-label').textContent = t.signPartnerLabel;
+      document.getElementById('sign-partner-note').textContent = t.signPartnerNote;
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+
+      populateSelects();
+      renderProperties();
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
