@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>éL Hotel & Resort Bali - Sanur — NEW Season Campaign Rate 2026–2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-2 z-30 bg-card/95 backdrop-blur border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">E05_eL_Hotel_Sanur</span>
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">Campaign Rate 2026–2027</span>
+            <span id="badge-market" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line"></span>
+            <span id="badge-booking" class="px-3 py-1 rounded-full bg-accent text-white tabular-nums"></span>
+          </div>
+          <h1 id="header-title" class="text-xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Jl. Danau Tamblingan No. 49, Sanur – Bali 80228 · Tel: +62 361 958 0999 ·
+            <a href="mailto:sales.bali@el-hotels.com" class="underline decoration-line hover:text-accent">sales.bali@el-hotels.com</a> · Prepared by SE
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <div class="inline-flex rounded-xl bg-bg p-1 border border-line" role="group" aria-label="Language Switcher">
+            <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">中文</button>
+            <button id="btn-id" type="button" onclick="setLang('id')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">Indonesia</button>
+          </div>
+          <button type="button" onclick="window.print()" id="btn-print" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-line bg-policy text-ink hover:bg-accentSoft transition-colors"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Audit & Alert Banner -->
+    <section class="bg-amber-50 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <ul id="audit-list" class="text-xs sm:text-sm text-amber-900 space-y-1 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Summary Grid -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. Tabbed Navigation -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm no-print" role="tablist">
+      <button id="tab-rates" type="button" role="tab" onclick="setTab('rates')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-benefits" type="button" role="tab" onclick="setTab('benefits')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-terms" type="button" role="tab" onclick="setTab('terms')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: Campaign & Ad-Hoc Rates -->
+    <main id="panel-rates" class="space-y-6">
+      <!-- Table A: NEW Season Campaign Rate -->
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="table-a-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="table-a-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accentSoft text-accent border border-line self-start tabular-nums">IDR / Night · BB</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-a-room" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-a-peak" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-a-low1" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-a-low2" class="py-3.5 px-6 font-semibold text-right"></th>
+              </tr>
+            </thead>
+            <tbody id="table-a-body" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Table B: Ad-Hoc Rate -->
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="table-b-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="table-b-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-policy text-accent border border-line self-start tabular-nums">Ad-Hoc · IDR / Night</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-b-room" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-b-high" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-b-low-sep" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-b-low-nov" class="py-3.5 px-6 font-semibold text-right"></th>
+              </tr>
+            </thead>
+            <tbody id="table-b-body" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: Benefits & Child Policy -->
+    <section id="panel-benefits" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="benefits-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="benefits-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="child-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="child-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 3: Terms, Contact & Bank -->
+    <section id="panel-terms" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="tc-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="tc-list" class="space-y-2.5 text-sm text-ink/90 leading-relaxed list-disc pl-5"></ul>
+        </article>
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="res-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <div id="res-rows" class="space-y-2 text-sm"></div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="bank-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <div id="bank-rows" class="space-y-2 text-sm"></div>
+        </article>
+        <article class="bg-accent text-white rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="sign-title" class="text-lg font-bold border-b border-white/20 pb-3"></h2>
+          <div id="sign-rows" class="space-y-2 text-sm text-white/90"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const CAMPAIGN_RATES = [
+      ['Superior (Beach side / Pool side)', '1,700,000', '1,300,000', '1,500,000'],
+      ['Deluxe (Garden / Pool)', '2,049,000', '1,649,000', '1,749,000'],
+      ['Junior Suite', '2,649,000', '2,049,000', '2,149,000'],
+      ['Studio Suite', '2,800,000', '2,200,000', '2,300,000'],
+      ['Cottage', '2,800,000', '2,200,000', '2,300,000'],
+      ['2 Bedroom Pool Side', '3,449,000', '2,749,000', '2,849,000'],
+      ['3 Bedroom Pool Side', '4,149,000', '3,449,000', '3,549,000'],
+    ];
+
+    const ADHOC_RATES = [
+      ['Superior (Beach side / Pool side)', '1,800,000', '1,500,000', '1,500,000'],
+      ['Deluxe (Garden / Pool)', '2,049,000', '1,785,000', '1,649,000'],
+      ['Junior Suite', '2,549,000', '2,229,000', '2,049,000'],
+      ['Studio Suite', '2,700,000', '2,400,000', '2,200,000'],
+      ['Cottage', '2,700,000', '2,400,000', '2,200,000'],
+      ['2 Bedroom Pool Side', '3,349,000', '2,949,000', '2,749,000'],
+      ['3 Bedroom Pool Side', '4,049,000', '3,449,000', '3,499,000'],
+    ];
+
+    const I18N = {
+      zh: {
+        docTitle: 'éL Hotel & Resort Bali - Sanur — NEW Season Campaign Rate 2026–2027',
+        badgeMarket: '市場：China',
+        badgeBooking: '訂房：21 Dec 2026 – 31 Mar 2027',
+        headerTitle: 'éL Hotel & Resort Bali - Sanur — NEW Season Campaign Rate 2026–2027',
+        btnPrint: '列印 / A4 匯出',
+        auditTitle: '合約稽核與注意事項',
+        auditList: [
+          '<strong>市場限制</strong>：本促銷僅限 China 市場；若涉及台灣市場、FIT 或團體（Group），請先向飯店確認授權。',
+          '<strong>SWIFT 碼拼字提醒</strong>：PDF 匯款資訊顯示為 <code>BMRIIDJ</code>，請向 Bank Mandiri 確認是否須使用 <code>BMRIIDJA</code>。',
+          '<strong>簽回期限</strong>：須於發函日（11 Dec 2026）起 <strong>1 個月內</strong>簽署並回傳合約副本。',
+        ],
+        kpis: [
+          { label: '訂房與入住期間', value: '21 Dec 2026 – 31 Mar 2027', sub: 'Booking · 住宿至 20 Dec 2027（Ad-Hoc）' },
+          { label: '稅費與餐食基準', value: '11% 稅 + 10% 服務費', sub: '含早餐 · 不可拆佣 (Non-commissionable)' },
+          { label: '最低入住與簽回', value: '最少 2 晚 · 1 個月內簽回', sub: '含旺季／尖峰；視房況可免低消' },
+          { label: '稽核／限制警示', value: '限 China · SWIFT BMRIIDJ', sub: '請核對台灣授權與 Bank Mandiri 代碼' },
+        ],
+        tabs: {
+          rates: '房價與促銷表',
+          benefits: '禮遇與兒童政策',
+          terms: '條款、聯絡與匯款',
+        },
+        tableATitle: 'A. NEW Season Campaign Rate（入住：21 Dec 2026 – 30 Jun 2027）',
+        tableASub: '訂房期間：21 Dec 2026 – 31 Mar 2027 · 單／雙人入住基準（IDR）',
+        thARoom: '房型',
+        thAPeak: 'Peak (21 Dec 2026–5 Jan 2027)',
+        thALow1: 'Low 1 (6 Jan–31 Mar 2027)',
+        thALow2: 'Low 2 (1 Apr–30 Jun 2027)',
+        tableBTitle: 'B. Ad-Hoc Rate（入住：1 Jul – 20 Dec 2027）',
+        tableBSub: '訂房期間：21 Dec 2026 – 31 Mar 2027 · 單／雙人入住基準（IDR）',
+        thBRoom: '房型',
+        thBHigh: 'High (1 Jul–31 Aug 2027)',
+        thBLowSep: 'Low (1 Sep–31 Oct 2027)',
+        thBLowNov: 'Low (1 Nov–20 Dec 2027)',
+        benefitsTitle: '房客禮遇（Guest Benefits）',
+        benefitsList: [
+          '抵達時提供迎賓飲料（Refreshing welcome drink）。',
+          '房內提供瓶裝水、咖啡與茶沖泡設備。',
+          '客房及全渡假村免費 Wi-Fi。',
+          '每日自助早餐（1 或 2 位）。',
+          '房內保險箱與迷你冰箱。',
+        ],
+        childTitle: '加床與兒童政策（Extra Person & Children Policy）',
+        childList: [
+          '每房／每單位最多僅可加 <strong>1 張加床</strong>。',
+          '嬰兒床（Baby cot）：依需求免費提供（視房況）。',
+          '未滿 3 歲嬰兒：免費入住並含免費早餐。',
+          '3–5 歲兒童：同床免費入住。',
+          '6–11 歲兒童：同床免房費，兒童早餐收 <strong>50%</strong>。',
+          '12 歲以上視同成人，適用加床費率。',
+          '最大入住上限：<strong>3 位成人</strong> 或 <strong>2 位成人 + 2 位兒童</strong>（其中 1 位未滿 7 歲可同床）。',
+        ],
+        tcTitle: '條款與細則（Terms & Conditions）',
+        tcList: [
+          '不得與其他優惠或促銷併用。',
+          '僅限新訂房（New booking only）。',
+          '取消與 No-show 政策依主合約規定辦理。',
+          '其餘條款參照現行合約費率。',
+          '含 High 及 Peak Season 在內，最少入住 <strong>2 晚</strong>；無最低晚數限制須視房況確認。',
+        ],
+        resTitle: '訂房中心聯絡資訊（Reservations Office）',
+        resRows: [
+          ['電話 / Tel', '+62 361 958 0999'],
+          ['訂房信箱 / Email', 'reservation.bali@el-hotels.com'],
+          ['副本 / CC', 'dosm.bali@el-hotels.com'],
+          ['業務信箱 / Sales', 'sales.bali@el-hotels.com'],
+        ],
+        bankTitle: '匯款帳戶資訊（Bank Details）',
+        bankRows: [
+          ['銀行名稱 / Bank', 'Bank Mandiri'],
+          ['銀行地址 / Address', 'Jalan Falatehan I No. 44, RT 002 / RW 001, Kel. Melawai, Kec. Kebayoran Baru, Jakarta Selatan 12160'],
+          ['戶名 / Beneficiary', 'PT El Hotel Internasional'],
+          ['幣別 / Currency', 'IDR'],
+          ['帳號 / Account No.', '126 001 667 8889'],
+          ['SWIFT Code (PDF)', 'BMRIIDJ（建議核對是否為 BMRIIDJA）'],
+        ],
+        signTitle: '發函與簽署資訊（Remarks & Sign-off）',
+        signRows: [
+          ['發函日期 / Issue Date', '11 December 2026'],
+          ['簽署代表 / Signatory', 'Candy Juliani（Director of Sales & Marketing）'],
+          ['製表人 / Prepared by', 'SE'],
+          ['簽回期限 / Deadline', '發函日起 1 個月內簽回副本'],
+        ],
+        footerNote: '依據 éL Hotel Sanur Campaign Rate 2026–2027 整理，實際以飯店書面確認為準。',
+      },
+      id: {
+        docTitle: 'éL Hotel & Resort Bali - Sanur — Ringkasan Campaign Rate 2026–2027',
+        badgeMarket: 'Pasar: China',
+        badgeBooking: 'Booking: 21 Des 2026 – 31 Mar 2027',
+        headerTitle: 'éL Hotel & Resort Bali - Sanur — NEW Season Campaign Rate 2026–2027',
+        btnPrint: 'Cetak / A4',
+        auditTitle: 'Catatan Audit & Peringatan Kontrak',
+        auditList: [
+          '<strong>Batasan pasar</strong>: hanya untuk pasar China; verifikasi otorisasi jika digunakan untuk Taiwan, FIT, atau Grup.',
+          '<strong>Typo kode SWIFT</strong>: PDF mencantumkan <code>BMRIIDJ</code>; pastikan ke Bank Mandiri apakah perlu <code>BMRIIDJA</code>.',
+          '<strong>Batas tanda tangan</strong>: kembalikan salinan bertanda tangan maksimal <strong>1 bulan</strong> sejak tanggal terbit (11 Des 2026).',
+        ],
+        kpis: [
+          { label: 'Booking & Periode Inap', value: '21 Des 2026 – 31 Mar 2027', sub: 'Menginap s/d 20 Des 2027 (Ad-Hoc)' },
+          { label: 'Pajak & Sarapan', value: 'Pajak 11% + Servis 10%', sub: 'Termasuk sarapan · Non-komisi' },
+          { label: 'Min. Inap & Tanda Tangan', value: 'Min. 2 Malam · 1 Bulan', sub: 'Termasuk High/Peak · Bebas min. ikut ketersediaan' },
+          { label: 'Peringatan Audit', value: 'Pasar China · SWIFT BMRIIDJ', sub: 'Verifikasi otorisasi & kode Mandiri' },
+        ],
+        tabs: {
+          rates: 'Tarif Promo & Ad-Hoc',
+          benefits: 'Fasilitas & Anak',
+          terms: 'Syarat, Kontak & Bank',
+        },
+        tableATitle: 'A. NEW Season Campaign Rate (Inap: 21 Des 2026 – 30 Jun 2027)',
+        tableASub: 'Booking: 21 Des 2026 – 31 Mar 2027 · Basis single/double occupancy (IDR)',
+        thARoom: 'Tipe Akomodasi',
+        thAPeak: 'Peak (21 Des 2026–5 Jan 2027)',
+        thALow1: 'Low 1 (6 Jan–31 Mar 2027)',
+        thALow2: 'Low 2 (1 Apr–30 Jun 2027)',
+        tableBTitle: 'B. Ad-Hoc Rate (Inap: 1 Jul – 20 Des 2027)',
+        tableBSub: 'Booking: 21 Des 2026 – 31 Mar 2027 · Basis single/double occupancy (IDR)',
+        thBRoom: 'Tipe Akomodasi',
+        thBHigh: 'High (1 Jul–31 Agu 2027)',
+        thBLowSep: 'Low (1 Sep–31 Okt 2027)',
+        thBLowNov: 'Low (1 Nov–20 Des 2027)',
+        benefitsTitle: 'Fasilitas Tamu (Guest Benefits)',
+        benefitsList: [
+          'Welcome drink menyegarkan saat kedatangan.',
+          'Air mineral botol, kopi, dan teh di kamar.',
+          'Koneksi Wi-Fi di kamar dan seluruh area resor.',
+          'Sarapan prasmanan harian untuk 1 atau 2 orang.',
+          'Brankas (safety deposit box) & kulkas mini di kamar.',
+        ],
+        childTitle: 'Extra Bed & Kebijakan Anak (Extra Person & Children)',
+        childList: [
+          'Maksimal <strong>1 extra bed</strong> per unit/kamar.',
+          'Baby cot gratis berdasarkan permintaan (tergantung ketersediaan).',
+          'Bayi (<3 tahun): gratis menginap & sarapan.',
+          'Anak 3–5 tahun: gratis berbagi ranjang.',
+          'Anak 6–11 tahun: gratis berbagi ranjang, sarapan anak <strong>50%</strong>.',
+          'Usia 12+ dianggap dewasa, berlaku tarif extra bed.',
+          'Okupansi maks.: <strong>3 dewasa</strong> atau <strong>2 dewasa + 2 anak</strong> (1 anak <7 thn berbagi ranjang).',
+        ],
+        tcTitle: 'Syarat & Ketentuan (Terms & Conditions)',
+        tcList: [
+          'Tidak dapat digabung dengan promo/penawaran lain.',
+          'Hanya berlaku untuk pemesanan baru (New booking only).',
+          'Pembatalan & no-show mengikuti kontrak utama.',
+          'Ketentuan lain mengacu pada kontrak tarif berjalan.',
+          'Minimum <strong>2 malam</strong> termasuk High & Peak Season; tanpa minimum ikut ketersediaan.',
+        ],
+        resTitle: 'Kantor Reservasi (Reservations Office)',
+        resRows: [
+          ['Telepon', '+62 361 958 0999'],
+          ['Email Reservasi', 'reservation.bali@el-hotels.com'],
+          ['CC', 'dosm.bali@el-hotels.com'],
+          ['Email Sales', 'sales.bali@el-hotels.com'],
+        ],
+        bankTitle: 'Informasi Rekening Bank',
+        bankRows: [
+          ['Nama Bank', 'Bank Mandiri'],
+          ['Alamat Bank', 'Jalan Falatehan I No. 44, RT 002 / RW 001, Kel. Melawai, Kec. Kebayoran Baru, Jakarta Selatan 12160'],
+          ['Atas Nama', 'PT El Hotel Internasional'],
+          ['Mata Uang', 'IDR'],
+          ['Nomor Rekening', '126 001 667 8889'],
+          ['SWIFT Code (PDF)', 'BMRIIDJ (verifikasi apakah BMRIIDJA)'],
+        ],
+        signTitle: 'Penerbitan & Penandatanganan',
+        signRows: [
+          ['Tanggal Terbit', '11 December 2026'],
+          ['Penandatangan', 'Candy Juliani (Director of Sales & Marketing)'],
+          ['Disiapkan Oleh', 'SE'],
+          ['Batas Kembali', 'Maksimal 1 bulan sejak tanggal terbit'],
+        ],
+        footerNote: 'Disusun berdasarkan éL Hotel Sanur Campaign Rate 2026–2027.',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'rates';
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['rates', 'benefits', 'terms'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+
+      document.getElementById('badge-market').textContent = t.badgeMarket;
+      document.getElementById('badge-booking').textContent = t.badgeBooking;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('btn-print').textContent = t.btnPrint;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-list').innerHTML = t.auditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-1.5 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-rates').textContent = t.tabs.rates;
+      document.getElementById('tab-benefits').textContent = t.tabs.benefits;
+      document.getElementById('tab-terms').textContent = t.tabs.terms;
+
+      document.getElementById('table-a-title').textContent = t.tableATitle;
+      document.getElementById('table-a-sub').textContent = t.tableASub;
+      document.getElementById('th-a-room').textContent = t.thARoom;
+      document.getElementById('th-a-peak').textContent = t.thAPeak;
+      document.getElementById('th-a-low1').textContent = t.thALow1;
+      document.getElementById('th-a-low2').textContent = t.thALow2;
+      document.getElementById('table-a-body').innerHTML = CAMPAIGN_RATES.map(([room, p, l1, l2]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${room}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-accent tabular-nums">${p}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${l1}</td>
+          <td class="py-3.5 px-6 text-right tabular-nums">${l2}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('table-b-title').textContent = t.tableBTitle;
+      document.getElementById('table-b-sub').textContent = t.tableBSub;
+      document.getElementById('th-b-room').textContent = t.thBRoom;
+      document.getElementById('th-b-high').textContent = t.thBHigh;
+      document.getElementById('th-b-low-sep').textContent = t.thBLowSep;
+      document.getElementById('th-b-low-nov').textContent = t.thBLowNov;
+      document.getElementById('table-b-body').innerHTML = ADHOC_RATES.map(([room, h, s, n]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${room}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-accent tabular-nums">${h}</td>
+          <td class="py-3.5 px-4 text-right tabular-nums">${s}</td>
+          <td class="py-3.5 px-6 text-right tabular-nums">${n}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('benefits-title').textContent = t.benefitsTitle;
+      document.getElementById('benefits-list').innerHTML = t.benefitsList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('child-title').textContent = t.childTitle;
+      document.getElementById('child-list').innerHTML = t.childList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('tc-title').textContent = t.tcTitle;
+      document.getElementById('tc-list').innerHTML = t.tcList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('res-title').textContent = t.resTitle;
+      document.getElementById('res-rows').innerHTML = t.resRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('bank-title').textContent = t.bankTitle;
+      document.getElementById('bank-rows').innerHTML = t.bankRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-line/60 last:border-b-0">
+          <span class="text-muted">${k}</span>
+          <span class="font-semibold text-ink tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('sign-title').textContent = t.signTitle;
+      document.getElementById('sign-rows').innerHTML = t.signRows.map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-white/15 last:border-b-0">
+          <span class="text-white/75">${k}</span>
+          <span class="font-semibold text-white tabular-nums">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
