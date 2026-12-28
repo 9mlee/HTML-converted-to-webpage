@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fairfield by Marriott Bali Kuta Sunset Road — 合約資訊總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f5f2ec',
+            card: '#ffffff',
+            kpi: '#fcfbf9',
+            policy: '#faf7f2',
+            ink: '#24211e',
+            muted: '#665e56',
+            line: '#e4ddd2',
+            accent: '#5c4328',
+            accentSoft: '#f3ede3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f2ec;
+      color: #24211e;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background-color: #ffffff;
+        padding: 0 !important;
+        font-size: 11px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header.sticky {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+      .max-w-6xl {
+        max-width: 100% !important;
+      }
+      .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 10px !important;
+      }
+      .p-6, .p-7, .p-8, .sm\:p-7, .sm\:p-8 {
+        padding: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-2 z-30 bg-card/95 backdrop-blur border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line">Fairfield by Marriott</span>
+            <span id="tag-booking" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line tabular-nums"></span>
+            <span id="tag-travel" class="px-3 py-1 rounded-full bg-accentSoft text-accent border border-line tabular-nums"></span>
+            <span id="tag-segment" class="px-3 py-1 rounded-full bg-accent text-white"></span>
+          </div>
+          <h1 id="header-title" class="text-xl sm:text-3xl font-bold tracking-tight text-ink"></h1>
+          <p id="header-meta" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+          <div class="inline-flex rounded-xl bg-bg p-1 border border-line" role="group" aria-label="Language Switcher">
+            <button id="btn-zh" type="button" onclick="setLang('zh')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">中文</button>
+            <button id="btn-id" type="button" onclick="setLang('id')" class="px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors">Indonesia</button>
+          </div>
+          <button type="button" onclick="window.print()" id="btn-print" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-line bg-policy text-ink hover:bg-accentSoft transition-colors"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Subtle Audit Alert Box -->
+    <section class="bg-amber-50/90 border border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="audit-title" class="text-sm sm:text-base font-bold text-amber-950"></h2>
+          <ol id="audit-list" class="text-xs sm:text-sm text-amber-900 space-y-1 list-decimal pl-5 leading-relaxed"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Grid (4 Cards) -->
+    <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- 4. Tabbed Navigation -->
+    <nav class="flex flex-wrap gap-2 bg-card border border-line rounded-2xl p-2 shadow-sm no-print" role="tablist">
+      <button id="tab-rates" type="button" role="tab" onclick="setTab('rates')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-payment" type="button" role="tab" onclick="setTab('payment')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+      <button id="tab-terms" type="button" role="tab" onclick="setTab('terms')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"></button>
+    </nav>
+
+    <!-- Tab 1: 房價與優惠 (Rates & Benefits) -->
+    <main id="panel-rates" class="space-y-6">
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="rate-table-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="rate-table-sub" class="text-sm text-muted mt-1"></p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-accentSoft text-accent border border-line self-start tabular-nums">IDR Nett · Incl. 21% Tax</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-period" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-season" class="py-3.5 px-4 font-semibold text-center"></th>
+                <th id="th-city" class="py-3.5 px-4 font-semibold text-right"></th>
+                <th id="th-pool" class="py-3.5 px-6 font-semibold text-right"></th>
+              </tr>
+            </thead>
+            <tbody id="rate-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Benefits & Restrictions -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="benefits-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="benefits-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h3 id="restrictions-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h3>
+          <ul id="restrictions-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </section>
+
+      <!-- Extra Bed, Child Policy & Group Concession Highlight -->
+      <section class="bg-accent text-white rounded-2xl p-6 sm:p-7 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-1.5">
+            <span id="ext-tag" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+            <p class="text-xl font-bold tabular-nums">IDR 350,000</p>
+            <p id="ext-desc" class="text-xs text-white/85 leading-relaxed"></p>
+          </div>
+          <div class="space-y-1.5 md:border-l md:border-white/20 md:pl-6">
+            <span id="child-tag" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+            <p id="child-summary" class="text-base font-bold leading-snug"></p>
+            <p id="child-desc" class="text-xs text-white/85 leading-relaxed"></p>
+          </div>
+          <div class="space-y-1.5 md:border-l md:border-white/20 md:pl-6">
+            <span id="foc-tag" class="text-xs font-semibold uppercase tracking-wider text-accentSoft"></span>
+            <p class="text-xl font-bold tabular-nums">15 Paid + 1 FOC</p>
+            <p id="foc-desc" class="text-xs text-white/85 leading-relaxed"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: 付款、取消與縮房 (Payment, Cancellation & Attrition) -->
+    <section id="panel-payment" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="attrition-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="attrition-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+
+        <article class="bg-policy border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="advance-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="advance-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <section class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-6 sm:px-8 border-b border-line">
+          <h2 id="cancel-title" class="text-lg sm:text-xl font-bold text-ink"></h2>
+          <p id="cancel-sub" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-accentSoft/70 border-b border-line text-xs uppercase tracking-wider text-muted">
+                <th id="th-c-season" class="py-3.5 px-6 font-semibold"></th>
+                <th id="th-c-window" class="py-3.5 px-4 font-semibold"></th>
+                <th id="th-c-damage" class="py-3.5 px-6 font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody id="cancel-tbody" class="divide-y divide-line text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Tab 3: 條款與簽核 (Terms, Privacy & Signatures) -->
+    <section id="panel-terms" class="space-y-6 hidden print-show-all">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="bonvoy-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <p id="bonvoy-desc" class="text-sm text-ink/90 leading-relaxed"></p>
+        </article>
+
+        <article class="bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+          <h2 id="legal-title" class="text-lg font-bold text-ink border-b border-line pb-3"></h2>
+          <ul id="legal-list" class="space-y-2.5 text-sm text-ink/90 list-disc pl-5 leading-relaxed"></ul>
+        </article>
+      </div>
+
+      <article class="bg-policy border border-line rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-line pb-3">
+          <h2 id="sign-title" class="text-lg font-bold text-ink"></h2>
+          <span id="sign-date" class="text-xs font-semibold text-accent tabular-nums"></span>
+        </div>
+        <div id="sign-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"></div>
+      </article>
+    </section>
+
+    <footer class="text-center text-xs text-muted py-4">
+      <p id="footer-note"></p>
+    </footer>
+  </div>
+
+  <script>
+    const RATE_ROWS = [
+      { period: 'Immediately – 23 Dec 2026', seasonZh: 'Normal 平日', seasonId: 'Normal', city: 'IDR 750,000', pool: 'IDR 850,000', highlight: false },
+      { period: '24 Dec – 28 Dec 2026', seasonZh: 'Peak / High 加價', seasonId: 'Peak / High', city: 'IDR 1,100,000', pool: 'IDR 1,200,000', highlight: true },
+      { period: '29 Dec 2026 – 5 Jan 2027', seasonZh: 'Peak 跨年尖峰', seasonId: 'Peak Season', city: 'IDR 1,300,000', pool: 'IDR 1,400,000', highlight: true },
+      { period: '6 Jan – 30 Jun 2027', seasonZh: 'Normal 平日', seasonId: 'Normal', city: 'IDR 750,000', pool: 'IDR 850,000', highlight: false },
+    ];
+
+    const I18N = {
+      zh: {
+        docTitle: 'Fairfield by Marriott Bali Kuta Sunset Road — 合約資訊總覽',
+        tagBooking: 'Booking: Immediately – 31 Jan 2027',
+        tagTravel: 'Travel: Immediately – 30 Jun 2027',
+        tagSegment: 'FIT / GIT · Nett',
+        headerTitle: 'Fairfield by Marriott Bali Kuta Sunset Road — Ad Hoc Sales Agreement',
+        headerMeta: 'Jl. Kediri No.8, Tuban Kuta – Bali 90361 / Sunset Road · 合作對象：Great Bali Tour（Effendy Sakamoto, General Manager）',
+        btnPrint: '列印 / A4 匯出',
+        auditTitle: '合約稽核提醒（請優先向飯店確認）',
+        auditList: [
+          '<strong>市場標示差異</strong>：活動名稱標示「All Market (FIT / GIT Booking)」，但房價備註欄寫「Valid for Indian FIT/GIT」，請確認是否適用台灣／其他市場。',
+          '<strong>效期與簽署日</strong>：First-option 保留期限至 <strong>2026/12/01</strong>，飯店簽署日期為 <strong>2026/11/30</strong>，建議確認最新延期與生效狀態。',
+          '<strong>50 英里改訂違約金</strong>：若取消後改訂 50 英里內其他飯店（含萬豪集團），須支付 <strong>80% Total Room Revenue</strong> 作為違約金（Liquidated Damages）。',
+        ],
+        kpis: [
+          { label: '適用市場與客群', value: 'All Market FIT / GIT', sub: '備註：表格內另有提及 Indian FIT/GIT' },
+          { label: '團體優惠', value: '15 Paid + 1 FOC', sub: '每付費 15 間贈 1 間免費（上限 3 間）' },
+          { label: '含稅與佣金', value: 'Nett 含 21% 稅費', sub: '含地方稅與服務費 · 無佣金' },
+          { label: '付款與取消', value: 'H-3 全額預付', sub: 'Attrition 90% · Cut-off H-14' },
+        ],
+        tabs: {
+          rates: '房價與優惠',
+          payment: '付款、取消與縮房',
+          terms: '條款與簽核',
+        },
+        rateTableTitle: '季節性房價表（每房每晚 IDR Nett）',
+        rateTableSub: '報價含 21% 地方稅與服務費、每日最多 2 人自助早餐；床型（Twin / Queen）視房況提供。',
+        thPeriod: '日期區間 (Period)',
+        thSeason: '季節別',
+        thCity: 'Deluxe City View',
+        thPool: 'Deluxe Pool View',
+        benefitsTitle: '包含項目與禮遇（Benefits）',
+        benefitsList: [
+          '每日自助早餐（每房最多 2 位）。',
+          '全館免費高速無線網路（High-speed Wi-Fi）。',
+          '免費使用健身房（Gym）。',
+          '蜜月 FIT 情侶免費贈送蛋糕與毛巾佈置。',
+          '團體優惠：每付費 <strong>15 間贈送 1 間 FOC</strong>（上限 3 間 FOC）。',
+        ],
+        restrictionsTitle: '銷售限制（Restrictions）',
+        restrictionsList: [
+          '僅限搭配套裝（Bundled package），不得作為單訂裸價（Standalone / naked rate）銷售。',
+          'Peak Season 加價適用於 <strong>2026/12/24 – 2027/01/05</strong>。',
+          '適用 FIT / GIT 訂房，床型依現場房況分配。',
+          'Nett 無佣金，旅行社須自行處理下游代理佣金。',
+        ],
+        extTag: '加床 Extra Bed',
+        extDesc: '僅限 Deluxe City View 房型適用，IDR 350,000 net/日（含早餐，視房況提供）。',
+        childTag: '兒童早餐 Child Policy',
+        childSummary: '0–5 歲免費 · 5–12 歲 85k · 12+ 歲 180k',
+        childDesc: '以上為額外加購早餐費用（IDR / 人）。',
+        focTag: '團體優惠 Group Concession',
+        focDesc: '每付費 15 間可獲贈 1 間 FOC 免費房，單團最高上限 3 間 FOC。',
+        attritionTitle: '縮房（Attrition）與 Cut-Off 名單期限',
+        attritionList: [
+          '<strong>最終房量調整</strong>：須於抵達前 <strong>30 天</strong>通知最終調整房數（Adjusted Room Night Commitment）。',
+          '<strong>90% 最低履約</strong>：允許每晚最多 <strong>10% 縮房</strong>；實際用房低於 90% 之差額將按平均房價（含稅）計入主帳作為賠償。',
+          '<strong>Cut-Off 名單期限</strong>：須於抵達前 <strong>14 天</strong>提交 Rooming List，逾期未訂房源將自動釋放公開銷售。',
+        ],
+        advanceTitle: '預付款與逾期利息（Payment Terms）',
+        advanceList: [
+          '<strong>全額預付</strong>：須於抵達前 <strong>3 個營業日（H-3）</strong>付清 100% 預估費用。',
+          '<strong>信用爭議與利息</strong>：發票爭議須於 30 天內提出；逾期逾 30 天未付將加計 <strong>月息 1.5%（年息 18%）</strong>。',
+          '接受付款方式：現金／匯票、信用卡、公司支票或電子轉帳（EFT）。',
+        ],
+        cancelTitle: '取消與 50 英里改訂違約金（Cancellation）',
+        cancelSub: '取消費用須於取消後 30 天內支付（Liquidated Damages）。',
+        thCSeason: '季節／情境',
+        thCWindow: '取消期限',
+        thCDamage: '違約金比例',
+        cancelRows: [
+          ['Normal Season', '抵達前 14 天內（Up to 14 days prior）', '100% Total Room Revenue'],
+          ['High Season', '抵達前 30 天內（Within 30 days）', '100% Total Room Revenue'],
+          ['改訂 50 英里內其他飯店', '取消並轉往其他飯店（含萬豪品牌）', '80% Total Room Revenue（違約金）'],
+        ],
+        bonvoyTitle: 'Marriott Bonvoy Events 積分條款',
+        bonvoyDesc: '合格活動於結束後約 10 個營業日發放積分或哩程。但<strong>政府機關公務活動、國營企業（SOE）代表及其仲介</strong>於亞太區不得領取 Points 或 Miles，須於原合約勾選放棄或確認資格。',
+        legalTitle: '不可抗力、外部廠商與隱私賠償',
+        legalList: [
+          '<strong>Impossibility（不可抗力）</strong>：因天災、戰爭、政府規定、罷工等無法履約，須於知悉後 <strong>10 天內</strong>書面通知方可免責終止。',
+          '<strong>Outside Vendors</strong>：聘用外部廠商須事前通知飯店核准，並視風險要求賠償承諾書與保險證明。',
+          '<strong>No Room Transfer</strong>：嚴禁轉售、轉讓訂房權利予非關聯第三方。',
+          '<strong>Privacy & Indemnification</strong>：遵循萬豪全球隱私權聲明；雙方就各自過失或故意行為負賠償責任。',
+        ],
+        signTitle: '合約簽署資訊（Signatures）',
+        signDate: '飯店簽署日：30 November 2026',
+        signatories: [
+          ['Tour Operator · Great Bali Tour', 'Effendy Sakamoto (Mr)', 'General Manager'],
+          ['Hotel · Approved & Authorized', 'Komang Emmy Aryanti', 'Senior Sales Manager · 30 Nov 2026'],
+          ['Hotel · Acknowledge By', 'Ni Komang Budiani', 'Director of Sales & Marketing · 30 Nov 2026'],
+        ],
+        footerNote: '依據 Fairfield by Marriott Bali Kuta Sunset Road Ad Hoc Sales Agreement (v1.0) 整理。',
+      },
+      id: {
+        docTitle: 'Fairfield by Marriott Bali Kuta Sunset Road — Ringkasan Kontrak',
+        tagBooking: 'Booking: Segera – 31 Jan 2027',
+        tagTravel: 'Travel: Segera – 30 Jun 2027',
+        tagSegment: 'FIT / GIT · Nett',
+        headerTitle: 'Fairfield by Marriott Bali Kuta Sunset Road — Ad Hoc Sales Agreement',
+        headerMeta: 'Jl. Kediri No.8, Tuban Kuta – Bali 90361 / Sunset Road · Mitra: Great Bali Tour (Effendy Sakamoto, General Manager)',
+        btnPrint: 'Cetak / A4',
+        auditTitle: 'Catatan Audit Kontrak (Perlu Konfirmasi ke Hotel)',
+        auditList: [
+          '<strong>Perbedaan keterangan pasar</strong>: nama acara menyebut "All Market (FIT / GIT Booking)", namun catatan tabel tertulis "Valid for Indian FIT/GIT". Mohon pastikan cakupan pasarnya.',
+          '<strong>Batas opsi & tanggal TTD</strong>: first-option berlaku hingga <strong>1 Des 2026</strong> dengan tanggal TTD hotel <strong>30 Nov 2026</strong>; pastikan status perpanjangan terbaru.',
+          '<strong>Penalti relokasi 50 mil</strong>: jika dibatalkan dan dipindah ke hotel lain dalam radius 50 mil (termasuk Marriott), dikenakan ganti rugi <strong>80% Total Room Revenue</strong>.',
+        ],
+        kpis: [
+          { label: 'Pasar & Segmen', value: 'All Market FIT / GIT', sub: 'Catatan: tabel menyebut Indian FIT/GIT' },
+          { label: 'Konsesi Grup', value: '15 Paid + 1 FOC', sub: 'Tiap 15 kamar bayar gratis 1 (maks. 3 FOC)' },
+          { label: 'Pajak & Komisi', value: 'Nett Pajak 21%', sub: 'Termasuk pajak lokal & servis · Non-komisi' },
+          { label: 'Bayar & Batal', value: 'Prabayar H-3', sub: 'Attrition 90% · Cut-off H-14' },
+        ],
+        tabs: {
+          rates: 'Tarif & Benefit',
+          payment: 'Bayar, Batal & Attrition',
+          terms: 'Ketentuan & TTD',
+        },
+        rateTableTitle: 'Tabel Tarif Musiman (IDR Nett / Kamar / Malam)',
+        rateTableSub: 'Termasuk pajak lokal & layanan 21%, sarapan prasmanan maks. 2 pax; tipe ranjang (Twin / Queen) sesuai ketersediaan.',
+        thPeriod: 'Periode Tanggal',
+        thSeason: 'Musim',
+        thCity: 'Deluxe City View',
+        thPool: 'Deluxe Pool View',
+        benefitsTitle: 'Fasilitas & Benefit Termasuk',
+        benefitsList: [
+          'Sarapan prasmanan harian untuk maksimal 2 orang per kamar.',
+          'Akses internet kecepatan tinggi (Wi-Fi) gratis.',
+          'Penggunaan pusat kebugaran (Gym) gratis.',
+          'Kue dan dekorasi handuk gratis untuk pasangan Honeymoon FIT.',
+          'Konsesi grup: tiap <strong>15 kamar berbayar gratis 1 kamar FOC</strong> (maks. 3 FOC).',
+        ],
+        restrictionsTitle: 'Batasan Penjualan (Restrictions)',
+        restrictionsList: [
+          'Berlaku untuk paket terbundel (bundled package), bukan tarif standalone (naked rate).',
+          'Surcharge Peak Season berlaku pada <strong>24 Des 2026 – 5 Jan 2027</strong>.',
+          'Berlaku untuk pemesanan FIT / GIT; tipe tempat tidur tergantung ketersediaan.',
+          'Tarif nett non-komisi; komisi agen diatur langsung oleh tour operator.',
+        ],
+        extTag: 'Extra Bed',
+        extDesc: 'Hanya berlaku untuk Deluxe City View: IDR 350,000 net/hari termasuk sarapan (tergantung ketersediaan).',
+        childTag: 'Kebijakan Anak (Sarapan)',
+        childSummary: '0–5 thn Gratis · 5–12 thn 85k · 12+ thn 180k',
+        childDesc: 'Biaya tambahan sarapan anak/dewasa (IDR / orang).',
+        focTag: 'Konsesi Grup',
+        focDesc: 'Setiap 15 kamar berbayar mendapat 1 kamar FOC (maksimal 3 kamar FOC).',
+        attritionTitle: 'Attrition (90%) & Cut-Off Rooming List',
+        attritionList: [
+          '<strong>Penyesuaian blok</strong>: informasikan jumlah kamar akhir (Adjusted Room Night Commitment) paling lambat <strong>30 hari</strong> sebelum kedatangan.',
+          '<strong>Komitmen 90%</strong>: toleransi pengurangan <strong>10%</strong> per malam; kekurangan di bawah 90% ditagihkan sebesar tarif rata-rata ke Master Account.',
+          '<strong>Cut-Off Date</strong>: rooming list wajib diterima <strong>14 hari</strong> sebelum tiba; kamar yang tidak terpakai akan dilepas untuk penjualan umum.',
+        ],
+        advanceTitle: 'Prabayar & Denda Keterlambatan',
+        advanceList: [
+          '<strong>Prabayar penuh</strong>: 100% estimasi biaya wajib diterima <strong>3 hari kerja (H-3)</strong> sebelum kedatangan.',
+          '<strong>Sengketa & bunga</strong>: keberatan tagihan diajukan dalam 30 hari; keterlambatan >30 hari dikenakan bunga <strong>1,5%/bulan (18%/tahun)</strong>.',
+          'Metode bayar: tunai/wesel, kartu kredit, cek perusahaan, atau transfer elektronik (EFT).',
+        ],
+        cancelTitle: 'Kebijakan Pembatalan & Penalti Relokasi 50 Mil',
+        cancelSub: 'Ganti rugi (liquidated damages) wajib dibayar dalam 30 hari setelah pembatalan.',
+        thCSeason: 'Musim / Skenario',
+        thCWindow: 'Batas Pembatalan',
+        thCDamage: 'Liquidated Damages',
+        cancelRows: [
+          ['Normal Season', 'Hingga 14 hari sebelum tiba', '100% Total Room Revenue'],
+          ['High Season', 'Dalam 30 hari sebelum tiba', '100% Total Room Revenue'],
+          ['Relokasi dalam radius 50 mil', 'Pindah ke hotel lain (termasuk Marriott)', '80% Total Room Revenue'],
+        ],
+        bonvoyTitle: 'Marriott Bonvoy Events',
+        bonvoyDesc: 'Poin atau miles diberikan sekitar 10 hari kerja setelah acara. Tidak berlaku untuk <strong>pegawai pemerintah, BUMN/SOE, atau perantara</strong> yang memesan acara pemerintah/SOE di Asia Pasifik.',
+        legalTitle: 'Impossibility, Vendor Luar & Privasi',
+        legalList: [
+          '<strong>Impossibility</strong>: bencana, perang, aturan pemerintah, mogok membebaskan kewajiban dengan pemberitahuan tertulis maks. <strong>10 hari</strong>.',
+          '<strong>Outside Vendors</strong>: penggunaan vendor luar wajib mendapat izin tertulis hotel serta bukti asuransi/indemnifikasi bila diminta.',
+          '<strong>No Room Transfer</strong>: dilarang menjual ulang atau mengalihkan reservasi ke pihak ketiga.',
+          '<strong>Privasi & Ganti Rugi</strong>: mematuhi Marriott Global Privacy Statement; masing-masing pihak menanggung klaim akibat kelalaiannya.',
+        ],
+        signTitle: 'Penandatanganan Kontrak (Signatures)',
+        signDate: 'Tanggal TTD Hotel: 30 November 2026',
+        signatories: [
+          ['Tour Operator · Great Bali Tour', 'Effendy Sakamoto (Mr)', 'General Manager'],
+          ['Hotel · Approved & Authorized', 'Komang Emmy Aryanti', 'Senior Sales Manager · 30 Nov 2026'],
+          ['Hotel · Acknowledge By', 'Ni Komang Budiani', 'Director of Sales & Marketing · 30 Nov 2026'],
+        ],
+        footerNote: 'Disusun berdasarkan Fairfield by Marriott Bali Kuta Sunset Road Ad Hoc Sales Agreement (v1.0).',
+      },
+    };
+
+    let currentLang = 'zh';
+    let currentTab = 'rates';
+
+    function setTab(tab) {
+      currentTab = tab;
+      ['rates', 'payment', 'terms'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white shadow-sm transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:text-ink transition-colors';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'id';
+      document.title = t.docTitle;
+
+      document.getElementById('btn-zh').className = lang === 'zh'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+      document.getElementById('btn-id').className = lang === 'id'
+        ? 'px-3.5 py-2 text-sm font-semibold rounded-lg bg-accent text-white shadow-sm transition-colors'
+        : 'px-3.5 py-2 text-sm font-semibold rounded-lg text-muted hover:text-ink transition-colors';
+
+      document.getElementById('tag-booking').textContent = t.tagBooking;
+      document.getElementById('tag-travel').textContent = t.tagTravel;
+      document.getElementById('tag-segment').textContent = t.tagSegment;
+      document.getElementById('header-title').textContent = t.headerTitle;
+      document.getElementById('header-meta').textContent = t.headerMeta;
+      document.getElementById('btn-print').textContent = t.btnPrint;
+
+      document.getElementById('audit-title').textContent = t.auditTitle;
+      document.getElementById('audit-list').innerHTML = t.auditList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('kpi-grid').innerHTML = t.kpis.map((k) => `
+        <div class="bg-kpi border border-line rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">${k.label}</span>
+          <p class="text-lg font-bold text-ink mt-1.5 tabular-nums">${k.value}</p>
+          <p class="text-xs text-muted mt-1">${k.sub}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('tab-rates').textContent = t.tabs.rates;
+      document.getElementById('tab-payment').textContent = t.tabs.payment;
+      document.getElementById('tab-terms').textContent = t.tabs.terms;
+
+      document.getElementById('rate-table-title').textContent = t.rateTableTitle;
+      document.getElementById('rate-table-sub').textContent = t.rateTableSub;
+      document.getElementById('th-period').textContent = t.thPeriod;
+      document.getElementById('th-season').textContent = t.thSeason;
+      document.getElementById('th-city').textContent = t.thCity;
+      document.getElementById('th-pool').textContent = t.thPool;
+      document.getElementById('rate-tbody').innerHTML = RATE_ROWS.map((r) => `
+        <tr class="${r.highlight ? 'bg-accentSoft/40' : ''} hover:bg-accentSoft/60 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink tabular-nums">${r.period}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${r.highlight ? 'bg-accent text-white' : 'bg-accentSoft text-accent'}">
+              ${lang === 'zh' ? r.seasonZh : r.seasonId}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-right font-semibold text-ink tabular-nums">${r.city}</td>
+          <td class="py-3.5 px-6 text-right font-semibold text-accent tabular-nums">${r.pool}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('benefits-title').textContent = t.benefitsTitle;
+      document.getElementById('benefits-list').innerHTML = t.benefitsList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('restrictions-title').textContent = t.restrictionsTitle;
+      document.getElementById('restrictions-list').innerHTML = t.restrictionsList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('ext-tag').textContent = t.extTag;
+      document.getElementById('ext-desc').textContent = t.extDesc;
+      document.getElementById('child-tag').textContent = t.childTag;
+      document.getElementById('child-summary').textContent = t.childSummary;
+      document.getElementById('child-desc').textContent = t.childDesc;
+      document.getElementById('foc-tag').textContent = t.focTag;
+      document.getElementById('foc-desc').textContent = t.focDesc;
+
+      document.getElementById('attrition-title').textContent = t.attritionTitle;
+      document.getElementById('attrition-list').innerHTML = t.attritionList.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('advance-title').textContent = t.advanceTitle;
+      document.getElementById('advance-list').innerHTML = t.advanceList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('cancel-title').textContent = t.cancelTitle;
+      document.getElementById('cancel-sub').textContent = t.cancelSub;
+      document.getElementById('th-c-season').textContent = t.thCSeason;
+      document.getElementById('th-c-window').textContent = t.thCWindow;
+      document.getElementById('th-c-damage').textContent = t.thCDamage;
+      document.getElementById('cancel-tbody').innerHTML = t.cancelRows.map(([s, w, d]) => `
+        <tr class="hover:bg-accentSoft/40 transition-colors">
+          <td class="py-3.5 px-6 font-semibold text-ink">${s}</td>
+          <td class="py-3.5 px-4 text-muted">${w}</td>
+          <td class="py-3.5 px-6 font-semibold text-accent">${d}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bonvoy-title').textContent = t.bonvoyTitle;
+      document.getElementById('bonvoy-desc').innerHTML = t.bonvoyDesc;
+      document.getElementById('legal-title').textContent = t.legalTitle;
+      document.getElementById('legal-list').innerHTML = t.legalList.map((x) => `<li>${x}</li>`).join('');
+
+      document.getElementById('sign-title').textContent = t.signTitle;
+      document.getElementById('sign-date').textContent = t.signDate;
+      document.getElementById('sign-grid').innerHTML = t.signatories.map(([role, name, title]) => `
+        <div class="bg-card border border-line rounded-xl p-4 space-y-1">
+          <p class="text-xs text-muted">${role}</p>
+          <p class="font-bold text-ink">${name}</p>
+          <p class="text-xs text-muted">${title}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('footer-note').textContent = t.footerNote;
+    }
+
+    setTab(currentTab);
+    setLang(currentLang);
+  </script>
+</body>
+</html>
